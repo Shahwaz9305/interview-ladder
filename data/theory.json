@@ -1,0 +1,8 @@
+[{
+  "id": "props-state",
+  "topic": "react",
+  "level": "Beginner",
+  "question": "What is the difference between props and state?",
+  "answer": "Props come from the parent. State is managed inside the component.",
+  "example": "A product card gets its price as a prop and keeps 'liked' as state."
+}]
