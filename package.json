@@ -6,14 +6,23 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "generate": "node --env-file=.env.local scripts/generate.mjs",
+    "merge:drafts": "node scripts/merge.mjs",
+    "add:code": "node --env-file=.env.local scripts/add-code.mjs",
+    "import:react": "node scripts/import-react.mjs",
+    "set:levels": "node --env-file=.env.local scripts/set-levels.mjs",
+    "tag:origin": "node scripts/tag-origin.mjs",
+    "fix:markdown": "node scripts/fix-markdown.mjs"
   },
   "dependencies": {
+    "@google/genai": "^3.8.0",
     "@tailwindcss/postcss": "^4.3.5",
     "next": "16.5.1",
     "postcss": "^8.5.34",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

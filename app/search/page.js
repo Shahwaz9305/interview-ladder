@@ -6,14 +6,14 @@ import design from '@/data/design.json';
 import SearchBox from '@/components/SearchBox';
 
 export const metadata = { title: 'Search' };
-
+const clip = text => text.slice(0, 400);
 export default function SearchPage() {
   const index = [
     ...theory.map(q => ({
       id: `theory:${q.id}`,
       type: 'Theory',
       title: q.question,
-      text: `${q.answer} ${q.example}`,
+      text: clip(`${q.answer} ${q.example || ''} ${q.code || ''}`),
       href: `/theory/${q.topic}?level=${q.level}`,
     })),
     ...code.map(q => ({

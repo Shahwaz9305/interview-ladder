@@ -1,0 +1,30 @@
+[
+  { "topic": "javascript", "level": "Beginner", "subject": "Variables, data types and type coercion", "count": 5 },
+  { "topic": "javascript", "level": "Beginner", "subject": "Functions, scope and closures", "count": 5 },
+  { "topic": "javascript", "level": "Mid", "subject": "Event loop and async code", "count": 5 },
+  { "topic": "javascript", "level": "Mid", "subject": "Promises and async/await", "count": 5 },
+  { "topic": "javascript", "level": "Mid", "subject": "this keyword, call, apply and bind", "count": 5 },
+  { "topic": "javascript", "level": "Mid", "subject": "Prototypes and classes", "count": 5 },
+  { "topic": "javascript", "level": "Senior", "subject": "Memory leaks and performance", "count": 5 },
+
+  { "topic": "react", "level": "Beginner", "subject": "Components, props and state", "count": 5 },
+  { "topic": "react", "level": "Beginner", "subject": "Lists, keys and conditional rendering", "count": 5 },
+  { "topic": "react", "level": "Mid", "subject": "Hooks and re-rendering", "count": 5 },
+  { "topic": "react", "level": "Mid", "subject": "useEffect and data fetching", "count": 5 },
+  { "topic": "react", "level": "Mid", "subject": "Context API and Redux Toolkit", "count": 5 },
+  { "topic": "react", "level": "Senior", "subject": "React performance optimisation", "count": 5 },
+
+  { "topic": "node", "level": "Beginner", "subject": "Node.js basics and modules", "count": 5 },
+  { "topic": "node", "level": "Beginner", "subject": "Express routing and middleware", "count": 5 },
+  { "topic": "node", "level": "Mid", "subject": "Authentication with JWT and cookies", "count": 5 },
+  { "topic": "node", "level": "Mid", "subject": "MongoDB queries, indexes and aggregation", "count": 5 },
+  { "topic": "node", "level": "Mid", "subject": "Error handling and validation in Express", "count": 5 },
+  { "topic": "node", "level": "Senior", "subject": "Scaling Node.js applications", "count": 5 },
+  { "topic": "node", "level": "Senior", "subject": "MongoDB schema design and transactions", "count": 5 },
+
+  { "topic": "dsa", "level": "Beginner", "subject": "Big O notation", "count": 5 },
+  { "topic": "dsa", "level": "Beginner", "subject": "Arrays, stacks and queues", "count": 5 },
+  { "topic": "dsa", "level": "Mid", "subject": "Hash maps and sets", "count": 5 },
+  { "topic": "dsa", "level": "Mid", "subject": "Sorting and searching algorithms", "count": 5 },
+  { "topic": "dsa", "level": "Senior", "subject": "Caching, load balancing and scaling", "count": 5 }
+]
