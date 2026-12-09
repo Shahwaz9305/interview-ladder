@@ -9,12 +9,12 @@ export default function Quiz({ items }) {
 
   const answered = items.filter(q => picks[q.id] !== undefined);
   const correct = answered.filter(q => picks[q.id] === q.correct).length;
-  const mastered = items.filter(q => done[q.id]).length;
+  const mastered = items.filter(q => done[`quiz:${q.id}`]).length;
 
   function choose(q, index) {
     if (picks[q.id] !== undefined) return;
     setPicks(p => ({ ...p, [q.id]: index }));
-    if (index === q.correct) mark(q.id);
+    if (index === q.correct) mark(`quiz:${q.id}`);
   }
 
   return (
@@ -39,7 +39,7 @@ export default function Quiz({ items }) {
             <div className="mb-3 flex items-center gap-2">
               <LevelBadge level={q.level} />
               <h2 className="font-semibold">{q.question}</h2>
-              {done[q.id] && <span className="ml-auto text-sm text-accent">Mastered ✓</span>}
+              {done[`quiz:${q.id}`] && <span className="ml-auto text-sm text-accent">Mastered ✓</span>}
             </div>
 
             <div className="grid gap-2">

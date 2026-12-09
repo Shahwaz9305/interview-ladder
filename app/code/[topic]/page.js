@@ -6,6 +6,7 @@ import LevelFilter from "@/components/LevelFilter";
 import SectionTabs from "@/components/SectionTabs";
 import CopyButton from "@/components/CopyButton";
 import LevelBadge from "@/components/LevelBadge";
+import DoneButton from "../../../components/DoneButton";
 
 export function generateStaticParams() {
   return topics.map((t) => ({ topic: t.slug }));
@@ -39,7 +40,10 @@ export default async function CodePage({ params, searchParams }) {
           <pre className="mb-3 overflow-x-auto rounded-lg border border-line bg-code p-3 text-sm">
             {q.code}
           </pre>
+          <div className="flex flex-wrap gap-2">
           <CopyButton text={q.code} />
+          <DoneButton id={`code:${q.id}`} />
+        </div>
         </article>
       ))}
     </main>
