@@ -1,0 +1,41 @@
+[
+  {
+    "week": "Week 1",
+    "title": "JavaScript basics",
+    "goal": "Explain closures and write a debounce function without help.",
+    "steps": [
+      { "section": "theory", "topic": "javascript", "level": "Beginner" },
+      { "section": "output", "topic": "javascript", "level": "Beginner" },
+      { "section": "quiz", "topic": "javascript", "level": "Beginner" }
+    ]
+  },
+  {
+    "week": "Week 2",
+    "title": "JavaScript in depth",
+    "goal": "Predict event loop order and write debounce and throttle from memory.",
+    "steps": [
+      { "section": "theory", "topic": "javascript", "level": "Mid" },
+      { "section": "code", "topic": "javascript", "level": "Mid" },
+      { "section": "output", "topic": "javascript", "level": "Mid" },
+      { "section": "quiz", "topic": "javascript", "level": "Mid" }
+    ]
+  },
+  {
+    "week": "Week 3",
+    "title": "React basics",
+    "goal": "Explain props, state and keys with your own examples.",
+    "steps": [
+      { "section": "theory", "topic": "react", "level": "Beginner" },
+      { "section": "quiz", "topic": "react", "level": "Beginner" }
+    ]
+  },
+  {
+    "week": "Week 4",
+    "title": "React in depth",
+    "goal": "Explain effects and refs, and avoid common state bugs.",
+    "steps": [
+      { "section": "theory", "topic": "react", "level": "Mid" },
+      { "section": "quiz", "topic": "react", "level": "Mid" }
+    ]
+  }
+]

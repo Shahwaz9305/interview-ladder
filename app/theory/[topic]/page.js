@@ -4,6 +4,7 @@ import { topics, levels } from "@/data/topics";
 import LevelFilter from "@/components/LevelFilter";
 import SectionTabs from "../../../components/SectionTabs";
 import LevelBadge from "@/components/LevelBadge";
+import DoneButton from "../../../components/DoneButton";
 
 export function generateStaticParams() {
   return topics.map((t) => ({ topic: t.slug }));
@@ -40,6 +41,9 @@ export default async function TheoryPage({ params, searchParams }) {
           <p className="mt-3 rounded-lg bg-code p-3 text-sm text-muted">
             Real life: {q.example}
           </p>
+          <div className="mt-3">
+          <DoneButton id={`theory:${q.id}`} />
+        </div>
         </details>
       ))}
     </main>

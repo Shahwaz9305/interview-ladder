@@ -1,0 +1,18 @@
+{
+  "javascript": [
+    "let and const are block scoped; var is function scoped.",
+    "A closure is a function that remembers the variables around where it was created.",
+    "Order: synchronous code, then microtasks (promises), then the next timer.",
+    "Arrow functions have no this of their own.",
+    "Debounce waits for a pause; throttle limits the rate.",
+    "map and filter return new arrays; push, splice and sort change the original."
+  ],
+  "react": [
+    "Props come from the parent; state lives inside the component.",
+    "Use stable IDs as keys, not the array index.",
+    "Use setCount(c => c + 1) when the next state depends on the previous one.",
+    "Effects sync with outside systems, and cleanup runs before the next effect.",
+    "Changing ref.current does not re-render.",
+    "Profile before adding memo, useMemo or useCallback."
+  ]
+}
