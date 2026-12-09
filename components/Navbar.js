@@ -35,6 +35,7 @@ export default function Navbar() {
           </NavLink>
         ))}
         <NavLink href="/design" active={section === 'design'}>System design</NavLink>
+        <NavLink href="/search" active={section === 'search'}>Search</NavLink>
       </nav>
     </header>
   );
