@@ -3,7 +3,7 @@ import { topics } from '@/data/topics';
 
 export default function Home() {
   return (
-    <main className="relative mx-auto max-w-3xl overflow-hidden px-4 py-16">
+    <main className="relative mx-auto max-w-4xl overflow-hidden px-4 py-16">
       <div className="glow -left-20 -top-10" />
       <h1 className="fade-up gradient-text text-5xl font-bold leading-tight">
         Climb from beginner to senior.

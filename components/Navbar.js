@@ -7,7 +7,7 @@ export default function Navbar() {
   const pathname = usePathname();
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-background/80 backdrop-blur">
-      <nav className="mx-auto flex max-w-3xl flex-wrap items-center gap-5 px-4 py-3">
+      <nav className="mx-auto flex max-w-4xl flex-wrap items-center gap-5 px-4 py-3">
         <Link href="/" className="gradient-text text-lg font-bold">
           Interview Ladder
         </Link>
