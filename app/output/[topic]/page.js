@@ -5,6 +5,7 @@ import { byLevel } from "@/lib/filter";
 import LevelFilter from "@/components/LevelFilter";
 import SectionTabs from "@/components/SectionTabs";
 import LevelBadge from "@/components/LevelBadge";
+import DoneButton from "../../../components/DoneButton";
 
 export function generateStaticParams() {
   return topics.map((t) => ({ topic: t.slug }));
@@ -45,6 +46,9 @@ export default async function OutputPage({ params, searchParams }) {
               {q.answer}
             </pre>
             <p className="text-muted">{q.why}</p>
+              <div className="mt-3">
+              <DoneButton id={`output:${q.id}`} />
+            </div>
           </details>
         </article>
       ))}

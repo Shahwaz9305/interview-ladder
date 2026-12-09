@@ -29,18 +29,28 @@ function parse(raw) {
   }
 }
 
+function write(next) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {}
+  listeners.forEach(notify => notify());
+}
+
 export function useProgress() {
   const raw = useSyncExternalStore(subscribe, read, () => '{}');
   const done = useMemo(() => parse(raw), [raw]);
 
   function mark(id) {
     const current = parse(read());
-    if (current[id]) return;
-    try {
-      localStorage.setItem(KEY, JSON.stringify({ ...current, [id]: true }));
-    } catch {}
-    listeners.forEach(notify => notify());
+    if (!current[id]) write({ ...current, [id]: true });
   }
 
-  return { done, mark };
+  function toggle(id) {
+    const next = { ...parse(read()) };
+    if (next[id]) delete next[id];
+    else next[id] = true;
+    write(next);
+  }
+
+  return { done, mark, toggle };
 }
