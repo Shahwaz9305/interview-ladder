@@ -4,6 +4,7 @@ const sections = [
   ['theory', 'Theory'],
   ['code', 'Code examples'],
   ['output', 'Output questions'],
+  ['quiz', 'Quiz'],
 ];
 
 export default function SectionTabs({ topic, current }) {

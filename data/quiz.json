@@ -1,0 +1,38 @@
+[
+  {
+    "id": "js-new-array",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which method returns a new array?",
+    "options": ["push", "map", "splice", "sort"],
+    "correct": 1,
+    "why": "map returns a new array. The other three change the original array."
+  },
+  {
+    "id": "js-promise-all",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "When does Promise.all reject?",
+    "options": ["When all promises reject", "When any promise rejects", "When the first promise resolves", "Never"],
+    "correct": 1,
+    "why": "It fails fast on the first rejection. Use Promise.allSettled to get every result."
+  },
+  {
+    "id": "react-use-state",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "Which hook adds state that re-renders the component when it changes?",
+    "options": ["useRef", "useEffect", "useState", "useId"],
+    "correct": 2,
+    "why": "useState returns the value and a setter. Calling the setter triggers a re-render."
+  },
+  {
+    "id": "react-ref-change",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What happens when you change ref.current?",
+    "options": ["The component re-renders", "Nothing re-renders", "React throws an error", "State is reset"],
+    "correct": 1,
+    "why": "Refs are mutable boxes outside the render cycle, so changing one does not re-render."
+  }
+]
