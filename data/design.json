@@ -1,0 +1,15 @@
+[
+  {
+    "id": "url-shortener",
+    "level": "Beginner",
+    "title": "URL shortener",
+    "requirements": ["Create a short link", "Redirect quickly", "Count clicks"],
+    "flow": ["Browser", "API server", "Redis cache", "Database"],
+    "model": "links { code (unique), longUrl, createdAt, expiresAt }",
+    "decisions": [
+      "Make codes by base62-encoding a unique ID, so there are no collisions.",
+      "Reads far outnumber writes, so check the cache first.",
+      "A 302 redirect lets you count every click; browsers cache a 301."
+    ]
+  }
+]
