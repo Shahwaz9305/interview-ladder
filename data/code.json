@@ -1,0 +1,10 @@
+[
+  {
+    "id": "debounce",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Debounce",
+    "use": "Search box: call the API only after the user stops typing.",
+    "code": "function debounce(fn, delay) {\n  let timer;\n  return function (...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(this, args), delay);\n  };\n}"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "var-timeout",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+    "answer": "3\n3\n3",
+    "why": "There is one shared var i, and it is 3 by the time the timers run. With let it would print 0 1 2."
+  }
+]
