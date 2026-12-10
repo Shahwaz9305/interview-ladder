@@ -5,6 +5,687 @@
     "level": "Mid",
     "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
     "answer": "3\n3\n3",
-    "why": "There is one shared var i, and it is 3 by the time the timers run. With let it would print 0 1 2."
+    "why": "There is one shared var i, and it is 3 by the time the timers run. With let it would print 0 1 2.",
+    "origin": "manual"
+  },
+  {
+    "id": "console-log-5-3-7eb6ae46",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(\"5\" + 3);\nconsole.log(\"5\" - 3);\nconsole.log(\"5\" * \"2\");\nconsole.log(\"five\" - 2);",
+    "answer": "53\n2\n10\nNaN",
+    "why": "The binary + operator performs string concatenation when one operand is a string. Other arithmetic operators like - and * coerce string operands to numbers, while non-numeric strings result in NaN.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "console-log-boolean-c67a4a77",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(Boolean(\"\"));\nconsole.log(Boolean(\"false\"));\nconsole.log(Boolean(0));\nconsole.log(Boolean([]));",
+    "answer": "false\ntrue\nfalse\ntrue",
+    "why": "Empty strings and zero are falsy values in JavaScript, coercing to false. Non-empty strings (like 'false') and objects/arrays are always truthy values.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "console-log-typeof-null-3c715d0d",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(typeof null);\nconsole.log(typeof undefined);\nconsole.log(typeof NaN);\nconsole.log(typeof []);",
+    "answer": "object\nundefined\nnumber\nobject",
+    "why": "Due to a historical bug in JavaScript, typeof null evaluates to 'object'. NaN is categorized under the number type, and arrays are fundamental objects.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-a-1-2-6c09415a",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "let a = [1, 2];\nlet b = a;\nb.push(3);\nconsole.log(a.length);\nconsole.log(b.length);",
+    "answer": "3\n3",
+    "why": "Arrays are stored by reference in memory, meaning both a and b point to the exact same array in the heap. Modifying b also modifies a.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "async-function-foo-d28b7c1f",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "async function foo() {\n  console.log(1);\n  await null;\n  console.log(2);\n}\nconsole.log(3);\nfoo();\nconsole.log(4);",
+    "answer": "3\n1\n4\n2",
+    "why": "console.log(3) runs synchronously. Calling foo() executes console.log(1), then await null pauses foo and schedules the remainder as a microtask, allowing synchronous console.log(4) to finish before console.log(2) executes.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "settimeout-console-log-a-0-2a72178b",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "setTimeout(() => console.log('A'), 0);\nPromise.resolve().then(() => {\n  console.log('B');\n  Promise.resolve().then(() => console.log('C'));\n});\nconsole.log('D');",
+    "answer": "D\nB\nC\nA",
+    "why": "Synchronous console.log('D') runs first. The outer promise microtask prints 'B' and queues a new microtask printing 'C', which drains completely before the event loop moves to the macrotask queue to print 'A'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "async-function-test-77062793",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "async function test() {\n  return 10;\n}\ntest()\n  .then(val => {\n    console.log(val);\n    return val + 5;\n  })\n  .then(val => console.log(val));",
+    "answer": "10\n15",
+    "why": "Async functions return a Promise resolving to their returned value. The first .then receives 10, prints it, and returns 15, which passes into the chained .then microtask printing 15.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "async-function-fail-1ca69cc9",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "async function fail() {\n  throw new Error('Oops');\n}\nfail()\n  .catch(() => 'Caught')\n  .then(res => console.log(res));\nconsole.log('Started');",
+    "answer": "Started\nCaught",
+    "why": "Throwing inside an async function converts the return value into a rejected promise. Synchronous console.log('Started') finishes first, then the .catch microtask handles the error, returning 'Caught' to the final .then block.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "promise-resolve-1-06c98950",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "Promise.resolve(1)\n  .then((val) => {\n    console.log(val);\n    return 2;\n  })\n  .then((val) => {\n    console.log(val);\n    throw 3;\n  })\n  .catch((err) => {\n    console.log(err);\n    return 4;\n  })\n  .then((val) => {\n    console.log(val);\n  });",
+    "answer": "1\n2\n3\n4",
+    "why": "Each .then handler passes its return value to the next link, while throwing 3 jumps execution directly to the .catch handler. The .catch handler returns 4, resolving the promise chain and passing 4 to the final .then.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "async-function-main-83975277",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "async function main() {\n  console.log('start');\n  await null;\n  console.log('end');\n}\nconsole.log('before');\nmain();\nconsole.log('after');",
+    "answer": "before\nstart\nafter\nend",
+    "why": "Synchronous statements run immediately in order, printing 'before' and 'start'. The await null statement pauses main and schedules its remaining execution as a microtask, allowing 'after' to print before 'end'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-p-new-promise-resolve-5a8b6a14",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const p = new Promise((resolve) => {\n  console.log(1);\n  resolve(2);\n  console.log(3);\n});\np.then((val) => console.log(val));\nconsole.log(4);",
+    "answer": "1\n3\n4\n2",
+    "why": "The Promise executor runs synchronously when constructed, printing 1 and 3. The resolved .then callback is pushed to the Microtask Queue, allowing synchronous console.log(4) to run before the microtask prints 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "async-function-step1-5626eb35",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "async function step1() {\n  return 'A';\n}\nasync function step2() {\n  const result = await step1();\n  console.log(result);\n  return 'B';\n}\nstep2().then((res) => console.log(res));\nconsole.log('C');",
+    "answer": "C\nA\nB",
+    "why": "Calling step2 invokes step1 synchronously, but await pauses step2 execution and queues microtasks. Synchronous code prints 'C' first, followed by microtask executions printing 'A' inside step2 and then 'B' from step2's resolved promise handler.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-refholder-315b218a",
+    "topic": "javascript",
+    "level": "Senior",
+    "code": "let refHolder = [];\nfunction createLeak() {\n  let innerVal = \"active\";\n  return function() {\n    return innerVal;\n  };\n}\nlet fn1 = createLeak();\nlet fn2 = createLeak();\nrefHolder.push(fn1);\nconsole.log(refHolder.length);\nfn1 = null;\nconsole.log(refHolder.length);",
+    "answer": "1\n1",
+    "why": "Setting local variable fn1 to null breaks its own reference binding, but the function object remains alive and reachable in memory because it was pushed into the refHolder array.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-map-new-map-13b9bc6c",
+    "topic": "javascript",
+    "level": "Senior",
+    "code": "const map = new Map();\nconst weak = new WeakMap();\n(function() {\n  let key1 = { id: 1 };\n  let key2 = { id: 2 };\n  map.set(key1, \"val1\");\n  weak.set(key2, \"val2\");\n  console.log(map.has(key1));\n  console.log(weak.has(key2));\n})();",
+    "answer": "true\ntrue",
+    "why": "Inside the active execution scope, both key objects exist and are held by local variables key1 and key2, so both lookup methods return true.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-hiddenclasstest-992f9acc",
+    "topic": "javascript",
+    "level": "Senior",
+    "code": "function HiddenClassTest() {\n  this.a = 1;\n}\nconst obj1 = new HiddenClassTest();\nconst obj2 = new HiddenClassTest();\nobj1.b = 2;\nobj2.b = 2;\nconsole.log(obj1.a + obj1.b);\ndelete obj1.a;\nconsole.log(obj1.a);",
+    "answer": "3\nundefined",
+    "why": "The sum evaluates properties a (1) and b (2) to output 3. Deleting property a removes it from the object instance, returning undefined on subsequent access.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-cache-new-set-27b23328",
+    "topic": "javascript",
+    "level": "Senior",
+    "code": "const cache = new Set();\nfunction track(obj) {\n  cache.add(obj);\n}\nlet item = { name: \"item1\" };\ntrack(item);\nconsole.log(cache.size);\nitem = null;\nconsole.log(cache.size);",
+    "answer": "1\n1",
+    "why": "A standard Set keeps strong references to stored items. Setting item = null removes the local pointer, but the object remains in the set, keeping the size at 1.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-element-react-createelement-div-id-test-hello-ce08df30",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "const element = React.createElement('div', { id: 'test' }, 'Hello');\nconsole.log(element.type);\nconsole.log(element.props.id);\nconsole.log(element.props.children);",
+    "answer": "div\ntest\nHello",
+    "why": "React.createElement produces a plain JavaScript object representing the UI element. Accessing element.type yields the string tag name, while element.props contains passed properties and nested children.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-parent-d6b71ecc",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function Parent() {\n  const name = \"Alice\";\n  console.log(\"Parent rendering\");\n  return Child({ name: name });\n}\nfunction Child(props) {\n  console.log(\"Child rendering: \" + props.name);\n  return null;\n}\nParent();",
+    "answer": "Parent rendering\nChild rendering: Alice",
+    "why": "Executing Parent logs its first console string and then synchronously invokes Child with the props object, printing the child log immediately after.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-defaultprops-color-blue-size-medium-8decf74f",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "const defaultProps = { color: 'blue', size: 'medium' };\nconst incomingProps = { size: 'large' };\nconst finalProps = { ...defaultProps, ...incomingProps };\n\nconsole.log(finalProps.color);\nconsole.log(finalProps.size);",
+    "answer": "blue\nlarge",
+    "why": "The object spread operator merges default properties with incoming properties, preserving unmatched keys like color while overwriting size with incoming values.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-updatecount-state-cc411040",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function updateCount(state) {\n  return { ...state, count: state.count + 1 };\n}\n\nconst initialState = { count: 0, title: 'Counter' };\nconst newState = updateCount(initialState);\n\nconsole.log(initialState.count);\nconsole.log(newState.count);\nconsole.log(initialState === newState);",
+    "answer": "0\n1\nfalse",
+    "why": "Immutable object copies preserve the original state unchanged while returning a distinct object reference with updated values.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-items-apple-banana-cherry-7b6aa859",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "const items = ['Apple', 'Banana', 'Cherry'];\nconst elementList = items.map((item) => item.toUpperCase());\nelementList.forEach((item) => console.log(item));",
+    "answer": "APPLE\nBANANA\nCHERRY",
+    "why": "The Array.prototype.map method transforms each fruit string to uppercase, and forEach logs each processed item line by line.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-renderstatus-isonline-hasmessage-4a2c59bb",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function renderStatus(isOnline, hasMessage) {\n  const status = isOnline ? (hasMessage ? 'Active Chat' : 'Online') : 'Offline';\n  console.log(status);\n}\nrenderStatus(true, false);\nrenderStatus(true, true);\nrenderStatus(false, true);",
+    "answer": "Online\nActive Chat\nOffline",
+    "why": "The nested ternary expression checks online status first; if online, it evaluates hasMessage to determine whether to output 'Active Chat' or 'Online'.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-count-0-5a4d0d6c",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "const count = 0;\nconst element = count && 'Has Items';\nconsole.log(element);",
+    "answer": "0",
+    "why": "The logical AND operator returns the left operand when it evaluates to falsy, so 0 is evaluated and printed rather than false or nothing.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-list-id-101-name-task-1-id-102-name-task-2-00e33733",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "const list = [{ id: 101, name: 'Task 1' }, { id: 102, name: 'Task 2' }];\nconst keys = list.map((item) => item.id);\nconsole.log(keys.length);\nconsole.log(keys[0]);",
+    "answer": "2\n101",
+    "why": "Mapping the list array extracts the id property of each object into a new array of length 2, with the first key being 101.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-render-props-5d85fe95",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function render(props) {\n  console.log('render:' + props.count);\n  return function cleanup() {\n    console.log('cleanup:' + props.count);\n  };\n}\nlet cleanup = render({ count: 1 });\ncleanup();\ncleanup = render({ count: 2 });",
+    "answer": "render:1\ncleanup:1\nrender:2",
+    "why": "Functions execute synchronously in sequence, so the first render logs its count, the returned cleanup function logs when invoked, and the second render follows.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-state-0-89fa9205",
+    "topic": "react",
+    "level": "Mid",
+    "code": "let state = 0;\nfunction setState(updater) {\n  if (typeof updater === 'function') {\n    state = updater(state);\n  } else {\n    state = updater;\n  }\n}\nsetState(state + 1);\nsetState(state + 1);\nconsole.log(state);\nsetState(prev => prev + 1);\nsetState(prev => prev + 1);\nconsole.log(state);",
+    "answer": "1\n3",
+    "why": "Passing state + 1 evaluates the current state value twice before updating, whereas functional updater callbacks receive the latest updated state sequentially.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-usememomock-factory-deps-prev-720a5019",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function useMemoMock(factory, deps, prev) {\n  if (prev && deps.every((d, i) => d === prev.deps[i])) {\n    console.log('cached');\n    return prev.value;\n  }\n  console.log('computed');\n  return { value: factory(), deps };\n}\nlet cache = useMemoMock(() => 20, [1, 'a'], null);\ncache = useMemoMock(() => 20, [1, 'a'], cache);\ncache = useMemoMock(() => 20, [1, 'b'], cache);",
+    "answer": "computed\ncached\ncomputed",
+    "why": "The memoization helper computes on initial call, returns the cached result when dependencies match [1, 'a'], and re-computes when dependencies change to [1, 'b'].",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-checkdeps-prevdeps-nextdeps-113bfee6",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function checkDeps(prevDeps, nextDeps) {\n  if (!prevDeps) return true;\n  return nextDeps.some((dep, index) => !Object.is(dep, prevDeps[index]));\n}\nconsole.log(checkDeps([1, 'hello'], [1, 'hello']) ? 'run' : 'skip');\nconsole.log(checkDeps([1, {}], [1, {}]) ? 'run' : 'skip');\nconsole.log(checkDeps([NaN], [NaN]) ? 'run' : 'skip');",
+    "answer": "skip\nrun\nskip",
+    "why": "Primitives with identical values produce skip, object literals {} create distinct references causing Object.is to return false and trigger run, while Object.is(NaN, NaN) evaluates to true yielding skip.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateeffectlifecycle-be0b7966",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateEffectLifecycle() {\n  let cleanup = null;\n  function runEffect(effect) {\n    if (cleanup) cleanup();\n    cleanup = effect();\n  }\n  runEffect(() => {\n    console.log('effect 1');\n    return () => console.log('cleanup 1');\n  });\n  runEffect(() => {\n    console.log('effect 2');\n    return () => console.log('cleanup 2');\n  });\n}\nsimulateEffectLifecycle();",
+    "answer": "effect 1\ncleanup 1\neffect 2",
+    "why": "The first effect runs and returns its cleanup function. Before executing the second effect, the cleanup function from the previous effect is executed.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatefetchracecondition-b154266b",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateFetchRaceCondition() {\n  const responses = [];\n  function createFetcher(id, data) {\n    return {\n      id,\n      execute: (cb) => cb(data)\n    };\n  }\n  let activeId = 2;\n  const req1 = createFetcher(1, 'User 1 Data');\n  const req2 = createFetcher(2, 'User 2 Data');\n  req2.execute((res) => responses.push(res));\n  req1.execute((res) => {\n    if (req1.id === activeId) responses.push(res);\n  });\n  console.log(responses.length);\n  console.log(responses[0]);\n}\nsimulateFetchRaceCondition();",
+    "answer": "1\nUser 2 Data",
+    "why": "Request 2 completes and adds User 2 Data to responses. Request 1 executes later, but its ID does not match activeId, so it is ignored.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-checkeffectdeps-prevdeps-nextdeps-12a13bce",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function checkEffectDeps(prevDeps, nextDeps) {\n  if (!prevDeps || !nextDeps) return true;\n  return nextDeps.some((dep, index) => !Object.is(dep, prevDeps[index]));\n}\nconst deps1 = [1, 'fetch'];\nconst deps2 = [1, 'fetch'];\nconst deps3 = [2, 'fetch'];\nconsole.log(checkEffectDeps(deps1, deps2));\nconsole.log(checkEffectDeps(deps2, deps3));",
+    "answer": "false\ntrue",
+    "why": "checkEffectDeps returns true if any dependency has changed. The elements in deps1 and deps2 match, while deps2 and deps3 differ in the first index.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateasynceffect-f851d2b8",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateAsyncEffect() {\n  const logs = [];\n  function effectBody() {\n    logs.push('sync start');\n    Promise.resolve('fetched data').then((val) => {\n      logs.push(val);\n      console.log(logs.join(', '));\n    });\n    logs.push('sync end');\n  }\n  effectBody();\n}\nsimulateAsyncEffect();",
+    "answer": "sync start, sync end, fetched data",
+    "why": "Synchronous statements log sync start and sync end first. The promise microtask completes after the synchronous execution finishes.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateimmerreducer-state-action-d0de7eaf",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateImmerReducer(state, action) {\n  const nextState = { ...state };\n  if (action.type === 'increment') {\n    nextState.count += 1;\n  }\n  return nextState;\n}\nconst s1 = { count: 0 };\nconst s2 = simulateImmerReducer(s1, { type: 'increment' });\nconsole.log(s1.count);\nconsole.log(s2.count);",
+    "answer": "0\n1",
+    "why": "The function returns a shallow copy with an updated count value, leaving the original object s1 unmutated with count remaining 0.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatecontextcheck-prevval-nextval-b469b21a",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateContextCheck(prevVal, nextVal) {\n  const hasChanged = !Object.is(prevVal, nextVal);\n  console.log(hasChanged);\n}\nconst valA = { theme: 'dark' };\nconst valB = { theme: 'dark' };\nconst valC = valA;\nsimulateContextCheck(valA, valB);\nsimulateContextCheck(valA, valC);",
+    "answer": "true\nfalse",
+    "why": "Context uses Object.is for reference equality checks. Comparing two separate object literals returns false (so hasChanged is true), whereas comparing equal reference pointers returns true (so hasChanged is false).",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-createsimplestore-reducer-initialstate-79f881e1",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function createSimpleStore(reducer, initialState) {\n  let state = initialState;\n  const listeners = [];\n  return {\n    getState: () => state,\n    dispatch: (action) => {\n      state = reducer(state, action);\n      listeners.forEach(l => l());\n    },\n    subscribe: (listener) => { listeners.push(listener); }\n  };\n}\nfunction counterReducer(state = { count: 10 }, action) {\n  if (action.type === 'add') return { count: state.count + action.payload };\n  return state;\n}\nconst store = createSimpleStore(counterReducer, { count: 10 });\nstore.subscribe(() => console.log(store.getState().count));\nstore.dispatch({ type: 'add', payload: 5 });\nstore.dispatch({ type: 'add', payload: 2 });",
+    "answer": "15\n17",
+    "why": "Each action dispatch executes the reducer function to produce updated state and triggers the subscribed callback which logs the latest count.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-mockcreateaction-type-a26aa0c3",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function mockCreateAction(type) {\n  const actionCreator = (payload) => ({ type, payload });\n  actionCreator.toString = () => type;\n  return actionCreator;\n}\nconst increment = mockCreateAction('counter/increment');\nconsole.log(increment(5).type);\nconsole.log(String(increment));",
+    "answer": "counter/increment\ncounter/increment",
+    "why": "Redux Toolkit action creators override toString to return their type string, matching both the returned action's type property and string coercion.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-checkshallowequal-obja-objb-863ed8c4",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function checkShallowEqual(objA, objB) {\n  const keysA = Object.keys(objA);\n  const keysB = Object.keys(objB);\n  if (keysA.length !== keysB.length) return false;\n  for (let key of keysA) {\n    if (objA[key] !== objB[key]) return false;\n  }\n  return true;\n}\nconst fn1 = () => {};\nconst fn2 = () => {};\nconsole.log(checkShallowEqual({ a: 1, fn: fn1 }, { a: 1, fn: fn1 }));\nconsole.log(checkShallowEqual({ a: 1, fn: fn1 }, { a: 1, fn: fn2 }));",
+    "answer": "true\nfalse",
+    "why": "React.memo compares props shallowly using strict equality. Identical reference functions return true, whereas newly created inline function instances return false.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatetransitionpriority-e377a5f2",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateTransitionPriority() {\n  let status = 'idle';\n  function startTransition(callback) {\n    status = 'pending';\n    console.log(status);\n    callback();\n    status = 'completed';\n  }\n  console.log(status);\n  startTransition(() => {\n    console.log('executing transition');\n  });\n  console.log(status);\n}\nsimulateTransitionPriority();",
+    "answer": "idle\npending\nexecuting transition\ncompleted",
+    "why": "Transitions log state steps synchronously in sequential execution during simulation. The pending status sets before executing the transition callback.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatebatching-8de1c088",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateBatching() {\n  let renders = 0;\n  let state = { count: 0, flag: false };\n  function render() {\n    renders++;\n  }\n  function updateState(newCount, newFlag) {\n    state.count = newCount;\n    state.flag = newFlag;\n    render();\n  }\n  updateState(1, true);\n  updateState(2, false);\n  console.log('Renders:', renders);\n  console.log('Final count:', state.count);\n}\nsimulateBatching();",
+    "answer": "Renders: 2\nFinal count: 2",
+    "why": "Without React 18 automatic batching queues, direct sequential synchronous invocation updates state and triggers render execution each time.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-customcomparator-prevprops-nextprops-b8c11a4e",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function customComparator(prevProps, nextProps) {\n  return prevProps.user.id === nextProps.user.id;\n}\nconst prev = { user: { id: 42, name: 'Alice' } };\nconst next = { user: { id: 42, name: 'Bob' } };\nconsole.log(prev.user === next.user);\nconsole.log(customComparator(prev, next));",
+    "answer": "false\ntrue",
+    "why": "Strict object equality checks reference identity, which returns false. The custom comparator explicitly isolates primitive properties, returning true to bypass rendering.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-mymodule-f396189b",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "const myModule = {\n  exports: { name: 'Node' }\n};\nlet exp = myModule.exports;\nexp.version = 18;\nexp = { name: 'Express' };\nconsole.log(myModule.exports.name);\nconsole.log(myModule.exports.version);",
+    "answer": "Node\n18",
+    "why": "Mutating properties on exp alters the shared myModule.exports object, but reassigning exp to a new object breaks the reference without modifying myModule.exports.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-listeners-d2fb4539",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "const listeners = [];\nfunction on(event, fn) {\n  listeners.push(fn);\n}\nfunction emit(event, data) {\n  for (const fn of listeners) {\n    fn(data);\n  }\n}\non('data', (val) => console.log(val * 2));\non('data', (val) => console.log(val + 10));\nemit('data', 5);",
+    "answer": "10\n15",
+    "why": "Registered event listeners are stored sequentially in an array and executed in the order they were registered when the event emits.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-stepone-a98bf822",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function stepOne() {\n  console.log(1);\n  stepTwo();\n  console.log(2);\n}\nfunction stepTwo() {\n  console.log(3);\n}\nstepOne();",
+    "answer": "1\n3\n2",
+    "why": "Functions execute synchronously in the call stack, so stepOne logs 1, enters stepTwo to log 3, and resumes stepOne to log 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-cache-8f1598d1",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "const cache = {};\nfunction setConfig(key, val) {\n  cache[key] = val;\n}\nsetConfig('port', 8080);\nconsole.log(cache.port);\nsetConfig('port', 3000);\nconsole.log(cache.port);",
+    "answer": "8080\n3000",
+    "why": "The cache object keeps a persistent reference in memory, reflecting property modifications synchronously when updated.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-stack-eae9cfa9",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "const stack = [];\nfunction use(fn) {\n  stack.push(fn);\n}\nfunction execute(index = 0) {\n  if (index < stack.length) {\n    stack[index](() => execute(index + 1));\n  }\n}\nuse((next) => {\n  console.log('Middleware 1');\n  next();\n});\nuse((next) => {\n  console.log('Middleware 2');\n});\nuse((next) => {\n  console.log('Middleware 3');\n  next();\n});\nexecute();",
+    "answer": "Middleware 1\nMiddleware 2",
+    "why": "Middleware 1 prints its message and calls next(), moving to Middleware 2. Middleware 2 prints its message but does not call next(), terminating the execution chain before Middleware 3 can run.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-routes-7c7f8334",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "const routes = [\n  { path: '/users', method: 'GET', action: () => console.log('Get Users') },\n  { path: '/users', method: 'POST', action: () => console.log('Create User') }\n];\nfunction dispatch(path, method) {\n  const route = routes.find(r => r.path === path && r.method === method);\n  if (route) route.action();\n}\ndispatch('/users', 'POST');\ndispatch('/users', 'GET');",
+    "answer": "Create User\nGet Users",
+    "why": "The dispatch function finds matching route objects based on exact path and HTTP method combinations, executing their corresponding action callbacks in order.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-runpipeline-haserror-7fa69822",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function runPipeline(hasError) {\n  const handlers = [\n    (err, next) => {\n      if (err) return console.log('Error Handled: ' + err);\n      console.log('Normal Handler');\n      next();\n    }\n  ];\n  if (hasError) {\n    handlers[0]('Database Failure', () => {});\n  } else {\n    handlers[0](null, () => {});\n  }\n}\nrunPipeline(true);\nrunPipeline(false);",
+    "answer": "Error Handled: Database Failure\nNormal Handler",
+    "why": "When passed an error argument, the handler logs the error message string. When passed null for the error argument, it executes the standard branch printing 'Normal Handler'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-extractparams-pattern-url-38e39256",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function extractParams(pattern, url) {\n  const patternParts = pattern.split('/');\n  const urlParts = url.split('/');\n  const params = {};\n  patternParts.forEach((part, idx) => {\n    if (part.startsWith(':')) {\n      params[part.slice(1)] = urlParts[idx];\n    }\n  });\n  return params;\n}\nconst parsed = extractParams('/store/:category/item/:id', '/store/books/item/108');\nconsole.log(parsed.category);\nconsole.log(parsed.id);",
+    "answer": "books\n108",
+    "why": "The function identifies segments starting with ':' as parameter keys and assigns the corresponding URL values, outputting 'books' and '108' on separate lines.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-logs-d671c2b9",
+    "topic": "node",
+    "level": "Mid",
+    "code": "const logs = [];\nconst stack = [\n  (req, next) => { logs.push('start'); next(); },\n  (req, next) => { logs.push('validate'); next('invalid input'); },\n  (req, next) => { logs.push('process'); next(); },\n  (err, req, next) => { logs.push('handled: ' + err); }\n];\n\nfunction dispatch(index, err) {\n  if (index >= stack.length) return;\n  const layer = stack[index];\n  if (err) {\n    if (layer.length === 3) {\n      layer(err, {}, (e) => dispatch(index + 1, e));\n    } else {\n      dispatch(index + 1, err);\n    }\n  } else {\n    if (layer.length === 2) {\n      layer({}, (e) => dispatch(index + 1, e));\n    } else {\n      dispatch(index + 1);\n    }\n  }\n}\n\ndispatch(0);\nlogs.forEach(l => console.log(l));",
+    "answer": "start\nvalidate\nhandled: invalid input",
+    "why": "When next('invalid input') is called, the pipeline skips regular middleware (length 2) and forwards the error directly to the error-handling layer (length 3). The third regular layer 'process' is bypassed entirely.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-validate-schema-data-33abab05",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function validate(schema, data) {\n  const errors = [];\n  for (const field in schema) {\n    const rules = schema[field];\n    const val = data[field];\n    if (rules.required && (val === undefined || val === null)) {\n      errors.push(field + ' is required');\n    } else if (rules.type && typeof val !== rules.type) {\n      errors.push(field + ' must be ' + rules.type);\n    }\n  }\n  return errors;\n}\n\nconst schema = {\n  username: { required: true, type: 'string' },\n  age: { required: true, type: 'number' }\n};\n\nconst input = { username: 'alex', age: '25' };\nconst res = validate(schema, input);\nconsole.log(res.length);\nconsole.log(res[0]);",
+    "answer": "1\nage must be number",
+    "why": "The input contains age as a string value '25' instead of a primitive number. The validation logic detects the type mismatch and returns a single error message.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateasyncroute-haserror-c74a7612",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function simulateAsyncRoute(hasError) {\n  const state = [];\n  const handler = async () => {\n    state.push('step 1');\n    if (hasError) throw new Error('db fail');\n    state.push('step 2');\n  };\n\n  handler()\n    .then(() => state.push('success'))\n    .catch((err) => state.push('caught: ' + err.message));\n\n  return state;\n}\n\nconst result = simulateAsyncRoute(true);\nconsole.log(result.join(' -> '));",
+    "answer": "step 1",
+    "why": "Async functions execute synchronously until an error is thrown or an await statement is reached. The function returns the state array synchronously before microtasks (.catch callback) run.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-baseerror-extends-error-6aa110c4",
+    "topic": "node",
+    "level": "Mid",
+    "code": "class BaseError extends Error {\n  constructor(message, status = 500) {\n    super(message);\n    this.status = status;\n  }\n}\n\nclass ValidationError extends BaseError {\n  constructor(message) {\n    super(message, 400);\n  }\n}\n\nclass NotFoundError extends BaseError {\n  constructor(message) {\n    super(message, 404);\n  }\n}\n\nconst err1 = new ValidationError('Invalid payload');\nconst err2 = new NotFoundError('User missing');\n\nconsole.log(err1.constructor.name + ': ' + err1.status);\nconsole.log(err2.constructor.name + ': ' + err2.status);\nconsole.log(err1 instanceof BaseError);",
+    "answer": "ValidationError: 400\nNotFoundError: 404\ntrue",
+    "why": "Custom error classes inherit properties and status codes set in super constructors. Both instances inherit from BaseError and retain their specific class names and HTTP status codes.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "console-log-start-fed786ed",
+    "topic": "node",
+    "level": "Senior",
+    "code": "console.log('start');\nqueueMicrotask(() => console.log('microtask'));\nsetTimeout(() => console.log('timeout'), 0);\nPromise.resolve().then(() => console.log('promise'));\nconsole.log('end');",
+    "answer": "start\nend\nmicrotask\npromise\ntimeout",
+    "why": "Synchronous code runs first, followed by microtasks queued via queueMicrotask and Promise callbacks in FIFO order. Timer callbacks like setTimeout execute in subsequent event loop iterations.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-batchgenerator-items-size-3ac3de09",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function* batchGenerator(items, size) {\n  for (let i = 0; i < items.length; i += size) {\n    yield items.slice(i, i + size);\n  }\n}\nconst data = [10, 20, 30, 40, 50];\nconst batches = batchGenerator(data, 2);\nfor (const batch of batches) {\n  console.log(batch.reduce((acc, val) => acc + val, 0));\n}",
+    "answer": "30\n70\n50",
+    "why": "The generator splits the array into chunks of size 2 ([10, 20], [30, 40], [50]), and reducing each yielded chunk outputs their respective sums.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-simplelru-a9738cbd",
+    "topic": "node",
+    "level": "Senior",
+    "code": "class SimpleLRU {\n  constructor(limit) {\n    this.limit = limit;\n    this.cache = new Map();\n  }\n  get(key) {\n    if (!this.cache.has(key)) return null;\n    const val = this.cache.get(key);\n    this.cache.delete(key);\n    this.cache.set(key, val);\n    return val;\n  }\n  set(key, val) {\n    if (this.cache.has(key)) this.cache.delete(key);\n    else if (this.cache.size >= this.limit) {\n      const firstKey = this.cache.keys().next().value;\n      this.cache.delete(firstKey);\n    }\n    this.cache.set(key, val);\n  }\n}\nconst lru = new SimpleLRU(2);\nlru.set('a', 1);\nlru.set('b', 2);\nlru.get('a');\nlru.set('c', 3);\nconsole.log(lru.get('a'));\nconsole.log(lru.get('b'));\nconsole.log(lru.get('c'));",
+    "answer": "1\nnull\n3",
+    "why": "Accessing 'a' refreshes its position in Map insertion order, making 'b' the least recently used entry which is evicted when 'c' is inserted.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-workerpool-ded5774e",
+    "topic": "node",
+    "level": "Senior",
+    "code": "class WorkerPool {\n  constructor(size) {\n    this.workers = Array.from({ length: size }, (_, i) => `worker_${i + 1}`);\n    this.currentIndex = 0;\n  }\n  getNextWorker() {\n    const worker = this.workers[this.currentIndex];\n    this.currentIndex = (this.currentIndex + 1) % this.workers.length;\n    return worker;\n  }\n}\nconst pool = new WorkerPool(3);\nconsole.log(pool.getNextWorker());\nconsole.log(pool.getNextWorker());\nconsole.log(pool.getNextWorker());\nconsole.log(pool.getNextWorker());",
+    "answer": "worker_1\nworker_2\nworker_3\nworker_1",
+    "why": "The pool cycles through worker identifiers using modulo arithmetic, demonstrating round-robin allocation logic across 3 instances.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-projectdocument-doc-projection-0538bde6",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function projectDocument(doc, projection) {\n  const result = {};\n  for (const key of Object.keys(projection)) {\n    if (projection[key] === 1 && doc.hasOwnProperty(key)) {\n      result[key] = doc[key];\n    }\n  }\n  return result;\n}\n\nconst user = { _id: \"u123\", name: \"Alice\", email: \"alice@test.com\", age: 30 };\nconst projected = projectDocument(user, { name: 1, age: 1 });\nconsole.log(Object.keys(projected).join(','));\nconsole.log(projected.name);\nconsole.log(projected.age);",
+    "answer": "name,age\nAlice\n30",
+    "why": "The projection function iterates over keys set to 1 in the projection specifier and constructs a new object containing only name and age. Joining Object.keys produces name,age, followed by the printed values.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-applybucketpattern-measurements-maxbucketsize-f8671366",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function applyBucketPattern(measurements, maxBucketSize) {\n  const buckets = [];\n  let currentBucket = null;\n\n  for (const item of measurements) {\n    if (!currentBucket || currentBucket.count >= maxBucketSize) {\n      currentBucket = { count: 0, sum: 0 };\n      buckets.push(currentBucket);\n    }\n    currentBucket.count++;\n    currentBucket.sum += item;\n  }\n  return buckets;\n}\n\nconst data = [10, 20, 30, 40, 50];\nconst result = applyBucketPattern(data, 2);\nconsole.log(result.length);\nconsole.log(result[0].sum);\nconsole.log(result[2].sum);",
+    "answer": "3\n30\n50",
+    "why": "The data is grouped into buckets with a maximum size of 2, producing 3 buckets containing [10, 20], [30, 40], and [50]. The length is 3, the first bucket sum is 30, and the third bucket sum is 50.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateoptimisticlock-doc-updatefn-maxretries-256d1c42",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function simulateOptimisticLock(doc, updateFn, maxRetries) {\n  let current = { ...doc };\n  let attempts = 0;\n  \n  while (attempts < maxRetries) {\n    attempts++;\n    const versionBefore = current.__v;\n    const updated = updateFn(current);\n    if (versionBefore === current.__v) {\n      updated.__v += 1;\n      return { success: true, attempts, doc: updated };\n    }\n  }\n  return { success: false, attempts, doc: current };\n}\n\nconst item = { id: 1, stock: 10, __v: 0 };\nconst res = simulateOptimisticLock(item, (d) => {\n  d.stock -= 2;\n  return d;\n}, 3);\n\nconsole.log(res.success);\nconsole.log(res.attempts);\nconsole.log(res.doc.stock);\nconsole.log(res.doc.__v);",
+    "answer": "true\n1\n8\n1",
+    "why": "Optimistic locking checks matching versions before updating. On the first attempt, __v is equal to 0, stock decreases from 10 to 8, and __v increments to 1.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-resolvereference-doc-lookuptable-992e1682",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function resolveReference(doc, lookupTable) {\n  const resolved = { ...doc };\n  if (resolved.authorId && lookupTable[resolved.authorId]) {\n    resolved.author = lookupTable[resolved.authorId];\n    delete resolved.authorId;\n  }\n  return resolved;\n}\n\nconst users = { 'u1': { name: 'Bob' }, 'u2': { name: 'Carol' } };\nconst post = { id: 'p100', title: 'MongoDB Schema', authorId: 'u1' };\n\nconst outputDoc = resolveReference(post, users);\nconsole.log(outputDoc.authorId === undefined);\nconsole.log(outputDoc.author.name);",
+    "answer": "true\nBob",
+    "why": "The resolveReference function simulates a MongoDB $lookup join by substituting authorId with the matching user object from lookupTable and removing authorId.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-countoperations-n-014622cc",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "function countOperations(n) {\n  let count = 0;\n  for (let i = 0; i < n; i++) {\n    for (let j = 0; j < n; j++) {\n      count++;\n    }\n  }\n  console.log(count);\n}\ncountOperations(3);",
+    "answer": "9",
+    "why": "The nested loops execute 3 times each, resulting in 3 multiplied by 3 total iterations, which equals 9 operations (O(n^2)).",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-logsteps-n-0b68bcf6",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "function logSteps(n) {\n  let steps = 0;\n  for (let i = n; i > 1; i = Math.floor(i / 2)) {\n    steps++;\n  }\n  console.log(steps);\n}\nlogSteps(16);",
+    "answer": "4",
+    "why": "The loop cuts the value of i in half each step (16 to 8 to 4 to 2), executing 4 times before i becomes 1 (O(log n)).",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-combinedcomplexity-arr-bb5959ad",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "function combinedComplexity(arr) {\n  let count = 0;\n  for (let i = 0; i < arr.length; i++) {\n    count++;\n  }\n  for (let j = 0; j < arr.length; j++) {\n    count++;\n  }\n  console.log(count);\n}\ncombinedComplexity([1, 2, 3, 4]);",
+    "answer": "8",
+    "why": "The function runs two independent loops sequentially, each running 4 times, leading to 4 plus 4 operations.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-constantcheck-arr-c24e2d77",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "function constantCheck(arr) {\n  let result = 0;\n  result += arr[0];\n  result += arr[arr.length - 1];\n  console.log(result);\n}\nconstantCheck([10, 20, 30, 40]);",
+    "answer": "50",
+    "why": "Accessing elements by index takes constant time O(1), adding the first item (10) and last item (40) to yield 50.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-stack-89f2cb9e",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "let stack = [];\nstack.push(10);\nstack.push(20);\nstack.push(30);\nconsole.log(stack.pop());\nconsole.log(stack[stack.length - 1]);",
+    "answer": "30\n20",
+    "why": "The pop() method removes and returns the top element of the stack (30). Accessing stack[stack.length - 1] peeks at the top element remaining without removing it, which is 20.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-queue-1-2-3-ada3ca8d",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "let queue = [1, 2, 3];\nqueue.push(4);\nconsole.log(queue.shift());\nconsole.log(queue.length);\nconsole.log(queue[0]);",
+    "answer": "1\n3\n2",
+    "why": "The push(4) call adds 4 to the end. The shift() method dequeues the first element (1), leaving [2, 3, 4] with a length of 3, so index 0 is now 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-processarray-arr-724ffd1c",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "function processArray(arr) {\n  let result = [];\n  while (arr.length > 0) {\n    result.push(arr.pop());\n  }\n  return result;\n}\nlet nums = [5, 10, 15];\nlet output = processArray(nums);\nconsole.log(output[0]);\nconsole.log(nums.length);",
+    "answer": "15\n0",
+    "why": "The while loop repeatedly pops elements from the end of nums (15, 10, 5) into result, making 15 the first item of output while completely emptying nums.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-arr-10-20-30-40-67a664dd",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "let arr = [10, 20, 30, 40];\narr.length = 2;\nconsole.log(arr[1]);\nconsole.log(arr[2]);",
+    "answer": "20\nundefined",
+    "why": "Setting the length property to 2 truncates the array, keeping elements at indices 0 and 1 (10 and 20). Accessing index 2 returns undefined because that element was deleted.",
+    "verified": true,
+    "origin": "gemini"
   }
 ]

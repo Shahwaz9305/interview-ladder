@@ -1,33 +1,35 @@
-import { notFound } from 'next/navigation';
-import items from '@/data/quiz.json';
-import { topics } from '@/data/topics';
-import { byLevel } from '@/lib/filter';
-import LevelFilter from '@/components/LevelFilter';
-import SectionTabs from '@/components/SectionTabs';
-import Quiz from '@/components/Quiz';
+import data from '@/data/quiz.json'
+import SectionTabs from '@/components/SectionTabs'
+import FilterBar from '@/components/FilterBar'
+import Pagination from '@/components/Pagination'
+import Quiz from '@/components/Quiz'
+import { topicMeta } from '@/lib/seo'
+import { parseFilters, filterItems } from '@/lib/filter'
+import { paginate } from '@/lib/paginate'
 
-export function generateStaticParams() {
-  return topics.map(t => ({ topic: t.slug }));
+export async function generateMetadata({ params }) {
+  return topicMeta(await params, 'Quiz')
 }
 
 export default async function QuizPage({ params, searchParams }) {
-  const { topic } = await params;
-  const { level } = await searchParams;
-  const info = topics.find(t => t.slug === topic);
-  if (!info) notFound();
+  const { topic } = await params
+  const sp = await searchParams
+  const { level, origin } = parseFilters(sp)
 
-  const list = byLevel(items, topic, level);
+  const list = filterItems(data.filter((x) => x.topic === topic), { level, origin })
+  const { items, page, pages, total } = paginate(list, sp.page)
+  const basePath = `/quiz/${topic}`
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="mb-4 text-2xl font-bold">{info.name} quiz</h1>
+    <main className="mx-auto max-w-3xl px-4 py-8">
+      {/* keep your <SectionTabs ... /> here */}
+      <FilterBar basePath={basePath} level={level} origin={origin} />
       <SectionTabs topic={topic} current="quiz" />
-      <LevelFilter basePath={`/quiz/${topic}`} current={level} />
-      {list.length === 0 ? (
-        <p>No questions here yet.</p>
-      ) : (
-        <Quiz key={`${topic}-${level}`} items={list} />
-      )}
+      <p className="mb-4 text-sm text-[color:var(--muted)]">{total} questions</p>
+
+      <Quiz key={`${level}-${origin}-${page}`} questions={items} />
+
+      <Pagination basePath={basePath} level={level} origin={origin} page={page} pages={pages} />
     </main>
-  );
+  )
 }

@@ -1,1 +1,19 @@
-{}
+{
+  "javascript|Beginner|Variables, data types and type coercion": true,
+  "javascript|Mid|Event loop and async code": true,
+  "javascript|Mid|Promises and async/await": true,
+  "javascript|Senior|Memory leaks and performance": true,
+  "react|Beginner|Components, props and state": true,
+  "react|Beginner|Lists, keys and conditional rendering": true,
+  "react|Mid|Hooks and re-rendering": true,
+  "react|Mid|useEffect and data fetching": true,
+  "react|Mid|Context API and Redux Toolkit": true,
+  "react|Senior|React performance optimisation": true,
+  "node|Beginner|Node.js basics and modules": true,
+  "node|Beginner|Express routing and middleware": true,
+  "node|Mid|Error handling and validation in Express": true,
+  "node|Senior|Scaling Node.js applications": true,
+  "node|Senior|MongoDB schema design and transactions": true,
+  "dsa|Beginner|Big O notation": true,
+  "dsa|Beginner|Arrays, stacks and queues": true
+}
