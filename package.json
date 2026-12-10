@@ -15,7 +15,8 @@
     "tag:origin": "node scripts/tag-origin.mjs",
     "fix:markdown": "node scripts/fix-markdown.mjs",
     "gen": "node --env-file=.env.local scripts/gen.mjs",
-    "merge:all": "node scripts/merge-all.mjs"
+    "merge:all": "node scripts/merge-all.mjs",
+    "import:js": "node scripts/import-js.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.8.0",

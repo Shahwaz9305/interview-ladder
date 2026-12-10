@@ -6250,5 +6250,785 @@
     "sourceUrl": "https://github.com/sudheerj/reactjs-interview-questions",
     "license": "MIT",
     "dedented": true
+  },
+  {
+    "id": "what-is-the-difference-between-let-const-and-var-regarding-s",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the difference between let, const, and var regarding scope and reassignment?",
+    "answer": "The var keyword is function-scoped and allows both variable re-declaration and reassignment. In contrast, let and const are block-scoped, which prevents accidental scope pollution and re-declaration in the same block. While let allows variables to be reassigned later, const creates a read-only reference that prohibits reassignment.",
+    "example": "Think of const like a social security number that never changes, whereas let is like your age which increments every year.",
+    "code": "let age = 25;\nage = 26;\nconst birthYear = 1998;\nvar name = \"Alice\";\nconsole.log(age, birthYear, name);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-are-primitive-data-types-in-javascript-and-how-are-they",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What are primitive data types in JavaScript, and how are they stored in memory?",
+    "answer": "Primitive data types represent single immutable values and include String, Number, Boolean, Null, Undefined, Symbol, and BigInt. Primitive values are stored directly in stack memory and are accessed by value. When you assign a primitive variable to another, JavaScript creates an independent copy of that value.",
+    "example": "Handing a friend a printed photocopy of a recipe is like passing a primitive value, as changing their copy does not alter yours.",
+    "code": "let count1 = 10;\nlet count2 = count1;\ncount2 = 20;\nconsole.log(count1);\nconsole.log(count2);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-implicit-and-explicit-type-co",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the difference between implicit and explicit type coercion?",
+    "answer": "Implicit type coercion happens automatically when the JavaScript engine converts values between different data types during operations. Explicit type coercion occurs when a developer manually converts a value's type using built-in constructors like Number(), String(), or Boolean(). Relying on implicit coercion can lead to unexpected runtime bugs, so explicit conversion is preferred.",
+    "example": "Implicit coercion is like an automated currency exchange at a checkout counter, while explicit coercion is manually converting your cash at a bank before shopping.",
+    "code": "let implicitStr = \"5\" + 2;\nlet implicitNum = \"5\" - 2;\nlet explicitStr = String(100);\nlet explicitNum = Number(\"42\");",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-null-and-undefined-differ-from-each-other-in-javascri",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How do null and undefined differ from each other in JavaScript?",
+    "answer": "The undefined value signifies that a variable has been declared but has not yet been assigned a value. Conversely, null is an intentional assignment used to represent the deliberate absence of any object value. Additionally, typeof undefined returns 'undefined', while typeof null historically returns 'object'.",
+    "example": "Undefined is like a blank form field that has not been touched yet, whereas null is like checking a box that explicitly says 'N/A'.",
+    "code": "let user;\nlet selectedItem = null;\nconsole.log(user);\nconsole.log(selectedItem);\nconsole.log(typeof user, typeof selectedItem);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-loose-equality-differ-from-strict-equality",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does loose equality (==) differ from strict equality (===)?",
+    "answer": "Loose equality (==) compares two values after attempting to coerce them into a common type. Strict equality (===) compares both the value and the type without performing any implicit type conversion. Developers generally favor strict equality to avoid surprising behavior caused by implicit conversion rules.",
+    "example": "Loose equality is like treating two people as identical because they share the same first name, whereas strict equality verifies full name and birthdate.",
+    "code": "console.log(5 == \"5\");\nconsole.log(5 === \"5\");\nconsole.log(false == 0);\nconsole.log(false === 0);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-queuemicrotask-and-how-does-it-differ-from-schedulin",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is queueMicrotask, and how does it differ from scheduling a microtask using Promise.resolve().then()?",
+    "answer": "queueMicrotask provides a direct, standard way to queue a microtask without creating an intermediate Promise instance. While both place callbacks into the microtask queue, queueMicrotask avoids the object allocation overhead and exception-handling logic inherent to Promises. This makes it a cleaner and faster mechanism for deferring work until after the current execution context completes.",
+    "example": "It is like leaving a quick note on your desk to clean your tools right after completing your task, rather than filling out a formal service ticket.",
+    "code": "console.log('Start');\nqueueMicrotask(() => {\n  console.log('Microtask executed');\n});\nconsole.log('End');",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-promise-race-and-promise-any-differ-in-handling-fulfi",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How do Promise.race and Promise.any differ in handling fulfilled and rejected promises?",
+    "answer": "Promise.race settles as soon as any of the input promises settles, regardless of whether it fulfills or rejects. In contrast, Promise.any waits for the first fulfilled promise and ignores rejections unless every input promise fails. If all promises in Promise.any reject, it fails with an AggregateError containing all rejection reasons.",
+    "example": "Promise.race is like accepting whichever food delivery arrives first regardless of order accuracy, whereas Promise.any waits for the first correct meal to arrive.",
+    "code": "const p1 = Promise.reject('Error 1');\nconst p2 = new Promise(res => setTimeout(() => res('Success'), 100));\nPromise.race([p1, p2]).catch(err => console.log('Race rejected:', err));\nPromise.any([p1, p2]).then(res => console.log('Any resolved:', res));",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-should-requestanimationframe-be-preferred-over-settimeou",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Why should requestAnimationFrame be preferred over setTimeout with a 0ms delay for UI animations and visual updates?",
+    "answer": "requestAnimationFrame synchronizes execution directly with the browser display refresh rate, ensuring smooth animations without frame drops. setTimeout with a 0ms delay executes as a macrotask independent of screen painting, which can cause frame stutter or unnecessary layout recalculations. Furthermore, requestAnimationFrame automatically pauses when the browser tab is hidden, preserving system resources.",
+    "example": "requestAnimationFrame acts like a conductor timing visual changes precisely to the musical beat, while setTimeout fires unpredictably.",
+    "code": "function fadeOut(element) {\n  let opacity = 1;\n  function step() {\n    opacity -= 0.1;\n    element.style.opacity = opacity;\n    if (opacity > 0) requestAnimationFrame(step);\n  }\n  requestAnimationFrame(step);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-applications-globally-detect-unhandled-promise-rejec",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How can applications globally detect unhandled Promise rejections, and why is this essential for async code reliability?",
+    "answer": "Unhandled Promise rejections occur when a rejected Promise lacks a .catch() block or try/catch around an await. Modern JavaScript environments emit global events like unhandledrejection on window in browsers or process.on('unhandledRejection') in Node.js. Listening for these events allows applications to centralize error reporting, prevent silent failures, and perform emergency cleanup operations.",
+    "example": "Global rejection tracking acts like a central building alarm that alerts maintenance whenever a pipe breaks in an unmonitored room.",
+    "code": "window.addEventListener('unhandledrejection', event => {\n  console.warn('Unhandled rejection caught:', event.reason);\n  event.preventDefault();\n});\nPromise.reject(new Error('Network failure'));",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-execution-difference-between-sequential-await-ca",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the execution difference between sequential await calls in a loop versus using Promise.all for asynchronous tasks?",
+    "answer": "Sequential await in a loop pauses execution for each item sequentially, running operations one after another and accumulating total run time linearly. Using Promise.all triggers all asynchronous operations concurrently and resolves when all individual promises complete, dramatically reducing execution time. However, concurrent execution can overwhelm server resources or hit API rate limits if not properly bounded.",
+    "example": "Sequential await is like one cashier scanning grocery items for customers one by one, while Promise.all opens multiple registers simultaneously.",
+    "code": "async function fetchSequentially(ids) {\n  for (const id of ids) {\n    await fetchItem(id);\n  }\n}\nasync function fetchConcurrently(ids) {\n  await Promise.all(ids.map(id => fetchItem(id)));\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-value-resolution-work-in-promise-chaining-when-a-th",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does value resolution work in Promise chaining when a .then() handler returns a non-Promise value versus a Promise?",
+    "answer": "If a .then() handler returns a non-Promise value, JavaScript automatically wraps it in a fulfilled Promise containing that value. If it returns a Promise, execution waits until that inner Promise settles and adopts its resolution or rejection state for the next link in the chain. This mechanism enables sequential processing of both synchronous and asynchronous operations without nested callbacks.",
+    "example": "In an e-commerce checkout flow, validating user data returns an immediate object, whereas submitting payment returns a Promise that resolves only after the bank responds.",
+    "code": "fetchUser()\n  .then((user) => user.id)\n  .then((id) => fetchOrders(id))\n  .then((orders) => {\n    console.log(orders);\n  });",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-promise-finally-behave-differently-from-then-and-ca",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does Promise.finally() behave differently from .then() and .catch() regarding return values and error handling?",
+    "answer": "The Promise.finally() callback receives no parameters and executes regardless of whether the original Promise fulfilled or rejected. Unless its callback returns a rejected Promise or throws an error, Promise.finally() passes through the original settlement state and value to subsequent handlers in the chain. This behavior ensures clean-up logic can run safely without altering the eventual result of the operation.",
+    "example": "Hiding a visual loading spinner on a UI screen after an API call completes, regardless of whether the request succeeded or failed.",
+    "code": "let isLoading = true;\nfetchData()\n  .then((data) => renderData(data))\n  .catch((err) => showError(err))\n  .finally(() => {\n    isLoading = false;\n  });",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-promise-resolve-handle-input-values-that-are-alread",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does Promise.resolve() handle input values that are already Promises or thenable objects?",
+    "answer": "When passed an existing native Promise, Promise.resolve() returns that exact same Promise instance directly without creating a new wrapper. If passed a thenable object, it unwraps the object by adopting its eventual state and resolution value. For standard primitive or non-thenable values, it creates and returns a brand new Promise fulfilled with that value.",
+    "example": "Normalizing data fetching functions so they always return native standard Promises, whether third-party thenable objects or plain values were provided.",
+    "code": "const existingPromise = Promise.resolve(42);\nconst wrappedPromise = Promise.resolve(existingPromise);\nconst isSameInstance = existingPromise === wrappedPromise;\nconsole.log(isSameInstance);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-an-argument-passed-to-then-is-not-a-functi",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What happens when an argument passed to .then() is not a function, such as a primitive value or object?",
+    "answer": "If a non-function argument is passed to .then(), JavaScript silently replaces it with an identity function (x => x). Consequently, the Promise chain passes its previous settlement value right through to the next valid handler in the chain without throwing an error. This behavior is commonly referred to as Promise value passthrough.",
+    "example": "Accidentally passing an options configuration object directly into a .then() call instead of supplying a callback function.",
+    "code": "Promise.resolve('Hello')\n  .then('not a function')\n  .then((val) => {\n    console.log(val);\n  });",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-unhandled-rejection-tracking-work-in-node-js-and-mo",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does unhandled rejection tracking work in Node.js and modern browsers?",
+    "answer": "When a Promise rejects without an attached .catch() or rejection handler during its microtask cycle, the JavaScript engine emits an unhandledrejection event. If left unhandled, modern Node.js environments terminate the process with a non-zero exit code, whereas browsers log an error to the developer console. Developers can register global listeners to capture these rejections for telemetry and graceful failure handling.",
+    "example": "Logging background analytics requests that fail silently due to network disconnections into an error-tracking dashboard.",
+    "code": "window.addEventListener('unhandledrejection', (event) => {\n  console.log('Unhandled rejection:', event.reason);\n});\nPromise.reject(new Error('Network error'));",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-v8-generational-garbage-collection-mechanism-sca",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "What is the V8 generational garbage collection mechanism (Scavenger vs Mark-Sweep-Compact), and how does memory allocation affect execution performance?",
+    "answer": "V8 divides the memory heap into young and old generations based on object longevity. The Scavenger algorithm rapidly cleans short-lived allocations using a two-space copying technique, while Mark-Sweep-Compact handles long-lived objects by marking reachable references and compacting memory to prevent fragmentation. High rates of mid-lived object allocations trigger frequent full Mark-Sweep cycles, causing noticeable main-thread jank.",
+    "example": "A high-frequency web game generating temporary vector objects inside the update loop triggers frequent GC pauses and dropped frames.",
+    "code": "function processDataStream(chunks) {\n  for (let i = 0; i < chunks.length; i++) {\n    const tempObj = { payload: chunks[i], timestamp: i };\n    globalThis.cache = tempObj;\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-global-variable-leaks-and-unexpected-references-in-cl",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "How do global variable leaks and unexpected references in closures retain memory across execution contexts?",
+    "answer": "Undeclared variables attach directly to the global object and remain reachable for the lifetime of the application frame. Additionally, closures retain their outer lexical scope environment, meaning any unused variable trapped in that scope cannot be reclaimed by garbage collection as long as the inner closure lives. Developers must explicitly nullify references or decouple unneeded variables when managing long-lived objects.",
+    "example": "Attaching custom event handlers that close over large data arrays without clearing them when tearing down dynamic UI widgets.",
+    "code": "function attachHandler(element) {\n  const hugeData = new Array(1000000).fill('data');\n  element.onclick = function() {\n    console.log(hugeData.length);\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-layout-thrashing-forced-synchronous-layout-and-how-d",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "What is layout thrashing (forced synchronous layout), and how does it degrade browser rendering performance?",
+    "answer": "Layout thrashing occurs when JavaScript reads geometry properties immediately after mutating DOM styles or structures in the same execution frame. This forces the browser rendering engine to synchronously re-calculate styles and layout before completing the script execution. Performing this interleaving inside loops creates severe execution bottlenecks and lowers page frame rates.",
+    "example": "Iterating over a list of elements to dynamically expand their width based on their current offsetHeight inside a single loop iteration.",
+    "code": "function resizeCards(cards) {\n  for (let i = 0; i < cards.length; i++) {\n    cards[i].style.width = cards[i].offsetWidth + 10 + 'px';\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-javascript-typedarrays-differ-from-standard-arrays-in",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "How do JavaScript TypedArrays differ from standard Arrays in terms of memory layout and runtime efficiency?",
+    "answer": "Standard JavaScript arrays are dynamic indexed objects that can store mixed data types and often rely on pointers or object wrappers in memory. TypedArrays store raw numerical binary data in contiguous, fixed-size Memory Buffers without object overhead. This contiguous allocation improves CPU cache locality and eliminates garbage collection overhead during high-volume numerical operations.",
+    "example": "Processing raw binary audio buffer samples in real time inside a web-based Digital Audio Workstation without triggering GC latency.",
+    "code": "const size = 1000000;\nconst typedBuffer = new Float64Array(size);\nfor (let i = 0; i < size; i++) {\n  typedBuffer[i] = i * 0.5;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-hidden-class-shape-transitions-affect-inline-caching-",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "How do hidden class (Shape) transitions affect inline caching and runtime execution speed in JavaScript engines?",
+    "answer": "Engine JIT compilers create hidden classes (Shapes) to inline property access offsets based on object structures. When objects share identical property creation orders, functions executing on them remain monomorphic and run at native speeds. Dynamically adding or deleting properties breaks hidden class similarity, forcing the engine into slower polymorphic or megamorphic dictionary lookup fallbacks.",
+    "example": "Initializing user records where properties are added dynamically inside conditional blocks distorts object shapes and slows down bulk processing loops.",
+    "code": "function Point(x, y) {\n  this.x = x;\n  this.y = y;\n}\nconst p1 = new Point(1, 2);\nconst p2 = new Point(3, 4);\np2.z = 5;",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-are-functional-components-in-react-and-how-do-they-rece",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What are functional components in React and how do they receive props?",
+    "answer": "Functional components are plain JavaScript functions that return JSX elements representing the user interface. They accept a single props object argument passed automatically by React during rendering. Developers often destructure properties from the props object parameter for cleaner and more readable code.",
+    "example": "A functional component is like a standardized shipping label template that prints different addresses depending on the package details supplied.",
+    "code": "function ProfileCard({ username, age }) {\n  return (\n    <div className=\"card\">\n      <h2>User: {username}</h2>\n      <p>Age: {age}</p>\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-should-state-in-react-never-be-modified-directly",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "Why should state in React never be modified directly?",
+    "answer": "Modifying state directly bypasses React's internal state tracking mechanisms, meaning React will not know data changed. Consequently, the component will not trigger a re-render, leading to an out-of-sync UI. You must always use the setter function from useState to ensure updates trigger re-renders properly.",
+    "example": "Directly modifying state is like writing a new balance on a paper bank statement with a pen instead of processing a real financial transaction.",
+    "code": "function Counter() {\n  const [count, setCount] = React.useState(0);\n  const increment = () => setCount(prev => prev + 1);\n  return <button onClick={increment}>Count: {count}</button>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-default-props-or-default-parameter-va",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is the purpose of default props or default parameter values in React components?",
+    "answer": "Default props provide fallback values for component properties when the parent component does not explicitly pass them. In modern functional components, ES6 default parameter syntax is commonly used directly inside the component function signature. This prevents rendering bugs caused by undefined values and ensures predictable fallback rendering.",
+    "example": "Default props are like setting a room temperature on a smart thermostat to 72 degrees if the homeowner has not set a preferred temperature.",
+    "code": "function Button({ text = 'Click Me', color = 'blue' }) {\n  return (\n    <button style={{ backgroundColor: color }}>\n      {text}\n    </button>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-the-key-prop-when-rendering-lists-in-",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is the purpose of the key prop when rendering lists in React?",
+    "answer": "The key prop helps React identify which items in a list have changed, been added, or been removed. It gives elements a stable identity so React can efficiently update and re-order DOM nodes without re-rendering the whole list. Without keys, React issues a warning and may misorder component state during list updates.",
+    "example": "Imagine student ID cards that allow a school to quickly locate and track individual students even when they change seating positions in a classroom.",
+    "code": "function StudentList({ students }) {\n  return (\n    <ul>\n      {students.map((student) => (\n        <li key={student.id}>{student.name}</li>\n      ))}\n    </ul>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-using-list-array-indexes-as-keys-generally-discourage",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "Why is using list array indexes as keys generally discouraged in React?",
+    "answer": "Using array indexes as keys can lead to subtle UI bugs and state issues if list items are reordered, inserted, or deleted. Because indexes change when items move, React might improperly reuse component state across different items. It is better to use unique, stable IDs from your data source as keys whenever possible.",
+    "example": "Labeling apartment doors by their sequence number instead of physical address causes mail to go to the wrong residents whenever someone moves in between existing units.",
+    "code": "function BadTodoList({ items }) {\n  return (\n    <ul>\n      {items.map((item, index) => (\n        <li key={index}>{item.text}</li>\n      ))}\n    </ul>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-conditional-rendering-work-using-the-logical-and-op",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How does conditional rendering work using the logical AND operator in JSX?",
+    "answer": "In React, the logical AND operator evaluates the left operand first, and if it is truthy, JSX evaluates and returns the right operand. If the left operand is falsy, React skips rendering the right side entirely. However, if the left side evaluates to 0, React will render 0 to the DOM instead of nothing, so checking explicit boolean conditions is recommended.",
+    "example": "Displaying a badge on a phone screen only when unread messages count is greater than zero.",
+    "code": "function NotificationBadge({ unreadCount }) {\n  return (\n    <div>\n      {unreadCount > 0 && <span>{unreadCount} new messages</span>}\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-ternary-operators-allow-conditional-rendering-between",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How do ternary operators allow conditional rendering between two alternate components?",
+    "answer": "Ternary operators provide an inline if-else syntax in JSX to choose between rendering two different elements based on a boolean condition. If the condition is true, the first JSX expression is evaluated and returned; otherwise, the second expression is rendered. This keeps conditional layout logic concise directly within render output.",
+    "example": "Showing a Welcome Back greeting to signed-in users and a Sign In button to guest visitors.",
+    "code": "function UserStatus({ isLoggedIn }) {\n  return (\n    <div>\n      {isLoggedIn ? <p>Welcome back!</p> : <button>Sign In</button>}\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-react-determine-when-a-functional-component-needs-t",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does React determine when a functional component needs to re-render?",
+    "answer": "React re-renders a functional component whenever its internal state changes via a setter function or when its parent component re-renders. Additionally, changes in consumed React Context values will trigger a re-render for all subscribing components. By default, child components re-render when parents re-render even if their own props have not changed.",
+    "example": "Imagine a house repainting every room whenever the front door's color is updated, regardless of whether a room's interior actually changed.",
+    "code": "function Parent() {\n  const [count, setCount] = React.useState(0);\n  return (\n    <div>\n      <button onClick={() => setCount(c => c + 1)}>Increment</button>\n      <Child />\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-usememo-help-optimize-expensive-computations-during",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does useMemo help optimize expensive computations during re-renders?",
+    "answer": "useMemo caches the calculated result of a function call and re-executes it only when one of its declared dependencies changes. During subsequent re-renders with unchanged dependencies, React skips the calculation and returns the cached value. This prevents performance bottlenecks caused by heavy computations running on every render.",
+    "example": "Keeping a calculated receipt total written down until an item is added or removed from your shopping cart.",
+    "code": "function List({ items }) {\n  const sortedItems = React.useMemo(() => {\n    return [...items].sort((a, b) => a.localeCompare(b));\n  }, [items]);\n  return <div>{sortedItems.join(', ')}</div>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-automatic-batching-in-react-18-and-how-does-it-affec",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is automatic batching in React 18 and how does it affect re-renders?",
+    "answer": "Automatic batching combines multiple state updates into a single re-render cycle for better performance. In React 18, batching happens automatically across event handlers, promises, timeouts, and native event listeners. This ensures the component re-renders only once even if multiple state setters are called synchronously.",
+    "example": "A bus driver waiting for all passengers at a single stop to board before starting the engine and driving off.",
+    "code": "function Fetcher() {\n  const [data, setData] = React.useState(null);\n  const [loading, setLoading] = React.useState(false);\n  const load = () => {\n    setLoading(true);\n    setData({ id: 1 });\n  };\n  return <button onClick={load}>Load</button>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-an-abort-controller-clean-up-function-necessary-when-",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why is an abort controller clean-up function necessary when fetching data inside useEffect?",
+    "answer": "Abort controllers cancel ongoing asynchronous HTTP requests when a component unmounts or before a dependency change triggers a re-effect. This prevents race conditions where stale network responses override newer data in state. Additionally, it saves network bandwidth and prevents state updates on unmounted components.",
+    "example": "Canceling an ongoing product search request when a user quickly types a new character into a search input.",
+    "code": "useEffect(() => {\n  const controller = new AbortController();\n  fetch(url, { signal: controller.signal })\n    .then(res => res.json())\n    .then(setData)\n    .catch(() => {});\n  return () => controller.abort();\n}, [url]);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-race-conditions-occur-during-data-fetching-in-react-c",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How do race conditions occur during data fetching in React components, and how can they be mitigated?",
+    "answer": "Race conditions happen when multiple async fetch requests are triggered in rapid succession, and an earlier request resolves after a later request. This causes out-of-order responses to overwrite the latest component state with outdated data. They can be mitigated by tracking a boolean cancellation flag inside the effect cleanup or by using AbortController.",
+    "example": "Switching rapidly between user profile tabs where User A's response arrives after User B's response, incorrectly displaying User A's data.",
+    "code": "useEffect(() => {\n  let isMounted = true;\n  fetchUser(id).then(user => {\n    if (isMounted) setUser(user);\n  });\n  return () => { isMounted = false; };\n}, [id]);",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-shouldn-t-you-make-the-useeffect-callback-function-itsel",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why shouldn't you make the useEffect callback function itself async?",
+    "answer": "The callback function passed to useEffect must either return nothing or return a synchronous cleanup function. Declaring the callback as async causes it to return a Promise instead of a cleanup function, which breaks React's effect lifecycle contract. To use async/await, you should define an async function inside the effect body and invoke it.",
+    "example": "Attempting to return a cleanup function from an async effect where React expects a synchronous teardown callback.",
+    "code": "useEffect(() => {\n  const fetchData = async () => {\n    const res = await fetch('/api/data');\n    const data = await res.json();\n    setData(data);\n  };\n  fetchData();\n}, []);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-the-dependency-array-in-useeffect-dur",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the purpose of the dependency array in useEffect during data fetching?",
+    "answer": "The dependency array tells React when to re-run the effect by comparing current dependencies with previous ones using identity checks. An empty array runs the effect only once after the initial mount, making it suitable for fetching static data. Passing variables like search queries or resource IDs ensures data refetches whenever those dependencies change.",
+    "example": "Re-fetching weather data only when the selected city state variable changes.",
+    "code": "useEffect(() => {\n  fetch(`/api/weather?city=${city}`)\n    .then(res => res.json())\n    .then(setWeather);\n}, [city]);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-should-error-states-and-loading-states-be-handled-when-f",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How should error states and loading states be handled when fetching data in useEffect?",
+    "answer": "Loading and error states should be managed explicitly using useState hooks alongside the fetched data. Set the loading state to true before starting the fetch request, update the data state upon success, and catch any errors to store an error message. Always reset the loading state in a finally block or after handling success and failure cases.",
+    "example": "Displaying a loading spinner while fetching account details and showing an alert banner if the server returns a 500 error.",
+    "code": "useEffect(() => {\n  setIsLoading(true);\n  fetchData()\n    .then(res => setData(res))\n    .catch(err => setError(err.message))\n    .finally(() => setIsLoading(false));\n}, []);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-react-context-api-and-redux-t",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the difference between React Context API and Redux Toolkit regarding state update propagation and performance?",
+    "answer": "React Context API relies on component hierarchy propagation and forces all consuming components to re-render whenever the context value reference changes. Redux Toolkit utilizes a centralized store with fine-grained subscription listeners via selectors, re-rendering only components whose selected state slices changed. Consequently, Redux Toolkit is better suited for high-frequency updates and enterprise applications.",
+    "example": "Context API is like broadcasting a school announcement to all classrooms simultaneously, whereas Redux Toolkit sends targeted notifications directly to specific students.",
+    "code": "import React, { createContext, useContext } from 'react';\nconst ThemeContext = createContext('light');\nfunction Display() {\n  const theme = useContext(ThemeContext);\n  return <span>{theme}</span>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-createslice-in-redux-toolkit-and-how-does-it-simplif",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is createSlice in Redux Toolkit and how does it simplify state logic?",
+    "answer": "createSlice automatically generates action creators and action types corresponding to the reducer functions supplied to it. It incorporates Immer internally, enabling developers to write mutating logic in reducers that safely generates immutable state updates. This significantly reduces boilerplate compared to traditional Redux switch statements.",
+    "example": "Using createSlice is like ordering a pre-assembled modular furniture kit instead of measuring, cutting, and joining raw lumber manually.",
+    "code": "import { createSlice } from '@reduxjs.org/toolkit';\nconst counterSlice = createSlice({\n  name: 'counter',\n  initialState: { value: 0 },\n  reducers: {\n    increment: (state) => { state.value += 1; }\n  }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-createasyncthunk-handle-asynchronous-lifecycles-in-",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does createAsyncThunk handle asynchronous lifecycles in Redux Toolkit?",
+    "answer": "createAsyncThunk accepts an action type prefix and a payload creator function returning a promise, dispatching pending, fulfilled, and rejected action types automatically. Reducers handle these actions using extraReducers to update state according to the asynchronous call lifecycle. This standardizes async workflows and eliminates manual action type declarations.",
+    "example": "It functions like an automated package delivery tracker that broadcasts updates whenever an item is shipped, out for delivery, or delivered.",
+    "code": "import { createAsyncThunk } from '@reduxjs.org/toolkit';\nexport const fetchUser = createAsyncThunk(\n  'user/fetch',\n  async (id) => {\n    const res = await fetch(`/api/user/${id}`);\n    return res.json();\n  }\n);",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-can-passing-an-inline-object-to-a-context-provider-value",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why can passing an inline object to a Context Provider value cause unnecessary re-renders?",
+    "answer": "Passing an inline object creates a new object reference on every render of the provider component. Because React Context uses reference equality checks to notify consumers, all consumer components re-render even if object properties remain identical. Wrapping the context value in useMemo prevents unneeded child consumer re-renders.",
+    "example": "It is comparable to issuing brand-new keycards to all employees every morning even though their permissions have not changed.",
+    "code": "const value = useMemo(\n  () => ({ user, setUser }),\n  [user]\n);\nreturn <UserContext.Provider value={value}>{children}</UserContext.Provider>;",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-role-of-configurestore-in-redux-toolkit-compared",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the role of configureStore in Redux Toolkit compared to traditional createStore?",
+    "answer": "configureStore wraps the standard Redux store creation function to provide sensible defaults out of the box. It automatically combines slice reducers, adds Redux Thunk middleware, and enables Redux DevTools integration. Additionally, it turns on development checks for state mutations and non-serializable values.",
+    "example": "configureStore is like buying a turnkey car equipped with modern safety features rather than assembling an engine and chassis from scratch.",
+    "code": "import { configureStore } from '@reduxjs.org/toolkit';\nimport userReducer from './userSlice';\nexport const store = configureStore({\n  reducer: { user: userReducer }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-concurrent-rendering-in-react-18-and-how-does-usetra",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What is concurrent rendering in React 18 and how does useTransition optimize UI responsiveness?",
+    "answer": "Concurrent rendering allows React to interrupt, pause, or abandon low-priority renders to keep the main thread responsive to urgent user interactions. The useTransition hook marks state updates as non-urgent transitions, enabling React to yield execution back to events like typing or clicking. If a user triggers a new interaction during a transition render, React discards the outdated transition work and renders the latest input immediately.",
+    "example": "Filtering a 10,000 item list remains fluid because keypress events interrupt the heavy filtering background task.",
+    "code": "const [isPending, startTransition] = useTransition();\n\nconst handleChange = (e) => {\n  const value = e.target.value;\n  setInputValue(value);\n  startTransition(() => {\n    setFilteredList(filterItems(value));\n  });\n};",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-dom-virtualizing-windowing-and-why-is-it-essential-f",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What is DOM virtualizing (windowing) and why is it essential for rendering large data lists?",
+    "answer": "DOM virtualization is a performance technique that renders only the subset of items currently visible within the browser viewport instead of mounting thousands of DOM nodes. As the user scrolls, the off-screen items are recycled or unmounted and dynamically replaced by incoming visible items. This drastically reduces initial DOM creation costs, lowers memory overhead, and maintains fast layout recalculations.",
+    "example": "An infinite feeds application displays millions of posts with smooth 60fps scrolling by keeping only 10 DOM elements mounted at a time.",
+    "code": "import { FixedSizeList } from 'react-window';\n\nconst Row = ({ index, style }) => (\n  <div style={style}>Item {index}</div>\n);\n\nconst MyList = () => (\n  <FixedSizeList height={400} width={300} itemCount={10000} itemSize={35}>\n    {Row}\n  </FixedSizeList>\n);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-usedeferredvalue-differ-from-usedebounce-in-managin",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How does useDeferredValue differ from useDebounce in managing UI performance during user interactions?",
+    "answer": "Debouncing delays state updates by a fixed timeout duration, creating an artificial pause regardless of how fast the user's device is. In contrast, useDeferredValue defers rendering a updated value until the browser completes urgent render work without enforcing a arbitrary timer. This makes useDeferredValue adapt dynamically to device CPU speeds, updating immediately on fast hardware while staying non-blocking on slower devices.",
+    "example": "A live preview auto-completes without arbitrary delay timers because useDeferredValue renders the output right after keypress handling completes.",
+    "code": "const deferredQuery = useDeferredValue(query);\n\nreturn (\n  <div>\n    <SearchInput value={query} onChange={setQuery} />\n    <SearchResults query={deferredQuery} />\n  </div>\n);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-splitting-context-into-separate-state-and-dispatch-c",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How can splitting Context into separate state and dispatch contexts optimize React context re-render performance?",
+    "answer": "Combining state and dispatch functions inside a single Context object forces all consumer components to re-render whenever any state property updates. By separating the context into one provider for state and another provider for static dispatch functions, components requiring only dispatch avoid re-rendering during state updates. This isolation stops state propagation cascades throughout deep component trees.",
+    "example": "An action button that dispatches a modal opening action never re-renders when the background application state updates.",
+    "code": "const StateContext = createContext();\nconst DispatchContext = createContext();\n\nconst AppProvider = ({ children }) => {\n  const [state, dispatch] = useReducer(reducer, initialState);\n  return (\n    <StateContext.Provider value={state}>\n      <DispatchContext.Provider value={dispatch}>\n        {children}\n      </DispatchContext.Provider>\n    </StateContext.Provider>\n  );\n};",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-node-js-and-how-does-it-differ-from-browser-javascri",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is Node.js and how does it differ from browser JavaScript?",
+    "answer": "Node.js is an open-source, cross-platform JavaScript runtime environment built on Chrome's V8 engine. Unlike browser JavaScript, which handles web page interactivity and DOM manipulation, Node.js runs JavaScript on the server and provides APIs to interact directly with OS resources like file systems and processes.",
+    "example": "It is like using the same language spoken in a web browser script to write a command-line script that automates tasks directly on your server.",
+    "code": "const process = require('node:process');\nconst platform = process.platform;\nconst version = process.version;\n\nconsole.log(`Operating Platform: ${platform}`);\nconsole.log(`Node.js Version: ${version}`);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-commonjs-module-system-in-node-js",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the CommonJS module system in Node.js?",
+    "answer": "CommonJS is the standard module format historically used by Node.js to structure and divide code into reusable files. It uses the require() function to import functions or objects from other files and exports or module.exports to share code publicly.",
+    "example": "Think of it like borrowing specific tools from a shared storage room using a checked-out requisition request whenever you need them.",
+    "code": "// math.js\nconst add = (a, b) => a + b;\nmodule.exports = { add };\n\n// main.js\nconst { add } = require('./math');\nconsole.log(add(2, 3));",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-the-path-core-module-in-node-js",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the purpose of the path core module in Node.js?",
+    "answer": "The path module provides utilities for working with directory and file paths across different operating systems. It standardizes path separators so that code written on Linux or macOS runs without modification on Windows.",
+    "example": "It functions like an international address formatting assistant that ensures street addresses look correct regardless of local postal conventions.",
+    "code": "const path = require('node:path');\nconst directory = 'users';\nconst filename = 'config.json';\n\nconst fullPath = path.join(__dirname, directory, filename);\nconsole.log(fullPath);\nconsole.log(path.basename(fullPath));",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-events-module-work-in-node-js",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How does the events module work in Node.js?",
+    "answer": "The events module provides the EventEmitter class, which allows objects to emit named events and register handler functions. This architecture supports asynchronous, event-driven programming where application components communicate by reacting to dispatched signals.",
+    "example": "It acts like a home doorbell chime system where pressing a button triggers a notification sound in multiple rooms.",
+    "code": "const EventEmitter = require('node:events');\nconst myEmitter = new EventEmitter();\n\nmyEmitter.on('userLogged', (username) => {\n  console.log(`User logged in: ${username}`);\n});\n\nmyEmitter.emit('userLogged', 'JohnDoe');",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-module-exports-and-exports-in",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the difference between module.exports and exports in Node.js?",
+    "answer": "module.exports is the actual object that is returned when another file imports a module with require(). exports is simply a shorthand variable that points to module.exports by default, meaning reassigning exports directly breaks its reference to module.exports.",
+    "example": "It is like a shortcut icon on your desktop; deleting or reassigning the shortcut does not delete the original target file.",
+    "code": "// Correctly exporting methods using exports shortcut\nexports.add = (a, b) => a + b;\nexports.subtract = (a, b) => a - b;\n\n// Incorrect reassignment (breaks module output)\n// exports = { add, subtract };",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-middleware-in-express-js",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is middleware in Express.js?",
+    "answer": "Middleware functions are functions that have access to the request object, response object, and the next middleware function in the application's request-response cycle. They can execute any code, modify request and response objects, end the request-response cycle, or call next() to pass execution to the next handler. If a middleware function does not end the response cycle, it must call next() to avoid leaving the client request hanging.",
+    "example": "Middleware works like security checkpoints at an airport where each guard inspects your ticket before letting you pass to the next area.",
+    "code": "const logger = (req, res, next) => {\n  console.log(`${req.method} ${req.url}`);\n  next();\n};\n\napp.use(logger);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-route-parameters-in-express",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the purpose of route parameters in Express?",
+    "answer": "Route parameters are named URL segments used to capture values specified at their position in the request URL. Express automatically populates these captured values inside the req.params object using the path segment names as keys. They enable developers to build dynamic routes for specific resources such as user profiles or product IDs.",
+    "example": "Route parameters are like placeholders in a standard mail template that get filled with a specific recipient's address.",
+    "code": "app.get('/users/:userId', (req, res) => {\n  const id = req.params.userId;\n  res.send(`User profile ID: ${id}`);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-express-router-help-organize-routes-in-an-applicati",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How does express.Router help organize routes in an application?",
+    "answer": "An express.Router instance acts as a mini-application that can handle its own middleware and routing logic. It allows developers to break down large routing files into modular, maintainable code blocks grouped by feature or resource. These router modules are then imported and mounted onto main application paths using app.use().",
+    "example": "express.Router is like organizing a large department store into distinct sections, each managed by its own dedicated department head.",
+    "code": "const express = require('express');\nconst router = express.Router();\n\nrouter.get('/all', (req, res) => {\n  res.send('Get all items');\n});\n\nmodule.exports = router;",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-built-in-middleware-in-express-such-as-express-json",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is built-in middleware in Express, such as express.json()?",
+    "answer": "Built-in middleware functions are core utilities bundled directly with Express to handle common web application tasks. For example, express.json() parses incoming HTTP request payloads containing JSON data and attaches the resulting object to req.body. Without this middleware, req.body would remain undefined for incoming JSON data.",
+    "example": "It acts like a translator standing at the front door who converts foreign messages into your native language before handing them to you.",
+    "code": "const express = require('express');\nconst app = express();\n\napp.use(express.json());\napp.post('/api/data', (req, res) => {\n  res.send(req.body);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-error-handling-middleware-differ-from-regular-middl",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How does error-handling middleware differ from regular middleware in Express?",
+    "answer": "Error-handling middleware is defined with four explicit arguments (err, req, res, next) instead of three. Express uses the function's parameter count to identify it as a dedicated error handler. When an error is passed to next(err), Express skips all remaining standard middleware and invokes the error-handling middleware.",
+    "example": "It functions like an emergency response unit that remains idle until a system failure calls them into action.",
+    "code": "app.use((err, req, res, next) => {\n  console.error(err.message);\n  res.status(500).send('An unexpected error occurred.');\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-express-handle-errors-in-asynchronous-route-handler",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does Express handle errors in asynchronous route handlers, and how does Express 5 improve this?",
+    "answer": "In Express 4, unhandled promise rejections inside async route handlers bypass default error handling unless explicitly caught and passed to next(err). Express 5 automatically catches rejected promises from async route functions and forwards them to the next error middleware. This eliminates the requirement for custom wrapper functions or manual try-catch blocks in async routes.",
+    "example": "Like an automated conveyor belt sensor that automatically reroutes defective products without requiring workers to manually press an alert button.",
+    "code": "app.get('/user/:id', async (req, res, next) => {\n  try {\n    const user = await fetchUser(req.params.id);\n    res.json(user);\n  } catch (err) {\n    next(err);\n  }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-create-custom-error-classes-for-api-error-handling-in-ex",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Why create custom Error classes for API error handling in Express?",
+    "answer": "Custom Error classes allow developers to attach specific HTTP status codes and metadata directly to error instances before throwing or passing them. Centralized error middleware can then read these properties to format consistent responses based on error types. This prevents duplicating status code assignment across individual route handlers.",
+    "example": "A customer service department tagging issues with standardized ticket categories so support agents know the exact resolution path.",
+    "code": "class AppError extends Error {\n  constructor(message, statusCode) {\n    super(message);\n    this.statusCode = statusCode;\n    this.isOperational = true;\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-should-global-error-handling-middleware-be-structured-in",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How should global error-handling middleware be structured in Express?",
+    "answer": "Global error middleware must declare exactly four formal parameters (err, req, res, next) so Express identifies it as an error handler. It must be registered after all route handlers and standard middleware in the app stack. It typically logs error details and sends a formatted JSON response with appropriate status codes.",
+    "example": "A lost-and-found desk positioned at the airport exit where all unresolved passenger issues are directed.",
+    "code": "app.use((err, req, res, next) => {\n  const status = err.statusCode || 500;\n  res.status(status).json({\n    error: err.message || 'Internal Error'\n  });\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-role-of-request-validation-middleware-in-express",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is the role of request validation middleware in Express applications?",
+    "answer": "Request validation middleware inspects request parameters, headers, and body payloads against predefined schema rules before controller logic executes. If validation fails, the middleware short-circuits the request and returns a 400 Bad Request error response immediately. This prevents malformed data from causing application bugs or database corruption.",
+    "example": "A ticket inspector checking event passes at the gate before allowing guests into the venue.",
+    "code": "const validateUser = (req, res, next) => {\n  if (!req.body || !req.body.email) {\n    return res.status(400).json({ error: 'Email missing' });\n  }\n  next();\n};",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-should-node-js-applications-handle-uncaught-exceptions-a",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How should Node.js applications handle uncaught exceptions and unhandled promise rejections outside Express middleware?",
+    "answer": "Node.js provides process-level events like uncaughtException and unhandledRejection to capture errors escaping request contexts. When these events trigger, the application state may be corrupted, so log diagnostic details and perform a graceful shutdown. Process managers such as PM2 or Kubernetes then restart the application in a clean state.",
+    "example": "An emergency circuit breaker that safely powers down equipment during a power surge to prevent permanent machine damage.",
+    "code": "process.on('unhandledRejection', (reason) => {\n  console.error('Unhandled Rejection:', reason);\n  process.exit(1);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-node-js-cluster-module-scale-http-servers-acros",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How does the Node.js Cluster module scale HTTP servers across multiple CPU cores, and how do worker processes communicate?",
+    "answer": "The Cluster module uses a primary-worker architecture where the primary process forks child workers that share the same server port. The primary process uses a round-robin load balancer to distribute incoming TCP connections across workers. Workers communicate with the primary process via Inter-Process Communication channels.",
+    "example": "High-traffic web applications use clustering to utilize all CPU cores of a server instance for handling HTTP requests.",
+    "code": "const cluster = require('cluster');\nconst http = require('http');\nif (cluster.isPrimary) {\n  for (let i = 0; i < 4; i++) cluster.fork();\n} else {\n  http.createServer((req, res) => {\n    res.end('Worker ' + process.pid);\n  }).listen(8000);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-backpressure-in-node-js-streams-and-how-does-it-prev",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What is backpressure in Node.js streams and how does it prevent memory exhaustion when processing large datasets?",
+    "answer": "Backpressure is a data flow control mechanism triggered when a writable stream receives data faster than it can process. When internal stream buffers exceed the highWaterMark threshold, write() returns false to instruct the readable stream to pause. Managed automatically by pipe(), backpressure prevents memory exhaustion during heavy data transfers.",
+    "example": "Streaming multi-gigabyte database exports directly to HTTP clients relies on backpressure to keep RAM usage low and stable.",
+    "code": "function streamData(reader, writer) {\n  reader.on('data', (chunk) => {\n    const ok = writer.write(chunk);\n    if (!ok) {\n      reader.pause();\n      writer.once('drain', () => reader.resume());\n    }\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-key-architecture-difference-between-node-js-work",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What is the key architecture difference between Node.js Worker Threads and the Cluster module?",
+    "answer": "Worker Threads run within a single Node.js process and can share memory through SharedArrayBuffer instances. Conversely, the Cluster module spawns separate OS processes with isolated memory spaces that communicate only through serialized IPC messages. Worker Threads excel at CPU-intensive computation, whereas Cluster scales network server throughput across CPU cores.",
+    "example": "Executing complex image transformations or CPU-heavy encryption routines benefits from Worker Threads rather than process clustering.",
+    "code": "const { Worker, isMainThread, parentPort } = require('worker_threads');\nif (isMainThread) {\n  const worker = new Worker(__filename);\n  worker.on('message', (res) => console.log('Done:', res));\n} else {\n  let sum = 0;\n  for (let i = 0; i < 1e6; i++) sum += i;\n  parentPort.postMessage(sum);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-a-graceful-shutdown-pattern-ensure-zero-dropped-req",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How does a graceful shutdown pattern ensure zero dropped requests in scaled Node.js applications?",
+    "answer": "Graceful shutdown handles process termination signals like SIGTERM by stopping the HTTP server from accepting new connections. It permits in-flight HTTP requests to complete within a timeout window before closing database pools and external resources. Once all resources are cleanly released, the application invokes process.exit(0) for a safe shutdown.",
+    "example": "Deploying updates in Kubernetes relies on graceful shutdown to prevent dropping active user transactions when pods are replaced.",
+    "code": "function enableGracefulShutdown(server) {\n  process.on('SIGTERM', () => {\n    server.close(() => {\n      console.log('Server connections closed.');\n      process.exit(0);\n    });\n    setTimeout(() => process.exit(1), 10000).unref();\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-libuv-thread-pool-prevent-heavy-asynchronous-i-",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How does the libuv thread pool prevent heavy asynchronous I/O and crypto operations from blocking the Node.js event loop?",
+    "answer": "Node.js offloads heavy asynchronous tasks such as filesystem I/O, DNS lookups, and crypto functions to an internal C++ thread pool managed by libuv. By default, this thread pool contains 4 threads and can be adjusted up to 1024 using the UV_THREADPOOL_SIZE environment variable. Delegating these operations prevents blocking the main JavaScript event loop during resource-intensive tasks.",
+    "example": "Hashing password strings concurrently using bcrypt utilizes the libuv thread pool so the application remains responsive to incoming HTTP requests.",
+    "code": "const crypto = require('crypto');\nprocess.env.UV_THREADPOOL_SIZE = 8;\nfor (let i = 0; i < 4; i++) {\n  crypto.pbkdf2('pass', 'salt', 100000, 64, 'sha512', () => {\n    console.log('Hash operation complete');\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-embedded-documents-compare-to-references-in-mongodb-s",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How do embedded documents compare to references in MongoDB schema design?",
+    "answer": "Embedding documents co-locates related data within a single document, optimizing read performance by avoiding joins and enabling atomic updates. Referencing separates entities into distinct collections using ObjectIds, which prevents documents from exceeding the 16MB BSON limit and avoids unbounded document growth. Use embedding for one-to-one or one-to-few relationships, and referencing for one-to-many or many-to-many relationships with large or unbounded datasets.",
+    "example": "An e-commerce order embeds shipping address snapshot data directly within the order document, while referencing product collection ObjectIds for line items.",
+    "code": "const orderSchema = new mongoose.Schema({\n  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },\n  items: [{\n    productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },\n    quantity: Number,\n    priceAtPurchase: Number\n  }],\n  shippingAddress: { street: String, city: String, zip: String }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-multi-document-transactions-work-in-mongodb-using-the",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How do multi-document transactions work in MongoDB using the Node.js driver?",
+    "answer": "Multi-document transactions execute across multiple collections and documents within a session, adhering to strict ACID properties. You initialize a session via client.startSession(), begin a transaction with session.startTransaction(), and pass the session option to all read and write operations. If any operation fails, session.abortTransaction() rolls back all uncommitted changes, whereas session.commitTransaction() persists them permanently.",
+    "example": "Transferring funds between two user bank accounts requires updating both document balances within a single MongoDB session transaction to avoid money creation or loss.",
+    "code": "const session = await client.startSession();\ntry {\n  session.startTransaction();\n  await accounts.updateOne({ _id: fromId }, { $inc: { balance: -amount } }, { session });\n  await accounts.updateOne({ _id: toId }, { $inc: { balance: amount } }, { session });\n  await session.commitTransaction();\n} catch (error) {\n  await session.abortTransaction();\n} finally {\n  await session.endSession();\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-schema-versioning-pattern-in-mongodb-and-how-is-",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What is the Schema Versioning Pattern in MongoDB, and how is it implemented in Node.js?",
+    "answer": "The Schema Versioning Pattern adds a version field to documents to allow application schemas to evolve without downtime or heavy database-wide offline migrations. When reading documents, Node.js application logic inspects the schema version key and dynamically transforms legacy formats into current representations. This pattern facilitates zero-downtime continuous deployments while maintaining backward compatibility with legacy documents.",
+    "example": "A user document schema introduces a structured name object with first and last keys while handling legacy records containing single fullName strings based on schemaVersion.",
+    "code": "function migrateUserDoc(doc) {\n  if (!doc.schemaVersion || doc.schemaVersion === 1) {\n    const parts = doc.fullName ? doc.fullName.split(' ') : ['', ''];\n    doc.name = { first: parts[0], last: parts.slice(1).join(' ') };\n    doc.schemaVersion = 2;\n    delete doc.fullName;\n  }\n  return doc;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-write-concern-and-read-concern-affect-transactional-c",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How do write concern and read concern affect transactional consistency in MongoDB?",
+    "answer": "Write concern specifies the level of acknowledgment requested from MongoDB for write operations, such as requiring majority replica set durability. Read concern controls the isolation level of read operations, ensuring data read is committed to a majority of nodes or represents a point-in-time snapshot. In multi-document transactions, configuring snapshot read concern with majority write concern guarantees point-in-time isolation and prevents dirty reads.",
+    "example": "A payment service configures transactions with snapshot read concern and majority write concern to ensure financial calculations execute against confirmed committed data.",
+    "code": "const session = client.startSession({\n  defaultTransactionOptions: {\n    readConcern: { level: 'snapshot' },\n    writeConcern: { w: 'majority' },\n    readPreference: 'primary'\n  }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-subset-pattern-in-mongodb-schema-design-and-when",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What is the Subset Pattern in MongoDB schema design and when should you use it?",
+    "answer": "The Subset Pattern addresses performance issues caused by large arrays or embedded collections exceeding working memory when only a small portion is frequently accessed. It stores the most frequently accessed or recent items inside the main document while storing historical or extended items in a separate collection. This reduces initial document payload size during frequent queries while allowing lazy loading of historical data on demand.",
+    "example": "An e-commerce product document embeds the top 5 customer reviews for fast rendering while remaining reviews are stored in a secondary reviews collection.",
+    "code": "const productSchema = new mongoose.Schema({\n  title: String,\n  price: Number,\n  recentReviews: [{\n    reviewer: String,\n    rating: Number,\n    comment: String\n  }],\n  totalReviewsCount: Number\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-big-o-notation",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is Big O notation?",
+    "answer": "Big O notation is a mathematical framework used in computer science to describe the performance or complexity of an algorithm. It specifically measures the worst-case scenario of how execution time or memory space grows relative to the input size. This helps developers compare different solutions and choose the most efficient one for large datasets.",
+    "example": "Looking up a contact in a physical address book by halving the remaining pages each time is similar to logarithmic growth in Big O.",
+    "code": "function findFirstElement(arr) {\n  // Constant time complexity: O(1)\n  return arr[0];\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-time-complexity-and-space-com",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is the difference between Time Complexity and Space Complexity?",
+    "answer": "Time complexity measures how the execution duration of an algorithm increases as the size of the input grows. Space complexity measures the amount of additional memory or storage space an algorithm needs relative to the input size. Both are critical metrics, but developers often trade extra memory usage to achieve faster execution times.",
+    "example": "Storing a list of all your receipts in separate physical folders takes up space complexity, while the time spent reading through them represents time complexity.",
+    "code": "function createMatrix(n) {\n  let matrix = [];\n  for (let i = 0; i < n; i++) {\n    matrix[i] = new Array(n).fill(0);\n  }\n  return matrix;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-o-1-or-constant-time-mean",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What does O(1) or Constant Time mean?",
+    "answer": "Constant time, denoted as O(1), means that an algorithm takes the exact same amount of time to execute regardless of the size of the input data set. The number of operational steps remains unchanged even if the input scales from ten items to ten million items. It represents the most ideal efficiency scenario in algorithmic analysis.",
+    "example": "Pushing an elevator button to call it takes the exact same amount of time whether the building has 2 floors or 100 floors.",
+    "code": "function getLastItem(array) {\n  if (array.length === 0) return null;\n  return array[array.length - 1];\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-do-we-focus-on-the-worst-case-scenario-in-big-o",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "Why do we focus on the worst-case scenario in Big O?",
+    "answer": "Focusing on the worst-case scenario provides a guaranteed upper bound on the resources an algorithm will require under any conditions. It ensures that the application will perform at least as well as predicted, preventing unexpected crashes or severe slowdowns during high traffic. Best-case scenarios are often overly optimistic and rarely reflect practical system demands.",
+    "example": "Planning a trip around peak rush-hour traffic ensures you will not be late even if the worst travel conditions occur.",
+    "code": "function linearSearch(arr, target) {\n  for (let i = 0; i < arr.length; i++) {\n    if (arr[i] === target) return i;\n  }\n  return -1;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-difference-between-a-stack-and-a-queue",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is the main difference between a Stack and a Queue?",
+    "answer": "A Stack follows the Last-In, First-Out (LIFO) principle, meaning the most recently added element is removed first. In contrast, a Queue follows the First-In, First-Out (FIFO) principle, processing elements in the exact order they arrived. Both data structures restrict access to specific entry and exit points compared to generic arrays.",
+    "example": "A stack of plates at a buffet represents a Stack, while people waiting in a line at a bank teller represent a Queue.",
+    "code": "class Stack {\n  constructor() {\n    this.items = [];\n  }\n  push(element) {\n    this.items.push(element);\n  }\n  pop() {\n    return this.items.pop();\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-inserting-an-element-at-the-beginning-of-an-array-an-",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "Why is inserting an element at the beginning of an array an O(n) operation?",
+    "answer": "Arrays store elements in contiguous memory blocks indexed sequentially starting from zero. When a new element is inserted at index 0, every existing element must shift one index position to the right to clear space. This re-indexing process scales directly with the number of elements, resulting in linear time complexity.",
+    "example": "Shifting everyone over one seat in a crowded movie theater row to make room for a late arrival sitting at the end.",
+    "code": "function insertAtStart(arr, item) {\n  for (let i = arr.length; i > 0; i--) {\n    arr[i] = arr[i - 1];\n  }\n  arr[0] = item;\n  return arr;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-dynamic-array-and-how-does-it-handle-resizing",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is a Dynamic Array and how does it handle resizing?",
+    "answer": "A Dynamic Array automatically grows its underlying storage capacity when full to accommodate new elements. When the array reaches capacity, it allocates a new, larger memory block—often double the size—and copies all existing elements over. While resizing takes O(n) time occasionally, the amortized time complexity for appending elements remains O(1).",
+    "example": "Moving all your clothes to a suitcase twice as large once your current luggage runs out of room.",
+    "code": "let dynamicArr = [1, 2];\ndynamicArr.push(3);\ndynamicArr.push(4);\nconsole.log(dynamicArr.length);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-use-case-of-a-stack-data-structure-in-al",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is the primary use case of a Stack data structure in algorithm design?",
+    "answer": "Stacks are ideal for tracking state history or evaluating operations that need to be processed in reverse order. They are extensively used for function call stacks, managing undo/redo history, and validating nested structures like parentheses. Their LIFO behavior ensures that the most recent item added is always the first one handled.",
+    "example": "The back button in a web browser uses a stack to take you to the most recently visited web page first.",
+    "code": "function isBalanced(str) {\n  let stack = [];\n  for (let char of str) {\n    if (char === '(') stack.push(char);\n    else if (char === ')' && !stack.pop()) return false;\n  }\n  return stack.length === 0;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-a-queue-maintain-first-in-first-out-fifo-ordering",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "How does a Queue maintain First-In, First-Out (FIFO) ordering?",
+    "answer": "A Queue manages elements by appending new items to the back (enqueue) and taking elements from the front (dequeue). This ensures that the oldest element inserted is always the first one to be removed and processed. Properly designed queues maintain separate pointers for the head and tail to keep both operations running efficiently.",
+    "example": "A network printer processes print jobs in the exact order in which users submitted them.",
+    "code": "class Queue {\n  constructor() {\n    this.items = [];\n  }\n  enqueue(element) {\n    this.items.push(element);\n  }\n}",
+    "origin": "gemini"
   }
 ]

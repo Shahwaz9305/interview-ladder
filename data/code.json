@@ -5,6 +5,313 @@
     "level": "Mid",
     "title": "Debounce",
     "use": "Search box: call the API only after the user stops typing.",
-    "code": "function debounce(fn, delay) {\n  let timer;\n  return function (...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(this, args), delay);\n  };\n}"
+    "code": "function debounce(fn, delay) {\n  let timer;\n  return function (...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(this, args), delay);\n  };\n}",
+    "origin": "manual"
+  },
+  {
+    "id": "safe-number-parser",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Safe Number Parser",
+    "use": "Use this function to reliably parse raw string inputs into valid numbers with a configurable default fallback.",
+    "code": "function parseToNumber(value, fallback = 0) {\n  if (value === null || value === undefined) {\n    return fallback;\n  }\n  const parsed = Number(value);\n  if (Number.isNaN(parsed)) {\n    return fallback;\n  }\n  return parsed;\n}\n\nconsole.log(parseToNumber(\"42\", 0));\nconsole.log(parseToNumber(\"abc\", 10));\nconsole.log(parseToNumber(null, -1));",
+    "origin": "gemini"
+  },
+  {
+    "id": "accurate-type-detector",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Accurate Type Detector",
+    "use": "Use this utility function to accurately determine the exact primitive or object type of any given JavaScript value.",
+    "code": "function getExactType(value) {\n  if (value === null) return \"null\";\n  if (Array.isArray(value)) return \"array\";\n  const basicType = typeof value;\n  if (basicType === \"object\") {\n    return \"object\";\n  }\n  return basicType;\n}\n\nconsole.log(getExactType(42));\nconsole.log(getExactType(\"hello\"));\nconsole.log(getExactType(null));\nconsole.log(getExactType([1, 2]));",
+    "origin": "gemini"
+  },
+  {
+    "id": "throttle-function",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Throttle Function",
+    "use": "Use this function to limit how often an event handler or asynchronous action can execute during continuous events like scrolling or window resizing.",
+    "code": "function throttle(func, limit) {\n  let inThrottle = false;\n  return function (...args) {\n    if (!inThrottle) {\n      func.apply(this, args);\n      inThrottle = true;\n      setTimeout(() => {\n        inThrottle = false;\n      }, limit);\n    }\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "exponential-backoff-async-retry",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Exponential Backoff Async Retry",
+    "use": "Use this utility to automatically retry failed network requests or asynchronous operations with an increasing delay between attempts.",
+    "code": "async function retryAsync(fn, retries = 3, delay = 500) {\n  try {\n    return await fn();\n  } catch (error) {\n    if (retries <= 0) throw error;\n    await new Promise(resolve => setTimeout(resolve, delay));\n    return retryAsync(fn, retries - 1, delay * 2);\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "promise-concurrency-pool",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Promise Concurrency Pool",
+    "use": "Use this utility to execute an array of asynchronous task functions with a maximum limit of parallel operations.",
+    "code": "async function asyncPool(limit, tasks) {\n  const results = [];\n  const executing = new Set();\n  for (const task of tasks) {\n    const promise = Promise.resolve().then(() => task());\n    results.push(promise);\n    executing.add(promise);\n    const clean = () => executing.delete(promise);\n    promise.then(clean, clean);\n    if (executing.size >= limit) {\n      await Promise.race(executing);\n    }\n  }\n  return Promise.all(results);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "async-promise-timeout",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Async Promise Timeout",
+    "use": "Use this function to enforce a maximum execution duration on any asynchronous operation and reject if it exceeds the limit.",
+    "code": "function withTimeout(promise, ms) {\n  let timer;\n  const timeoutPromise = new Promise((_, reject) => {\n    timer = setTimeout(() => {\n      reject(new Error('Operation timed out'));\n    }, ms);\n  });\n  return Promise.race([promise, timeoutPromise]).finally(() => {\n    clearTimeout(timer);\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "memory-aware-object-pool-pattern",
+    "topic": "javascript",
+    "level": "Senior",
+    "title": "Memory-Aware Object Pool Pattern",
+    "use": "Use object pooling to reuse instances in high-frequency loops to avoid allocation churn and prevent garbage collection pauses.",
+    "code": "class ObjectPool {\n  constructor(factoryFn, initialSize = 10) {\n    this.factory = factoryFn;\n    this.pool = Array.from({ length: initialSize }, () => this.factory());\n  }\n  acquire() {\n    return this.pool.length > 0 ? this.pool.pop() : this.factory();\n  }\n  release(obj) {\n    if (typeof obj.reset === 'function') {\n      obj.reset();\n    }\n    this.pool.push(obj);\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "dom-batch-mutator-layout-thrashing-prevention",
+    "topic": "javascript",
+    "level": "Senior",
+    "title": "DOM Batch Mutator (Layout Thrashing Prevention)",
+    "use": "Use batch reading and deferred writing of DOM attributes to prevent forced synchronous layout thrashing.",
+    "code": "function batchDOMUpdates(elements, widthOffset) {\n  const reads = elements.map(el => el.offsetWidth);\n  requestAnimationFrame(() => {\n    elements.forEach((el, index) => {\n      el.style.width = (reads[index] + widthOffset) + 'px';\n    });\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "reusable-toggle-state-hook-component",
+    "topic": "react",
+    "level": "Beginner",
+    "title": "Reusable Toggle State Hook Component",
+    "use": "Use this snippet when creating interactive UI elements like accordions, modals, or dropdown menus that toggle between open and closed states.",
+    "code": "function ExpandablePanel({ title, children }) {\n  const [isOpen, setIsOpen] = React.useState(false);\n\n  const toggleOpen = () => {\n    setIsOpen(prev => !prev);\n  };\n\n  return (\n    <div className=\"panel\">\n      <button onClick={toggleOpen}>\n        {title} {isOpen ? '-' : '+'}\n      </button>\n      {isOpen && <div className=\"content\">{children}</div>}\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "controlled-input-form-component",
+    "topic": "react",
+    "level": "Beginner",
+    "title": "Controlled Input Form Component",
+    "use": "Use this snippet when building forms where input field values need to be synchronized with local component state.",
+    "code": "function SimpleLoginForm({ onSubmit }) {\n  const [email, setEmail] = React.useState('');\n\n  const handleSubmit = (event) => {\n    event.preventDefault();\n    onSubmit(email);\n  };\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <label htmlFor=\"email-input\">Email:</label>\n      <input\n        id=\"email-input\"\n        type=\"email\"\n        value={email}\n        onChange={(e) => setEmail(e.target.value)}\n      />\n      <button type=\"submit\">Submit</button>\n    </form>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "render-dynamic-navigation-menu-list",
+    "topic": "react",
+    "level": "Beginner",
+    "title": "Render Dynamic Navigation Menu List",
+    "use": "Use this snippet to render a list of dynamic navigation links with unique keys for every menu item.",
+    "code": "function NavigationMenu({ links }) {\n  return (\n    <nav>\n      <ul>\n        {links.map((link) => (\n          <li key={link.id}>\n            <a href={link.url}>{link.label}</a>\n          </li>\n        ))}\n      </ul>\n    </nav>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "conditional-user-role-dashboard-renderer",
+    "topic": "react",
+    "level": "Beginner",
+    "title": "Conditional User Role Dashboard Renderer",
+    "use": "Use this snippet to render custom UI views based on user authentication status and role permissions.",
+    "code": "function UserDashboard({ user }) {\n  if (!user) {\n    return <p>Please log in to view content.</p>;\n  }\n\n  return (\n    <div>\n      <h2>Dashboard for {user.name}</h2>\n      {user.isAdmin ? (\n        <button>Admin Control Panel</button>\n      ) : (\n        <p>Standard Member Access</p>\n      )}\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "custom-data-fetching-hook",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Custom Data Fetching Hook",
+    "use": "Use this custom hook to manage asynchronous data fetching alongside automatic loading and error state handling.",
+    "code": "function useFetch(url) {\n  const [state, setState] = React.useState({ data: null, loading: true, error: null });\n  React.useEffect(() => {\n    let isMounted = true;\n    setState({ data: null, loading: true, error: null });\n    fetch(url)\n      .then(res => res.json())\n      .then(data => isMounted && setState({ data, loading: false, error: null }))\n      .catch(error => isMounted && setState({ data: null, loading: false, error }));\n    return () => { isMounted = false; };\n  }, [url]);\n  return state;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "value-debounce-hook",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Value Debounce Hook",
+    "use": "Use this custom hook to delay updating a value until a specified delay has elapsed after the last change.",
+    "code": "function useDebounce(value, delay) {\n  const [debouncedValue, setDebouncedValue] = React.useState(value);\n  React.useEffect(() => {\n    const handler = setTimeout(() => {\n      setDebouncedValue(value);\n    }, delay);\n    return () => clearTimeout(handler);\n  }, [value, delay]);\n  return debouncedValue;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "reusable-async-data-fetching-hook-with-abortcontroller",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Reusable Async Data Fetching Hook with AbortController",
+    "use": "Use this custom hook when fetching data from an API to handle loading, error, and request cancellation cleanly upon component unmount or URL change.",
+    "code": "function useFetch(url) {\n  const [data, setData] = React.useState(null);\n  const [loading, setLoading] = React.useState(true);\n  const [error, setError] = React.useState(null);\n\n  React.useEffect(() => {\n    const controller = new AbortController();\n    setLoading(true);\n    fetch(url, { signal: controller.signal })\n      .then((res) => res.json())\n      .then((data) => {\n        setData(data);\n        setError(null);\n      })\n      .catch((err) => {\n        if (err.name !== 'AbortError') setError(err.message);\n      })\n      .finally(() => setLoading(false));\n\n    return () => controller.abort();\n  }, [url]);\n\n  return { data, loading, error };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "auto-saving-form-field-hook-with-debouncing-and-abort-handli",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Auto-saving Form Field Hook with Debouncing and Abort Handling",
+    "use": "Use this hook when auto-saving user input after a delay while ensuring outdated pending requests are cancelled.",
+    "code": "function useAutoSave(value, saveApi) {\n  const [status, setStatus] = React.useState('idle');\n\n  React.useEffect(() => {\n    if (!value) return;\n    setStatus('saving');\n    const timer = setTimeout(() => {\n      saveApi(value)\n        .then(() => setStatus('saved'))\n        .catch(() => setStatus('error'));\n    }, 500);\n\n    return () => clearTimeout(timer);\n  }, [value, saveApi]);\n\n  return status;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "custom-react-context-provider-with-memoized-value",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Custom React Context Provider with Memoized Value",
+    "use": "Use this pattern when building global React Context providers to prevent consumer components from re-rendering due to unmemoized provider state updates.",
+    "code": "import React, { createContext, useContext, useState, useMemo } from 'react';\n\nconst AuthContext = createContext(null);\n\nexport function AuthProvider({ children }) {\n  const [user, setUser] = useState(null);\n\n  const value = useMemo(() => ({\n    user,\n    login: (userData) => setUser(userData),\n    logout: () => setUser(null)\n  }), [user]);\n\n  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;\n}\n\nexport const useAuth = () => useContext(AuthContext);",
+    "origin": "gemini"
+  },
+  {
+    "id": "redux-toolkit-slice-with-async-thunk-and-extra-reducers",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Redux Toolkit Slice with Async Thunk and Extra Reducers",
+    "use": "Use this pattern to handle asynchronous data fetching while updating global Redux store state with structured pending and fulfilled handlers.",
+    "code": "import { createSlice, createAsyncThunk } from '@reduxjs.org/toolkit';\n\nexport const fetchPosts = createAsyncThunk('posts/fetch', async () => {\n  const res = await fetch('/api/posts');\n  return res.json();\n});\n\nconst postsSlice = createSlice({\n  name: 'posts',\n  initialState: { items: [], status: 'idle' },\n  reducers: {},\n  extraReducers: (builder) => {\n    builder\n      .addCase(fetchPosts.pending, (state) => { state.status = 'loading'; })\n      .addCase(fetchPosts.fulfilled, (state, action) => {\n        state.status = 'succeeded';\n        state.items = action.payload;\n      });\n  }\n});\n\nexport default postsSlice.reducer;",
+    "origin": "gemini"
+  },
+  {
+    "id": "split-context-pattern-provider",
+    "topic": "react",
+    "level": "Senior",
+    "title": "Split Context Pattern Provider",
+    "use": "Use this pattern when components need action dispatchers without needing to subscribe to frequent state changes.",
+    "code": "import React, { createContext, useContext, useReducer } from 'react';\n\nconst StateContext = createContext(null);\nconst DispatchContext = createContext(null);\n\nfunction cartReducer(state, action) {\n  switch (action.type) {\n    case 'ADD': return { count: state.count + 1 };\n    default: return state;\n  }\n}\n\nexport function CartProvider({ children }) {\n  const [state, dispatch] = useReducer(cartReducer, { count: 0 });\n  return (\n    <StateContext.Provider value={state}>\n      <DispatchContext.Provider value={dispatch}>\n        {children}\n      </DispatchContext.Provider>\n    </StateContext.Provider>\n  );\n}\n\nexport const useCartState = () => useContext(StateContext);\nexport const useCartDispatch = () => useContext(DispatchContext);",
+    "origin": "gemini"
+  },
+  {
+    "id": "non-blocking-search-input-with-usetransition",
+    "topic": "react",
+    "level": "Senior",
+    "title": "Non-blocking Search Input with useTransition",
+    "use": "Use this pattern to keep high-frequency inputs responsive while executing heavy sync rendering tasks.",
+    "code": "import React, { useState, useTransition } from 'react';\n\nexport function FastSearch({ largeDataList }) {\n  const [query, setQuery] = useState('');\n  const [filtered, setFiltered] = useState(largeDataList);\n  const [isPending, startTransition] = useTransition();\n\n  const handleInputChange = (e) => {\n    const val = e.target.value;\n    setQuery(val);\n    startTransition(() => {\n      const result = largeDataList.filter(item => item.includes(val));\n      setFiltered(result);\n    });\n  };\n\n  return (\n    <div>\n      <input type=\"text\" value={query} onChange={handleInputChange} />\n      {isPending && <p>Updating list...</p>}\n      <ul>{filtered.map((item, i) => <li key={i}>{item}</li>)}</ul>\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "custom-event-logger-using-eventemitter",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Custom Event Logger using EventEmitter",
+    "use": "Use this class to decouple custom event notifications from the main application business logic.",
+    "code": "const EventEmitter = require('node:events');\n\nclass Logger extends EventEmitter {\n  log(message) {\n    console.log(`[LOG]: ${message}`);\n    this.emit('messageLogged', { message });\n  }\n}\n\nconst logger = new Logger();\nlogger.on('messageLogged', (data) => {\n  console.log('Listener notified:', data.message);\n});\n\nlogger.log('Application started');",
+    "origin": "gemini"
+  },
+  {
+    "id": "safe-file-path-builder-and-extractor",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Safe File Path Builder and Extractor",
+    "use": "Use this function to extract path metadata safely across different operating system path styles.",
+    "code": "const path = require('node:path');\n\nfunction getFileInfo(baseDir, filename) {\n  const resolvedPath = path.resolve(baseDir, filename);\n  return {\n    fullPath: resolvedPath,\n    extension: path.extname(resolvedPath),\n    baseName: path.basename(resolvedPath)\n  };\n}\n\nconst info = getFileInfo('./src', 'config.json');\nconsole.log(info.extension);\nconsole.log(info.baseName);",
+    "origin": "gemini"
+  },
+  {
+    "id": "api-key-authentication-middleware",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "API Key Authentication Middleware",
+    "use": "Use this snippet when you need to protect specific API endpoints using a custom headers check.",
+    "code": "const express = require('express');\nconst router = express.Router();\n\nconst verifyApiKey = (req, res, next) => {\n  const key = req.headers['x-api-key'];\n  if (key && key === 'secret-key-123') {\n    next();\n  } else {\n    res.status(401).json({ error: 'Unauthorized access' });\n  }\n};\n\nrouter.use(verifyApiKey);\nrouter.get('/protected-data', (req, res) => {\n  res.json({ status: 'success', data: 'Secret Content' });\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "express-route-chaining-with-app-route",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Express Route Chaining with app.route()",
+    "use": "Use this snippet to reduce redundancy and group multiple HTTP method handlers under a single route path.",
+    "code": "const express = require('express');\nconst app = express();\n\napp.route('/books')\n  .get((req, res) => {\n    res.send('Fetch all books');\n  })\n  .post((req, res) => {\n    res.send('Create a new book');\n  })\n  .put((req, res) => {\n    res.send('Update books');\n  });",
+    "origin": "gemini"
+  },
+  {
+    "id": "async-route-error-handler-wrapper",
+    "topic": "node",
+    "level": "Mid",
+    "title": "Async Route Error Handler Wrapper",
+    "use": "Use this wrapper function to automatically catch promise rejections in Express 4 async route handlers and forward them to error middleware.",
+    "code": "const asyncHandler = (fn) => (req, res, next) => {\n  Promise.resolve(fn(req, res, next)).catch(next);\n};\n\nconst getUser = asyncHandler(async (req, res) => {\n  const user = await findUserById(req.params.id);\n  if (!user) {\n    const error = new Error('User not found');\n    error.statusCode = 404;\n    throw error;\n  }\n  res.json(user);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "centralized-express-error-handling-middleware",
+    "topic": "node",
+    "level": "Mid",
+    "title": "Centralized Express Error Handling Middleware",
+    "use": "Use this 4-argument middleware function registered at the end of your middleware chain to handle all application errors consistently.",
+    "code": "const errorHandler = (err, req, res, next) => {\n  const statusCode = err.statusCode || 500;\n  const isOperational = err.isOperational || false;\n\n  console.error(`[ERROR] ${req.method} ${req.url}:`, err.message);\n\n  res.status(statusCode).json({\n    success: false,\n    error: {\n      message: isOperational ? err.message : 'Internal Server Error',\n      code: statusCode\n    }\n  });\n};\n\napp.use(errorHandler);",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-memory-token-bucket-rate-limiter",
+    "topic": "node",
+    "level": "Senior",
+    "title": "In-Memory Token Bucket Rate Limiter",
+    "use": "Use this lightweight rate limiting utility to protect Node.js API endpoints from traffic bursts without relying on external stores like Redis.",
+    "code": "class TokenBucket {\n  constructor(capacity, refillPerSec) {\n    this.capacity = capacity;\n    this.tokens = capacity;\n    this.refillPerSec = refillPerSec;\n    this.lastRefill = Date.now();\n  }\n  allowRequest(cost = 1) {\n    const now = Date.now();\n    const deltaSec = (now - this.lastRefill) / 1000;\n    this.tokens = Math.min(this.capacity, this.tokens + deltaSec * this.refillPerSec);\n    this.lastRefill = now;\n    if (this.tokens >= cost) {\n      this.tokens -= cost;\n      return true;\n    }\n    return false;\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "circuit-breaker-pattern-implementation",
+    "topic": "node",
+    "level": "Senior",
+    "title": "Circuit Breaker Pattern Implementation",
+    "use": "Use this pattern when calling external microservices to prevent cascading failures by failing fast when downstream services become unresponsive.",
+    "code": "class CircuitBreaker {\n  constructor(action, failureThreshold = 3) {\n    this.action = action;\n    this.threshold = failureThreshold;\n    this.failures = 0;\n    this.isOpen = false;\n  }\n  async fire(...args) {\n    if (this.isOpen) throw new Error('Service Unavailable: Circuit Open');\n    try {\n      const result = await this.action(...args);\n      this.failures = 0;\n      return result;\n    } catch (err) {\n      if (++this.failures >= this.threshold) this.isOpen = true;\n      throw err;\n    }\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "mongodb-transaction-execution-helper",
+    "topic": "node",
+    "level": "Senior",
+    "title": "MongoDB Transaction Execution Helper",
+    "use": "Use this helper function to execute operations inside a MongoDB multi-document transaction with automatic cleanup and transaction lifecycle management.",
+    "code": "async function executeTransaction(client, callback) {\n  const session = client.startSession();\n  try {\n    session.startTransaction();\n    const result = await callback(session);\n    await session.commitTransaction();\n    return result;\n  } catch (err) {\n    await session.abortTransaction();\n    throw err;\n  } finally {\n    await session.endSession();\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "mongoose-polymorphic-schema-discriminators",
+    "topic": "node",
+    "level": "Senior",
+    "title": "Mongoose Polymorphic Schema Discriminators",
+    "use": "Use this pattern when storing distinct types of documents inside a single MongoDB collection while enforcing type-specific schemas in Mongoose.",
+    "code": "const mongoose = require('mongoose');\n\nconst options = { discriminatorKey: 'type', collection: 'notifications' };\nconst BaseSchema = new mongoose.Schema({ createdAt: Date }, options);\nconst Notification = mongoose.model('Notification', BaseSchema);\n\nconst EmailNotif = Notification.discriminator('email', new mongoose.Schema({ emailTo: String }));\nconst PushNotif = Notification.discriminator('push', new mongoose.Schema({ deviceToken: String }));\n\nasync function createEmailNotification(emailTo) {\n  return await EmailNotif.create({ emailTo, createdAt: new Date() });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "linear-search-implementation-o-n",
+    "topic": "dsa",
+    "level": "Beginner",
+    "title": "Linear Search Implementation (O(n))",
+    "use": "Use linear search when checking for an element in an unsorted array or small collection where sorting first is unnecessary.",
+    "code": "function linearSearch(array, targetValue) {\n  for (let i = 0; i < array.length; i++) {\n    if (array[i] === targetValue) {\n      return i;\n    }\n  }\n  return -1;\n}\n\nconst numbers = [10, 25, 30, 45, 50];\nconst index = linearSearch(numbers, 30);\nconsole.log(index);",
+    "origin": "gemini"
+  },
+  {
+    "id": "binary-search-implementation-o-log-n",
+    "topic": "dsa",
+    "level": "Beginner",
+    "title": "Binary Search Implementation (O(log n))",
+    "use": "Use binary search to quickly locate an element's index in a pre-sorted array by repeatedly dividing the search space in half.",
+    "code": "function binarySearch(sortedArray, target) {\n  let left = 0;\n  let right = sortedArray.length - 1;\n  while (left <= right) {\n    const mid = Math.floor((left + right) / 2);\n    if (sortedArray[mid] === target) return mid;\n    if (sortedArray[mid] < target) left = mid + 1;\n    else right = mid - 1;\n  }\n  return -1;\n}\n\nconsole.log(binarySearch([1, 3, 5, 7, 9, 11], 7));",
+    "origin": "gemini"
+  },
+  {
+    "id": "stack-implementation-using-array",
+    "topic": "dsa",
+    "level": "Beginner",
+    "title": "Stack Implementation using Array",
+    "use": "Use this snippet when you need a simple Last-In, First-Out (LIFO) structure for tracking history, reversing data, or checking balanced delimiters.",
+    "code": "class Stack {\n  constructor() {\n    this.items = [];\n  }\n  push(element) {\n    this.items.push(element);\n  }\n  pop() {\n    if (this.isEmpty()) return null;\n    return this.items.pop();\n  }\n  peek() {\n    return this.items[this.items.length - 1] || null;\n  }\n  isEmpty() {\n    return this.items.length === 0;\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "queue-implementation-using-object-pointers",
+    "topic": "dsa",
+    "level": "Beginner",
+    "title": "Queue Implementation using Object Pointers",
+    "use": "Use this code when you need a First-In, First-Out (FIFO) structure where both enqueue and dequeue run in constant O(1) time.",
+    "code": "class Queue {\n  constructor() {\n    this.items = {};\n    this.head = 0;\n    this.tail = 0;\n  }\n  enqueue(element) {\n    this.items[this.tail] = element;\n    this.tail++;\n  }\n  dequeue() {\n    if (this.head === this.tail) return null;\n    const item = this.items[this.head];\n    delete this.items[this.head];\n    this.head++;\n    return item;\n  }\n}",
+    "origin": "gemini"
   }
 ]

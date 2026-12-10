@@ -3,14 +3,24 @@
     "id": "url-shortener",
     "level": "Beginner",
     "title": "URL shortener",
-    "requirements": ["Create a short link", "Redirect quickly", "Count clicks"],
-    "flow": ["Browser", "API server", "Redis cache", "Database"],
+    "requirements": [
+      "Create a short link",
+      "Redirect quickly",
+      "Count clicks"
+    ],
+    "flow": [
+      "Browser",
+      "API server",
+      "Redis cache",
+      "Database"
+    ],
     "model": "links { code (unique), longUrl, createdAt, expiresAt }",
     "decisions": [
       "Make codes by base62-encoding a unique ID, so there are no collisions.",
       "Reads far outnumber writes, so check the cache first.",
       "A 302 redirect lets you count every click; browsers cache a 301."
-    ]
+    ],
+    "origin": "manual"
   },
   {
     "id": "chat-app",
@@ -21,13 +31,20 @@
       "Show who is online",
       "Keep message history"
     ],
-    "flow": ["Client", "Load balancer", "WebSocket server", "Pub/sub", "Database"],
+    "flow": [
+      "Client",
+      "Load balancer",
+      "WebSocket server",
+      "Pub/sub",
+      "Database"
+    ],
     "model": "messages { id, conversationId, senderId, text, createdAt }\nconversations { id, memberIds[], lastMessageAt }",
     "decisions": [
       "Pub/sub passes messages between users who are connected to different servers.",
       "Index messages by (conversationId, createdAt) and load history with cursor pagination.",
       "The client creates a message ID, so a retry after a dropped connection does not create a duplicate."
-    ]
+    ],
+    "origin": "manual"
   },
   {
     "id": "notification-system",
@@ -38,12 +55,19 @@
       "Respect each user's preferences",
       "Retry failed deliveries"
     ],
-    "flow": ["App services", "Notification API", "Queue per channel", "Workers", "Providers"],
+    "flow": [
+      "App services",
+      "Notification API",
+      "Queue per channel",
+      "Workers",
+      "Providers"
+    ],
     "model": "notifications { id, userId, channel, status, attempts, createdAt }\npreferences { userId, channel, enabled }",
     "decisions": [
       "Queues absorb traffic spikes and keep one slow provider from blocking the others.",
       "Retry with exponential backoff, then move the message to a dead-letter queue.",
       "An idempotency key stops the same notification being sent twice."
-    ]
+    ],
+    "origin": "manual"
   }
 ]

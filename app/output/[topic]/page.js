@@ -1,57 +1,70 @@
-import { notFound } from "next/navigation";
-import items from "@/data/output.json";
-import { topics } from "@/data/topics";
-import { byLevel } from "@/lib/filter";
-import LevelFilter from "@/components/LevelFilter";
-import SectionTabs from "@/components/SectionTabs";
-import LevelBadge from "@/components/LevelBadge";
-import DoneButton from "../../../components/DoneButton";
+import data from '@/data/output.json'
+import SectionTabs from '@/components/SectionTabs'
+import FilterBar from '@/components/FilterBar'
+import Badges from '@/components/Badges'
+import Pagination from '@/components/Pagination'
+import DoneButton from '@/components/DoneButton'
+import { topicMeta } from '@/lib/seo'
+import { parseFilters, filterItems } from '@/lib/filter'
+import { paginate } from '@/lib/paginate'
 
-export function generateStaticParams() {
-  return topics.map((t) => ({ topic: t.slug }));
+export async function generateMetadata({ params }) {
+  return topicMeta(await params, 'Output questions')
 }
 
 export default async function OutputPage({ params, searchParams }) {
-  const { topic } = await params;
-  const { level } = await searchParams;
-  const info = topics.find((t) => t.slug === topic);
-  if (!info) notFound();
+  const { topic } = await params
+  const sp = await searchParams
+  const { level, origin } = parseFilters(sp)
 
-  const list = byLevel(items, topic, level);
+  const list = filterItems(data.filter((x) => x.topic === topic), { level, origin })
+  const { items, page, pages, total } = paginate(list, sp.page)
+  const basePath = `/output/${topic}`
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="mb-4 text-2xl font-bold">{info.name} output questions</h1>
+      {/* keep your <SectionTabs ... /> here */}
+      <FilterBar basePath={basePath} level={level} origin={origin} />
       <SectionTabs topic={topic} current="output" />
-      <LevelFilter basePath={`/output/${topic}`} current={level} />
-      {list.length === 0 && <p>No questions here yet.</p>}
-      {list.map((q, i) => (
-        <article
-          key={q.id}
-          style={{ "--i": i }}
-          className="card fade-up mb-4 p-4"
-        >
-          <div className="mb-2 flex items-center gap-2">
-            <LevelBadge level={q.level} />
-            <h2 className="font-semibold">What is the output?</h2>
-          </div>
-          <pre className="mb-3 overflow-x-auto rounded-lg border border-line bg-code p-3 text-sm">
-            {q.code}
-          </pre>
-          <details>
-            <summary className="cursor-pointer font-semibold text-accent">
-              Show output
-            </summary>
-            <pre className="my-3 rounded-lg border border-line bg-code p-3 text-sm">
-              {q.answer}
-            </pre>
-            <p className="text-muted">{q.why}</p>
-              <div className="mt-3">
-              <DoneButton id={`output:${q.id}`} />
+      <p className="mb-4 text-sm text-[color:var(--muted)]">{total} questions</p>
+
+      <div className="space-y-4">
+        {items.map((o) => (
+          <article key={o.id} className="card fade-up p-5">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+              <h3 className="min-w-0 text-lg font-semibold">What is the output?</h3>
+              <Badges item={o} />
             </div>
-          </details>
-        </article>
-      ))}
+
+            <pre className="mt-3 overflow-x-auto rounded-lg bg-[color:var(--code)] p-4 text-sm">
+              <code>{o.code}</code>
+            </pre>
+
+            <p className="mt-2 text-xs text-[color:var(--muted)]">
+              {o.verified
+                ? '✓ Output checked by running the code'
+                : 'Not run — check before relying on it'}
+            </p>
+
+            <details className="mt-3">
+              <summary className="cursor-pointer text-sm text-[color:var(--accent)]">Show answer</summary>
+              <pre className="mt-2 overflow-x-auto rounded-lg bg-[color:var(--code)] p-4 text-sm">
+                <code>{o.answer}</code>
+              </pre>
+              <p className="mt-2 text-sm text-[color:var(--muted)]">{o.why}</p>
+            </details>
+
+            <div className="mt-3">
+              <DoneButton id={`output:${o.id}`} />
+            </div>
+          </article>
+        ))}
+        {items.length === 0 && (
+          <p className="text-[color:var(--muted)]">Nothing matches these filters.</p>
+        )}
+      </div>
+
+      <Pagination basePath={basePath} level={level} origin={origin} page={page} pages={pages} />
     </main>
-  );
+  )
 }
