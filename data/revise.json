@@ -5,7 +5,17 @@
     "Order: synchronous code, then microtasks (promises), then the next timer.",
     "Arrow functions have no this of their own.",
     "Debounce waits for a pause; throttle limits the rate.",
-    "map and filter return new arrays; push, splice and sort change the original."
+    "map and filter return new arrays; push, splice and sort change the original.",
+    "Primitive data types are stored and copied by value, whereas objects and arrays are passed by reference.",
+    "Strict equality (===) compares both value and type, avoiding the unpredictable implicit conversion performed by loose equality (==).",
+    "Function declarations are hoisted with their definitions intact, allowing them to be invoked before their actual line of code.",
+    "Variables declared with let and const reside in a Temporal Dead Zone from the start of their block scope until their declaration is evaluated.",
+    "The event loop processes queued callbacks only when the call stack becomes completely clear of executing code.",
+    "An async function automatically wraps its return value in a resolved promise if it is not already one.",
+    "Promise.all rejects immediately if any input promise rejects, whereas Promise.allSettled waits for every promise to complete regardless of outcome.",
+    "The call and apply methods execute a function immediately with a specified this context, while bind returns a new function with that context attached for future execution.",
+    "JavaScript achieves object-oriented inheritance by delegating property lookups up a chain of prototype links.",
+    "Failing to remove active event listeners, clear intervals, or nullify references to unmounted DOM elements causes memory leaks over time."
   ],
   "react": [
     "Props come from the parent; state lives inside the component.",
@@ -13,6 +23,40 @@
     "Use setCount(c => c + 1) when the next state depends on the previous one.",
     "Effects sync with outside systems, and cleanup runs before the next effect.",
     "Changing ref.current does not re-render.",
-    "Profile before adding memo, useMemo or useCallback."
+    "Profile before adding memo, useMemo or useCallback.",
+    "React components should ideally act as pure functions that return JSX based on input data, ensuring predictable UI behavior.",
+    "Keys enable React's reconciliation process to efficiently diff list elements by tracking specific item identities across re-renders.",
+    "Use logical operators or ternary expressions to handle conditional rendering without leaving unwanted zero values or empty elements in the DOM.",
+    "Hooks must always be called at the top level of functional components to maintain consistent execution order between renders.",
+    "A component re-renders whenever its state updates or its parent component re-renders, causing a default top-down rendering cascade.",
+    "Include every variable referenced inside useEffect within its dependency array to avoid subtle stale closure bugs.",
+    "Use an AbortController inside data-fetching effects to handle cleanup and avoid race conditions caused by fast consecutive requests.",
+    "Context API is best suited for low-frequency global data like themes, while Redux Toolkit handles complex, high-frequency state updates using predictable slice reducers.",
+    "The Virtual DOM optimizes web application speed by diffing changes in memory before applying minimal batch updates to the real browser DOM.",
+    "Improve initial load performance by implementing code splitting using React.lazy and Suspense to defer fetching non-essential component bundles."
+  ],
+  "node": [
+    "Node.js operates on a single-threaded, event-driven, non-blocking I/O architecture, meaning heavy CPU-bound tasks should be offloaded to worker threads to prevent blocking the event loop.",
+    "CommonJS uses synchronous `require()` calls and `module.exports`, whereas ES Modules rely on asynchronous `import` and `export` statements supported natively in modern Node.js.",
+    "Express middleware functions execute sequentially in the order defined, processing request and response objects before either returning a response or passing control with `next()`.",
+    "JWTs provide stateless authentication by encoding signed claims into a string, which should ideally be stored in `httpOnly`, `Secure` cookies to mitigate XSS vulnerabilities.",
+    "MongoDB indexes drastically speed up read queries by allowing the engine to locate documents without performing a full collection scan, though they incur a minor write overhead.",
+    "The MongoDB aggregation pipeline processes data through sequential stages like `$match`, `$lookup`, and `$group` to perform complex operations directly on the database server.",
+    "Express identifies centralized error-handling middleware by accepting four arguments `(err, req, res, next)`, which should catch both synchronous and caught asynchronous errors.",
+    "Request validation using libraries like Zod or Joi should run at the middleware layer to sanitize incoming data before it touches core application business logic.",
+    "Node.js applications can scale vertically using the built-in Cluster module or PM2 to fork multiple worker processes that share a single server port across multi-core systems.",
+    "Structure MongoDB schemas by embedding data accessed together for faster reads, or referencing for dynamic growth, using client sessions to execute multi-document ACID transactions when strict consistency is required."
+  ],
+  "dsa": [
+    "Big O notation describes the upper bound of an algorithm's execution time or memory usage as the input size grows to infinity.",
+    "Always drop constant factors and non-dominant terms when determining the overall Big O complexity of an algorithm.",
+    "Arrays offer O(1) time complexity for random access by index, but inserting or deleting elements in the middle requires O(n) shifts.",
+    "Stacks follow a Last-In-First-Out (LIFO) order while Queues follow First-In-First-Out (FIFO), both offering O(1) time for insertion and deletion.",
+    "Hash maps and sets provide average O(1) time complexity for insertions, lookups, and deletions by mapping keys through a hash function.",
+    "To handle hash collisions effectively, systems rely on strategies like chaining with linked lists/trees or open addressing techniques.",
+    "Binary search operates in O(log n) time by continuously halving the search space, but it strictly requires the input array to be sorted.",
+    "Merge Sort guarantees O(n log n) worst-case time using extra space, whereas Quick Sort operates in-place with average O(n log n) time but O(n^2) worst-case time.",
+    "Caching minimizes data retrieval latency by storing frequently requested items in fast-access memory, typically managed via eviction strategies like LRU.",
+    "Load balancers distribute incoming traffic across redundant application servers to support horizontal scaling and ensure high availability."
   ]
 }
