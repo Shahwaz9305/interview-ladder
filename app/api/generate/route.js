@@ -1,4 +1,8 @@
 import { GoogleGenAI } from '@google/genai';
+import { auth } from '@/auth'
+// first lines inside the POST/GET function:
+const session = await auth()
+if (!session?.user?.id) return Response.json({ error: 'unauthorized' }, { status: 401 })
 
 const schema = {
   type: 'array',

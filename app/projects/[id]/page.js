@@ -8,11 +8,14 @@ import FilterBar from '@/components/FilterBar'
 import Badges from '@/components/Badges'
 import Pagination from '@/components/Pagination'
 import ConfirmSubmit from '@/components/ConfirmSubmit'
+import GenerateButton from '@/components/GenerateButton'
+import { NOTICES } from '@/lib/notices'
 import { parseFilters, filterItems } from '@/lib/filter'
 import { paginate } from '@/lib/paginate'
-import { addQuestion, deleteQuestion, deleteProject } from '../actions'
+import { addQuestion, deleteQuestion, deleteProject, generateQuestions } from '../actions'
 
 export const metadata = { title: 'Project' }
+export const maxDuration = 60
 
 const field =
   'w-full rounded-lg border border-[color:var(--line)] bg-transparent px-3 py-2 text-sm'
@@ -27,6 +30,11 @@ export default async function ProjectPage({ params, searchParams }) {
   const db = await getDb()
   const project = await db.collection('projects').findOne({ _id: new ObjectId(id), userId: uid })
   if (!project) notFound()
+
+  const nextAt = project.lastGeneratedAt
+    ? new Date(project.lastGeneratedAt.getTime() + 24 * 60 * 60 * 1000)
+    : null
+  const waiting = !!nextAt && nextAt > new Date()
 
   const rows = await db.collection('projectQuestions')
     .find({ projectId: id, userId: uid })
@@ -54,7 +62,29 @@ export default async function ProjectPage({ params, searchParams }) {
             <span key={t} className="rounded-full border border-[color:var(--line)] px-2 py-0.5 text-xs">{t}</span>
           ))}
         </div>
+        {project.githubUrl && (
+          <a href={project.githubUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm underline">
+            View on GitHub ↗
+          </a>
+        )}
       </header>
+
+      {NOTICES[sp.notice] && <p className="card mb-4 p-3 text-sm">{NOTICES[sp.notice]}</p>}
+
+      <form action={generateQuestions} className="card mb-6 flex flex-col gap-2 p-4">
+        <input type="hidden" name="projectId" value={id} />
+        <div className="flex flex-wrap items-center gap-3">
+          <GenerateButton disabled={waiting}>Generate interview questions</GenerateButton>
+          <span className="text-xs text-[color:var(--muted)]">
+            {waiting
+              ? `Next generation available ${nextAt.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}`
+              : 'Once per project every 24 hours.'}
+          </span>
+        </div>
+        <p className="text-xs text-[color:var(--muted)]">
+          Drafts are written from your README and description by AI. Edit them to match what you really built. Free-tier AI prompts may be used by Google, so keep private details out.
+        </p>
+      </form>
 
       <FilterBar basePath={basePath} level={level} origin={origin} />
       <p className="mb-4 text-sm text-[color:var(--muted)]">{total} questions</p>
@@ -79,7 +109,7 @@ export default async function ProjectPage({ params, searchParams }) {
             </div>
           </details>
         ))}
-        {items.length === 0 && <p className="text-[color:var(--muted)]">No questions match. Add one below.</p>}
+        {items.length === 0 && <p className="text-[color:var(--muted)]">No questions match. Generate some above, or add one below.</p>}
       </div>
 
       <Pagination basePath={basePath} level={level} origin={origin} page={page} pages={pages} />
