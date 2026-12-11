@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useProgress } from '@/hooks/useProgress'
 import Badges from '@/components/Badges'
+import { send } from '@/lib/sync'
 
 export default function Quiz({ questions }) {
   const [picked, setPicked] = useState({}) // { [id]: optionIndex }
@@ -10,6 +11,7 @@ export default function Quiz({ questions }) {
   function choose(q, i) {
     if (picked[q.id] !== undefined) return
     setPicked((p) => ({ ...p, [q.id]: i }))
+    send({ action: 'attempt', key: 'quiz:' + q.id, correct: i === q.correct })
     if (i === q.correct) mark('quiz:' + q.id)
   }
 
