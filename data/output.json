@@ -687,5 +687,235 @@
     "why": "Setting the length property to 2 truncates the array, keeping elements at indices 0 and 1 (10 and 20). Accessing index 2 returns undefined because that element was deleted.",
     "verified": true,
     "origin": "gemini"
+  },
+  {
+    "id": "function-scopetest-00f497d6",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "function scopeTest() {\n  if (true) {\n    var x = 10;\n    let y = 20;\n  }\n  console.log(x);\n}\nscopeTest();",
+    "answer": "10",
+    "why": "Variables declared with var are function-scoped, making x accessible outside the if block inside scopeTest, whereas let is strictly block-scoped.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-x-5-1e23d480",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "let x = 5;\nfunction outer() {\n  let x = 10;\n  function inner() {\n    console.log(x);\n  }\n  inner();\n}\nouter();",
+    "answer": "10",
+    "why": "The inner function accesses x from its immediate parent outer scope due to lexical scope resolution, which shadows the outer global variable x.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-makeadder-x-333502c7",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "function makeAdder(x) {\n  return function(y) {\n    return x + y;\n  };\n}\nconst addFive = makeAdder(5);\nconsole.log(addFive(3));\nconsole.log(addFive(10));",
+    "answer": "8\n15",
+    "why": "The returned inner function maintains a closure over x set to 5, adding it to the argument y passed on each invocation.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "var-num-1-cd26d2a5",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "var num = 1;\nfunction printNum() {\n  console.log(num);\n  var num = 2;\n}\nprintNum();",
+    "answer": "undefined",
+    "why": "Inside printNum, the declaration var num is hoisted to the top of the function as undefined, shadowing the global num variable before initialization.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-obj-7a964bf6",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const obj = {\n  val: 10,\n  getVal() {\n    return this.val;\n  }\n};\nconst detached = obj.getVal;\nconsole.log(obj.getVal());\nconsole.log(detached());",
+    "answer": "10\nundefined",
+    "why": "The call obj.getVal() uses implicit binding pointing 'this' to obj. Assigning getVal to detached loses the object context, causing 'this' to fall back to the global object where val is undefined.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-person-62f79f50",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const person = {\n  name: \"Sarah\",\n  printRegular: function() {\n    console.log(this.name);\n  },\n  printArrow: () => {\n    console.log(this.name);\n  }\n};\nperson.printRegular();\nperson.printArrow();",
+    "answer": "Sarah\nundefined",
+    "why": "person.printRegular() implicitly binds 'this' to person, printing Sarah. The arrow function captures 'this' lexically from the outer scope where name is undefined on the global object.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-show-84e20d49",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "function show() {\n  console.log(this.name);\n}\nconst b1 = show.bind({ name: \"Alice\" });\nconst b2 = b1.bind({ name: \"Bob\" });\nb2();",
+    "answer": "Alice",
+    "why": "Functions bound with bind cannot be rebound by subsequent calls to bind. The first call permanently fixes 'this' to the object containing Alice.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-loginfo-prefix-a583443a",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "function logInfo(prefix) {\n  console.log(prefix + \":\" + this.val);\n}\nconst item = { val: 42 };\nlogInfo.call(item, \"Call\");\nlogInfo.apply({ val: 99 }, [\"Apply\"]);",
+    "answer": "Call:42\nApply:99",
+    "why": "The call method sets 'this' to item and passes arguments individually. The apply method sets 'this' to the inline object and passes arguments via an array.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-base64urldecode-str-be3ba77e",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function base64UrlDecode(str) {\n  const json = Buffer.from(str, 'base64url').toString('utf8');\n  return JSON.parse(json);\n}\nconst token = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTYiLCJuYW1lIjoiQWxpY2UiLCJyb2xlIjoiYWRtaW4ifQ.signature';\nconst parts = token.split('.');\nconst header = base64UrlDecode(parts[0]);\nconst payload = base64UrlDecode(parts[1]);\nconsole.log(header.alg);\nconsole.log(payload.name);\nconsole.log(payload.role);",
+    "answer": "HS256\nAlice\nadmin",
+    "why": "The token is split by dot delimiters, and the base64url encoded header and payload segments are decoded into JSON objects to extract individual claim values.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-checktokenexpiry-exp-now-178d056a",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function checkTokenExpiry(exp, now) {\n  if (!exp) return 'NO_EXPIRY';\n  return exp > now ? 'VALID' : 'EXPIRED';\n}\nconst currentTimestamp = 1700000000;\nconst validToken = { exp: 1700003600 };\nconst expiredToken = { exp: 1699999999 };\nconsole.log(checkTokenExpiry(validToken.exp, currentTimestamp));\nconsole.log(checkTokenExpiry(expiredToken.exp, currentTimestamp));",
+    "answer": "VALID\nEXPIRED",
+    "why": "Comparing the numeric `exp` claim timestamp against the current timestamp determines whether the token is active or expired.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-haspermission-userpayload-requiredscope-609b1e83",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function hasPermission(userPayload, requiredScope) {\n  const scopes = userPayload.scope ? userPayload.scope.split(' ') : [];\n  return scopes.includes(requiredScope);\n}\nconst payload = { sub: 'usr_1', scope: 'read:profile write:profile' };\nconsole.log(hasPermission(payload, 'read:profile'));\nconsole.log(hasPermission(payload, 'delete:profile'));",
+    "answer": "true\nfalse",
+    "why": "The space-separated scope string in the JWT payload is converted into an array to check for the presence of exact permissions.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-validatesession-userstore-token-aba68137",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function validateSession(userStore, token) {\n  const user = userStore[token.userId];\n  if (!user) return 'USER_NOT_FOUND';\n  if (user.tokenVersion !== token.version) return 'TOKEN_REVOKED';\n  return 'SESSION_ACTIVE';\n}\nconst users = { 101: { name: 'Bob', tokenVersion: 2 } };\nconst validToken = { userId: 101, version: 2 };\nconst revokedToken = { userId: 101, version: 1 };\nconsole.log(validateSession(users, validToken));\nconsole.log(validateSession(users, revokedToken));",
+    "answer": "SESSION_ACTIVE\nTOKEN_REVOKED",
+    "why": "The token version matches the user state for the valid token, but for the revoked token, the version mismatch triggers revocation.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateunwindandproject-docs-4a636c80",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function simulateUnwindAndProject(docs) {\n  const result = [];\n  for (const doc of docs) {\n    for (const tag of doc.tags) {\n      result.push(`${doc.title}:${tag.toUpperCase()}`);\n    }\n  }\n  return result;\n}\n\nconst docs = [\n  { title: 'Post 1', tags: ['news', 'tech'] },\n  { title: 'Post 2', tags: ['dev'] }\n];\n\nsimulateUnwindAndProject(docs).forEach(item => console.log(item));",
+    "answer": "Post 1:NEWS\nPost 1:TECH\nPost 2:DEV",
+    "why": "The function flattens each document's tags array (simulating $unwind) and formats the output string for each resulting entry.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateaggregategroup-items-7838379d",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function simulateAggregateGroup(items) {\n  const map = {};\n  for (const item of items) {\n    const key = item.category;\n    map[key] = (map[key] || 0) + item.qty;\n  }\n  return Object.keys(map).sort().map(k => `${k}:${map[k]}`);\n}\n\nconst items = [\n  { category: 'fruit', qty: 5 },\n  { category: 'veggie', qty: 3 },\n  { category: 'fruit', qty: 2 }\n];\n\nsimulateAggregateGroup(items).forEach(line => console.log(line));",
+    "answer": "fruit:7\nveggie:3",
+    "why": "The code groups item quantities by category and sums them (simulating $group with $sum), printing sorted category totals.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-evaluateindexscan-indexkeys-query-projection-22017039",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function evaluateIndexScan(indexKeys, query, projection) {\n  const indexSet = new Set(indexKeys);\n  const queryKeys = Object.keys(query);\n  const projKeys = Object.keys(projection).filter(k => k !== '_id' && projection[k] === 1);\n  \n  const isQueryCovered = queryKeys.every(k => indexSet.has(k));\n  const isProjCovered = projKeys.every(k => indexSet.has(k));\n  const isIdExcluded = projection._id === 0;\n\n  return isQueryCovered && isProjCovered && isIdExcluded;\n}\n\nconsole.log(evaluateIndexScan(['name', 'age'], { name: 'Alice' }, { name: 1, age: 1, _id: 0 }));\nconsole.log(evaluateIndexScan(['name', 'age'], { name: 'Alice' }, { name: 1, status: 1, _id: 0 }));",
+    "answer": "true\nfalse",
+    "why": "The first check satisfies covered query requirements because all queried and projected fields are indexed and _id is excluded; the second fails because status is missing from the index keys.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatebucket-numbers-boundaries-d42b6df5",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function simulateBucket(numbers, boundaries) {\n  const buckets = {};\n  for (let i = 0; i < boundaries.length - 1; i++) {\n    const label = `${boundaries[i]}-${boundaries[i + 1]}`;\n    buckets[label] = 0;\n  }\n  for (const n of numbers) {\n    for (let i = 0; i < boundaries.length - 1; i++) {\n      if (n >= boundaries[i] && n < boundaries[i + 1]) {\n        const label = `${boundaries[i]}-${boundaries[i + 1]}`;\n        buckets[label]++;\n        break;\n      }\n    }\n  }\n  return buckets;\n}\n\nconst counts = simulateBucket([12, 5, 25, 18, 30], [0, 10, 20, 30]);\nObject.entries(counts).forEach(([range, count]) => console.log(`${range}:${count}`));",
+    "answer": "0-10:1\n10-20:2\n20-30:1",
+    "why": "The numbers 5 falls in 0-10; 12 and 18 fall in 10-20; 25 falls in 20-30; 30 falls outside the upper range boundary.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-map-new-map-9408e0f8",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "const map = new Map();\nmap.set('a', 1);\nmap.set('b', 2);\nmap.set('a', map.get('a') + 5);\nconsole.log(map.get('a'));\nconsole.log(map.size);",
+    "answer": "6\n2",
+    "why": "Updating key 'a' replaces its previous value with 1 + 5 = 6. The total number of unique keys in the map remains 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-set-new-set-0553e612",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "const set = new Set();\nset.add(1);\nset.add(\"1\");\nset.add(1);\nconsole.log(set.size);\nfor (const val of set) {\n  console.log(typeof val);\n}",
+    "answer": "2\nnumber\nstring",
+    "why": "Set treats number 1 and string '1' as distinct elements, while ignoring the duplicate number 1. It logs the size 2 followed by the data type of each unique entry.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-haspairwithsum-nums-target-14560a65",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "function hasPairWithSum(nums, target) {\n  const seen = new Set();\n  for (const num of nums) {\n    const complement = target - num;\n    if (seen.has(complement)) {\n      return true;\n    }\n    seen.add(num);\n  }\n  return false;\n}\nconsole.log(hasPairWithSum([2, 7, 11, 15], 9));\nconsole.log(hasPairWithSum([1, 2, 3, 4], 10));",
+    "answer": "true\nfalse",
+    "why": "The first call finds 2 and 7 which sum to 9, returning true. The second call finds no pair that adds up to 10, returning false.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-map-new-map-cad0640c",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "const map = new Map();\nconst key1 = {};\nconst key2 = {};\nmap.set(key1, 'first');\nmap.set(key2, 'second');\nconsole.log(map.get(key1));\nconsole.log(map.get(key2));",
+    "answer": "first\nsecond",
+    "why": "Map uses object references for keys rather than string conversion, treating key1 and key2 as distinct objects.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatelru-4446e1bc",
+    "topic": "dsa",
+    "level": "Senior",
+    "code": "function simulateLRU() {\n  const map = new Map();\n  const cap = 2;\n  const access = (k, v) => {\n    if (map.has(k)) map.delete(k);\n    else if (map.size >= cap) map.delete(map.keys().next().value);\n    map.set(k, v);\n  };\n  access(\"a\", 1);\n  access(\"b\", 2);\n  access(\"a\", 1);\n  access(\"c\", 3);\n  console.log(map.has(\"b\"));\n  console.log(map.has(\"a\"));\n}\nsimulateLRU();",
+    "answer": "false\ntrue",
+    "why": "Accessing 'a' refreshes its insertion order in the Map, putting 'b' at the head as the oldest entry. When 'c' is added, capacity is reached and key 'b' is evicted.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-tokenbucket-capacity-fillrate-requests-5caf6d0b",
+    "topic": "dsa",
+    "level": "Senior",
+    "code": "function tokenBucket(capacity, fillRate, requests) {\n  let tokens = capacity;\n  for (let req of requests) {\n    tokens = Math.min(capacity, tokens + fillRate);\n    if (tokens >= 1) {\n      tokens -= 1;\n      console.log(\"ALLOWED\");\n    } else {\n      console.log(\"DENIED\");\n    }\n  }\n}\ntokenBucket(1, 0.5, [1, 2, 3, 4]);",
+    "answer": "ALLOWED\nDENIED\nALLOWED\nDENIED",
+    "why": "Request 1 consumes the initial token. Request 2 adds 0.5 tokens (0.5 total), which is under 1, so it is denied. Request 3 adds 0.5 tokens (1.0 total) and is allowed; Request 4 then fails.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-roundrobin-servers-totalrequests-1edf2c83",
+    "topic": "dsa",
+    "level": "Senior",
+    "code": "function roundRobin(servers, totalRequests) {\n  let index = 0;\n  for (let i = 0; i < totalRequests; i++) {\n    console.log(servers[index]);\n    index = (index + 1) % servers.length;\n  }\n}\nroundRobin([\"ServerA\", \"ServerB\"], 3);",
+    "answer": "ServerA\nServerB\nServerA",
+    "why": "The loop cycles through the target array using modulo arithmetic: index 0, index 1, and back to index 0.",
+    "verified": true,
+    "origin": "gemini"
   }
 ]

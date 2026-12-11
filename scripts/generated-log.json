@@ -15,5 +15,15 @@
   "node|Senior|Scaling Node.js applications": true,
   "node|Senior|MongoDB schema design and transactions": true,
   "dsa|Beginner|Big O notation": true,
-  "dsa|Beginner|Arrays, stacks and queues": true
+  "dsa|Beginner|Arrays, stacks and queues": true,
+  "javascript|Beginner|Functions, scope and closures": true,
+  "javascript|Mid|this keyword, call, apply and bind": true,
+  "node|Mid|Authentication with JWT and cookies": true,
+  "node|Mid|MongoDB queries, indexes and aggregation": true,
+  "dsa|Mid|Hash maps and sets": true,
+  "dsa|Senior|Caching, load balancing and scaling": true,
+  "revise|javascript": true,
+  "revise|react": true,
+  "revise|node": true,
+  "revise|dsa": true
 }

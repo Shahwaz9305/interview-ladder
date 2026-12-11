@@ -7030,5 +7030,305 @@
     "example": "A network printer processes print jobs in the exact order in which users submitted them.",
     "code": "class Queue {\n  constructor() {\n    this.items = [];\n  }\n  enqueue(element) {\n    this.items.push(element);\n  }\n}",
     "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-closure-in-javascript-and-how-does-it-retain-acces",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is a closure in JavaScript and how does it retain access to outer variables?",
+    "answer": "A closure is a function bundled together with references to its surrounding state, known as its lexical environment. It allows an inner function to access variables from an outer function even after the outer function has finished executing. JavaScript engine creates a closure every time a function is instantiated at creation time.",
+    "example": "A gym locker retains your personal belongings safely inside even after the attendant who gave you the key leaves for their shift.",
+    "code": "function createGreeting(greeting) {\n  return function(name) {\n    return `${greeting}, ${name}!`;\n  };\n}\nconst sayHello = createGreeting('Hello');\nconsole.log(sayHello('Alice'));",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-lexical-scope-differ-from-global-scope-in-javascrip",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does lexical scope differ from global scope in JavaScript?",
+    "answer": "Global scope contains variables declared outside any function or block, making them accessible from anywhere in the entire program. Lexical scope means that nested functions have access to variables declared in their parent scopes based on where functions are physically defined in the code. Block scope restricts variable accessibility even further to the nearest set of curly braces.",
+    "example": "A country's federal laws apply to everyone nationwide, while local municipal rules only apply to residents living within that specific city block.",
+    "code": "const globalVar = 'Global';\nfunction outer() {\n  const outerVar = 'Outer';\n  function inner() {\n    console.log(globalVar, outerVar);\n  }\n  inner();\n}\nouter();",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-variable-hoisting-and-how-does-it-affect-functions-a",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is variable hoisting and how does it affect functions and variable declarations?",
+    "answer": "Hoisting is JavaScript's default behavior of moving function declarations and variable definitions to the top of their containing scope before code execution. Function declarations are completely hoisted, meaning they can be called before they appear in the source code. Conversely, variables declared with var are hoisted as undefined, while let and const remain uninitialized in a temporal dead zone.",
+    "example": "An author listing chapter summaries in a book's front table of contents before writing the full details in subsequent chapters.",
+    "code": "sayHi();\nfunction sayHi() {\n  console.log('Hi!');\n}\nconsole.log(myVar);\nvar myVar = 10;",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-key-structural-difference-between-function-decla",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the key structural difference between function declarations and function expressions?",
+    "answer": "A function declaration defines a named function directly using the function keyword as a standalone statement and is fully hoisted. A function expression defines a function inside an expression, typically by assigning an anonymous or named function to a variable. Consequently, function expressions cannot be invoked before their assignment line in the code execution flow.",
+    "example": "A pre-installed home appliance is ready to use immediately, while a modular appliance requires unpacking and connecting to an outlet before use.",
+    "code": "declaredFunction();\nfunction declaredFunction() {\n  console.log('I am hoisted');\n}\nconst expressedFunction = function() {\n  console.log('I am not hoisted');\n};\nexpressedFunction();",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-global-variable-pollution-problematic-and-how-do-loca",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Why is global variable pollution problematic, and how do local scopes help avoid it?",
+    "answer": "Global variable pollution occurs when too many variables are declared in the global scope, increasing the risk of accidental variable name collisions and unintended overwrites. Local scopes isolate variables within specific functions or blocks, preventing external code from reading or modifying them unexpectedly. Keeping variables tightly scoped ensures cleaner code, improved maintainability, and safer modular programming.",
+    "example": "Using distinct labeled folders for each department prevents important documents from mixing together in a single chaotic company inbox.",
+    "code": "function processUser() {\n  const status = 'active';\n  console.log(status);\n}\nprocessUser();",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-implicit-binding-of-the-this-keyword-and-how-is-it-d",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is implicit binding of the 'this' keyword, and how is it determined at execution time?",
+    "answer": "Implicit binding occurs when a function is invoked as a method of an object using dot or bracket notation. At runtime, the execution context 'this' automatically points to the object preceding the call site dot operator. If the method reference is extracted and called as a standalone function, the implicit binding is lost.",
+    "example": "Implicit binding is like calling a direct department phone line, where the answered call is automatically context-bound to that specific department.",
+    "code": "const user = {\n  name: \"Alice\",\n  greet() {\n    console.log(this.name);\n  }\n};\nuser.greet();\nconst detached = user.greet;\ndetached();",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-function-prototype-call-and-function-prototype-apply-",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How do Function.prototype.call and Function.prototype.apply differ in how they execute functions?",
+    "answer": "Both call and apply explicitly set the 'this' context for a immediate function invocation. The difference lies in parameter passing: call accepts arguments individually as a comma-separated list, whereas apply accepts arguments grouped as a single array or array-like object. You choose call for fixed individual arguments and apply when working with dynamic argument arrays.",
+    "example": "Passing items individually to a cashier represents call, whereas handing over a single packed bag containing all items represents apply.",
+    "code": "function setDetails(age, city) {\n  this.age = age;\n  this.city = city;\n}\nconst person = { name: \"Bob\" };\nsetDetails.call(person, 30, \"NYC\");\nsetDetails.apply(person, [31, \"LA\"]);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-hard-binding-with-function-prototype-bind-and-how-do",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is hard binding with Function.prototype.bind, and how does it differ from call and apply?",
+    "answer": "Function.prototype.bind returns a new bound target function with its 'this' context permanently assigned to a specified target object. Unlike call and apply which execute the function immediately, bind creates a reusable function wrapper for deferred execution. Furthermore, bind allows partial application by pre-setting leading arguments.",
+    "example": "Hard binding is like programming a preset shortcut button on a device that always targets a specific appliance regardless of who presses it.",
+    "code": "const module = {\n  x: 42,\n  getX() {\n    return this.x;\n  }\n};\nconst unbound = module.getX;\nconst bound = module.getX.bind(module);\nconsole.log(bound());",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-arrow-functions-determine-their-this-context-compared",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How do arrow functions determine their 'this' context compared to standard function declarations?",
+    "answer": "Arrow functions do not possess their own 'this' binding or argument context. Instead, they capture the 'this' value from their surrounding lexical scope at the time they are defined. Because arrow functions rely on lexical scoping, explicit binding techniques like call, apply, and bind cannot modify their 'this' value.",
+    "example": "An arrow function behaves like a photo taken during a trip, permanently capturing the surrounding environment existing at that moment.",
+    "code": "const counter = {\n  count: 0,\n  start() {\n    const next = () => {\n      this.count++;\n    };\n    next();\n  }\n};\ncounter.start();",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-to-this-during-a-constructor-function-invocatio",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What happens to 'this' during a constructor function invocation with the 'new' keyword?",
+    "answer": "When a function is called with the 'new' keyword, JavaScript automatically creates a fresh object and binds 'this' to that instance during execution. Constructor binding takes priority over implicit binding and explicit calls. Even if a function was bound using bind, calling it with 'new' overrides the bound target to instantiate a new instance.",
+    "example": "Using the new keyword is like stamping out a fresh blank form from a template, assigning unique field entries to that instance.",
+    "code": "function User(name) {\n  this.name = name;\n}\nconst BoundUser = User.bind({ name: \"Default\" });\nconst instance = new BoundUser(\"Charlie\");\nconsole.log(instance.name);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-json-web-token-jwt-and-what-are-its-standard-compo",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is a JSON Web Token (JWT) and what are its standard components?",
+    "answer": "A JSON Web Token (JWT) is a compact, URL-safe standard (RFC 7519) for transmitting claims securely between two parties. It consists of three parts separated by dots: a Header defining the token type and signing algorithm, a Payload containing user claims, and a Signature used to verify message integrity. The server uses a secret or private key to sign the token, ensuring that any tampering with the payload invalidates the token.",
+    "example": "When a user logs into a web app, the backend returns a JWT containing their user ID and role, allowing subsequent requests to prove identity without querying the database each time.",
+    "code": "const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');\nconst payload = Buffer.from(JSON.stringify({ userId: 123, role: 'admin' })).toString('base64url');\nconst signatureInput = `${header}.${payload}`;\nconsole.log(signatureInput);",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-should-jwt-tokens-stored-in-cookies-use-the-httponly-and",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Why should JWT tokens stored in cookies use the httpOnly and SameSite flags?",
+    "answer": "The httpOnly flag prevents client-side JavaScript from accessing the cookie, which mitigates token theft via Cross-Site Scripting (XSS) attacks. The SameSite flag controls whether cookies are sent with cross-site requests, protecting the application against Cross-Site Request Forgery (CSRF). Combining httpOnly with SameSite=Strict or Lax provides strong default security for cookie-based auth in Express apps.",
+    "example": "Setting httpOnly on an auth cookie prevents malicious third-party browser scripts from stealing the session token via document.cookie.",
+    "code": "const cookieOptions = {\n  httpOnly: true,\n  secure: true,\n  sameSite: 'strict',\n  maxAge: 3600000\n};",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-dual-token-architecture-using-access-tokens-and-",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is the dual-token architecture using Access Tokens and Refresh Tokens?",
+    "answer": "The dual-token pattern uses short-lived Access Tokens for authenticating API requests and long-lived Refresh Tokens to obtain new access tokens. Short-lived access tokens limit the window of opportunity if stolen, while refresh tokens allow users to stay logged in seamlessly. Refresh tokens are typically stored in httpOnly cookies or secure databases and can be explicitly revoked by the server.",
+    "example": "A mobile app uses a 15-minute access token for active requests and a 30-day refresh token stored in secure storage to renew access silently.",
+    "code": "function tokenPair(user) {\n  const accessToken = generateToken({ id: user.id }, '15m');\n  const refreshToken = generateToken({ id: user.id }, '7d');\n  return { accessToken, refreshToken };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-jwts-be-revoked-before-their-expiration-time-in-node",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How can JWTs be revoked before their expiration time in Node.js applications?",
+    "answer": "Because standard JWT verification is stateless, instant revocation requires keeping state, such as a token blocklist in Redis or maintaining a user token version counter in the database. When a user logs out or changes their password, the server updates their token version counter or adds the token JTI (JWT ID) to Redis. During request authentication, the middleware checks this state to reject invalidated tokens.",
+    "example": "When a user selects 'Log out of all devices', the server increments their account tokenVersion, instantly invalidating all existing JWTs.",
+    "code": "function isTokenValid(decodedToken, userTokenVersion) {\n  return decodedToken.version === userTokenVersion;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-symmetric-hs256-and-asymmetri",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is the difference between symmetric (HS256) and asymmetric (RS256) signing algorithms in JWT authentication?",
+    "answer": "Symmetric signing (HS256) uses a single secret key shared between the issuing server and the verifying server to both create and validate tokens. Asymmetric signing (RS256) uses a private key to sign tokens and a public key to verify them. RS256 allows microservices to verify incoming tokens using only the public key without needing access to the private key that issued them.",
+    "example": "A central Identity Service signs tokens using a private key, while separate billing and user microservices verify tokens using the public key.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-compound-index-ordering-matter-in-mongodb-and-what-",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does compound index ordering matter in MongoDB, and what is the ESR (Equal, Sort, Range) rule?",
+    "answer": "Compound index ordering determines how efficiently MongoDB can satisfy queries containing multiple fields. The ESR rule recommends placing Equality fields first, followed by Sort fields, and finally Range fields in the index definition. Following this rule maximizes index filtering early and minimizes in-memory sorting overhead.",
+    "example": "Filtering active orders by user status and sorting by creation date requires indexing status first and createdAt second.",
+    "code": "await db.collection('orders').createIndex({\n  status: 1,\n  createdAt: -1,\n  totalAmount: 1\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-the-facet-aggregation-stage-in-mongod",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is the purpose of the $facet aggregation stage in MongoDB?",
+    "answer": "The $facet stage allows executing multiple aggregation pipelines concurrently within a single stage on the same set of input documents. Each sub-pipeline outputs its results as an array in a dedicated field of a single output document. It is ideal for building multi-dimensional analytics or faceted search interfaces in Node.js applications.",
+    "example": "Generating product search results alongside price statistics and category counts in an e-commerce platform.",
+    "code": "await db.collection('products').aggregate([\n  {\n    $facet: {\n      categories: [{ $unwind: '$tags' }, { $sortByCount: '$tags' }],\n      priceStats: [{ $group: { _id: null, avgPrice: { $avg: '$price' } } }]\n    }\n  }\n]).toArray();",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-lookup-aggregation-stage-work-for-performing-jo",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does the $lookup aggregation stage work for performing joins in MongoDB?",
+    "answer": "The $lookup stage performs a left outer join to an unsharded collection in the same database to combine fields from targeted documents. It matches local fields to foreign fields and appends the matching foreign documents as an array to each output document. In Node.js applications, ensuring foreign fields are indexed is critical for $lookup performance.",
+    "example": "Fetching customer documents along with their associated order history from an orders collection.",
+    "code": "await db.collection('orders').aggregate([\n  {\n    $lookup: {\n      from: 'users',\n      localField: 'userId',\n      foreignField: '_id',\n      as: 'userDetails'\n    }\n  }\n]).toArray();",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-covered-query-in-mongodb-and-how-can-you-achieve-i",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is a covered query in MongoDB, and how can you achieve it?",
+    "answer": "A covered query is a query where all matching conditions and requested projected fields are satisfied entirely by an index without reading documents from disk or RAM. Because MongoDB does not need to inspect full documents, covered queries execute exceptionally fast. To achieve a covered query, every field returned must exist in the index, and the _id field must be explicitly excluded if not part of that index.",
+    "example": "Checking registered user emails against existing records during signup without loading user document bodies.",
+    "code": "await db.collection('users').find(\n  { email: 'test@example.com' },\n  { projection: { email: 1, status: 1, _id: 0 } }\n).toArray();",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-placing-match-before-versus-a",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is the difference between placing $match before versus after $group in an aggregation pipeline?",
+    "answer": "Placing $match before $group filters input documents early, reducing the overall dataset size processed in memory and allowing index usage if available. Placing $match after $group acts like a SQL HAVING clause, filtering the output results after grouping calculations are performed. Using an early $match stage significantly improves aggregation pipeline efficiency.",
+    "example": "Filtering store sales from the last month before computing overall revenue totals per region.",
+    "code": "await db.collection('sales').aggregate([\n  { $match: { date: { $gte: startDate } } },\n  { $group: { _id: '$storeId', total: { $sum: '$amount' } } },\n  { $match: { total: { $gt: 1000 } } }\n]).toArray();",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-a-hash-table-handle-collisions",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "How does a Hash Table handle collisions?",
+    "answer": "Hash tables handle collisions when two distinct keys hash to the same bucket index in the underlying array. Common resolution techniques include separate chaining, where colliding entries are stored in a linked list within that bucket, and open addressing, where the table searches for the next open slot. Built-in JavaScript Maps resolve hashing internally to maintain average O(1) performance.",
+    "example": "Assigning parking spots using ticket numbers where two drivers accidentally receive the same row and must use an overflow lane.",
+    "code": "class SimpleHash {\n  constructor(size = 5) {\n    this.buckets = Array.from({ length: size }, () => []);\n  }\n  _hash(key) {\n    return key.length % this.buckets.length;\n  }\n  set(key, value) {\n    const idx = this._hash(key);\n    this.buckets[idx].push([key, value]);\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-javascript-s-object-and-map-f",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the difference between JavaScript's Object and Map for hash map operations?",
+    "answer": "Plain Objects only allow strings and symbols as keys, whereas Maps allow keys of any data type including objects, functions, and primitives. Maps also maintain key insertion order during iteration and provide a built-in size property. Additionally, Map is optimized for scenarios involving frequent additions and removals.",
+    "example": "Using physical identity cards as keys to access a vault instead of just using written name labels.",
+    "code": "const map = new Map();\nconst objKey = { id: 1 };\nmap.set(objKey, 'User Data');\nconsole.log(map.get(objKey));\n\nconst plainObj = {};\nplainObj[objKey] = 'User Data';\nconsole.log(Object.keys(plainObj));",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-does-a-set-provide-o-1-average-lookup-time-compared-to-a",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Why does a Set provide O(1) average lookup time compared to an Array's O(n)?",
+    "answer": "A Set uses a hash table structure internally to directly compute the storage address of a value via a hashing function. This allows instant existence checks with Set.prototype.has() without scanning the collection. In contrast, an Array must perform a linear scan from index zero until a matching element is encountered.",
+    "example": "Scanning a visitor's barcode to verify admission instantly instead of searching line by line through a printed guest roster.",
+    "code": "const set = new Set([10, 20, 30]);\nconst arr = [10, 20, 30];\n\nconsole.log(set.has(20));\nconsole.log(arr.includes(20));",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-causes-a-hash-map-to-degrade-to-o-n-worst-case-time-com",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What causes a Hash Map to degrade to O(n) worst-case time complexity?",
+    "answer": "A Hash Map degrades to linear time when a poor hash function routes every key into the exact same bucket. In separate chaining, this turns the bucket into a linked list requiring sequential traversal for lookups. High collision rates combined with failure to dynamically resize the bucket array lead to this performance drop.",
+    "example": "Sorting office mail into room mailboxes where every letter gets placed into mailbox number one by mistake.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-load-factor-in-a-hash-map-and-why-is-dynamic-resiz",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is a load factor in a Hash Map and why is dynamic resizing necessary?",
+    "answer": "The load factor is the ratio of stored elements to the current total capacity of table buckets. As this ratio exceeds a specific threshold, the likelihood of key collisions increases drastically. Dynamic resizing doubles the underlying array size and re-hashes existing keys to preserve average O(1) operational performance.",
+    "example": "Opening extra checkout registers in a store when customer queue lengths pass a comfortable limit.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-an-lru-cache-achieve-o-1-time-complexity-for-both-r",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "How does an LRU Cache achieve O(1) time complexity for both read and write operations?",
+    "answer": "An LRU Cache combines a Hash Map and a Doubly Linked List to maintain constant-time data access and order updates. The Hash Map provides O(1) access to nodes by key, while the Doubly Linked List allows O(1) removal and re-insertion of nodes to track recent usage. When the cache reaches capacity, the least recently used node at the tail of the list is evicted in O(1) time.",
+    "example": "A web browser caching recently visited web pages so pressing the back button opens pages instantly without re-fetching.",
+    "code": "class LRU {\n  constructor(cap) {\n    this.cap = cap;\n    this.cache = new Map();\n  }\n  get(k) {\n    if (!this.cache.has(k)) return null;\n    const v = this.cache.get(k);\n    this.cache.delete(k);\n    this.cache.set(k, v);\n    return v;\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-consistent-hashing-and-why-is-it-preferred-over-trad",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What is Consistent Hashing and why is it preferred over traditional modulo hashing in distributed systems?",
+    "answer": "Consistent Hashing maps both keys and servers to a virtual logical ring using a shared hash function. When a server is added or removed, only K/N keys need to be remapped on average, where K is the number of keys and N is the number of servers. Traditional modulo hashing (key % N) causes almost all keys to be re-mapped whenever N changes, invalidating distributed caches.",
+    "example": "A distributed caching cluster like Redis adding a new server node during peak traffic without dropping the vast majority of existing cached sessions.",
+    "code": "function hashKey(key, numNodes) {\n  let hash = 0;\n  for (let i = 0; i < key.length; i++) {\n    hash = (hash << 5) - hash + key.charCodeAt(i);\n    hash |= 0;\n  }\n  return Math.abs(hash) % numNodes;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-write-through-and-write-back-",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What is the difference between Write-Through and Write-Back cache strategies?",
+    "answer": "In Write-Through caching, data is written to the cache and the backing database synchronously, ensuring strong data consistency at the expense of higher write latency. In Write-Back caching, data is written immediately to the cache and asynchronously flushed to the database in batches. Write-Back yields low latency write performance but risks data loss if the cache node fails before syncing.",
+    "example": "A high-frequency trading platform using Write-Back caching to record fast order updates while persisting them to disk in background threads.",
+    "code": "async function writeThrough(cache, db, key, value) {\n  await db.set(key, value);\n  cache.set(key, value);\n  return value;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-least-connections-algorithm-balance-load-compar",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "How does the Least Connections algorithm balance load compared to Round Robin?",
+    "answer": "Round Robin distributes incoming requests sequentially across a list of servers without considering their current workload. Least Connections routes traffic to the server node currently handling the fewest active concurrent connections. This makes Least Connections significantly more effective for requests with unpredictable processing times or varying resource requirements.",
+    "example": "A video streaming API routing new long-lived streaming connections to servers currently handling the fewest active user video streams.",
+    "code": "function leastConnections(servers) {\n  return servers.reduce((min, server) => \n    server.activeConns < min.activeConns ? server : min\n  , servers[0]);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-cache-stampede-and-how-can-it-be-mitigated-using-s",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What is a Cache Stampede and how can it be mitigated using single-flight locks?",
+    "answer": "A Cache Stampede occurs when a high-demand cached key expires, causing massive concurrent client requests to bypass the cache and hit the database simultaneously. Single-flight locking suppresses duplicate work by allowing only the first incoming request to fetch data from the database while duplicate requests wait for that single execution to resolve. Once fetched, the value is cached and shared among all pending requests.",
+    "example": "A viral news website experiencing a sudden spike in traffic when a popular article's cache entry expires at midnight.",
+    "code": "async function fetchWithLock(key, cache, fetchFn, locks) {\n  if (cache.has(key)) return cache.get(key);\n  if (locks.has(key)) return locks.get(key);\n  const promise = fetchFn().then(res => { cache.set(key, res); locks.delete(key); return res; });\n  locks.set(key, promise);\n  return promise;\n}",
+    "origin": "gemini"
   }
 ]

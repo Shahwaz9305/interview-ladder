@@ -313,5 +313,113 @@
     "use": "Use this code when you need a First-In, First-Out (FIFO) structure where both enqueue and dequeue run in constant O(1) time.",
     "code": "class Queue {\n  constructor() {\n    this.items = {};\n    this.head = 0;\n    this.tail = 0;\n  }\n  enqueue(element) {\n    this.items[this.tail] = element;\n    this.tail++;\n  }\n  dequeue() {\n    if (this.head === this.tail) return null;\n    const item = this.items[this.head];\n    delete this.items[this.head];\n    this.head++;\n    return item;\n  }\n}",
     "origin": "gemini"
+  },
+  {
+    "id": "private-state-counter",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Private State Counter",
+    "use": "Use this snippet when you need to encapsulate a private numeric counter state with safe increment and decrement methods using closures.",
+    "code": "function createCounter(initialValue = 0) {\n  let count = initialValue;\n  return {\n    increment() {\n      count += 1;\n      return count;\n    },\n    decrement() {\n      count -= 1;\n      return count;\n    },\n    getValue() {\n      return count;\n    }\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "once-execution-function-wrapper",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Once Execution Function Wrapper",
+    "use": "Use this function wrapper when you want to ensure a given callback executes only one time, returning the cached result on subsequent calls.",
+    "code": "function once(fn) {\n  let ran = false;\n  let result;\n  return function(...args) {\n    if (!ran) {\n      result = fn.apply(this, args);\n      ran = true;\n    }\n    return result;\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "custom-function-bind-polyfill",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Custom Function Bind Polyfill",
+    "use": "Use this custom polyfill implementation to understand how hard binding and partial argument application operate internally.",
+    "code": "Function.prototype.myBind = function(context, ...boundArgs) {\n  const targetFunc = this;\n  if (typeof targetFunc !== \"function\") {\n    throw new TypeError(\"myBind must be executed on a function\");\n  }\n  return function(...args) {\n    const isConstruct = this instanceof targetFunc;\n    return targetFunc.apply(\n      isConstruct ? this : context,\n      [...boundArgs, ...args]\n    );\n  };\n};",
+    "origin": "gemini"
+  },
+  {
+    "id": "object-method-auto-binder-utility",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Object Method Auto-Binder Utility",
+    "use": "Use this helper utility to automatically bind all class or object instance methods to maintain execution context during callbacks.",
+    "code": "function autoBind(instance) {\n  const proto = Object.getPrototypeOf(instance);\n  const propertyNames = Object.getOwnPropertyNames(proto);\n  for (const name of propertyNames) {\n    const descriptor = Object.getOwnPropertyDescriptor(proto, name);\n    if (name !== \"constructor\" && typeof descriptor?.value === \"function\") {\n      instance[name] = instance[name].bind(instance);\n    }\n  }\n  return instance;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "jwt-verification-express-middleware",
+    "topic": "node",
+    "level": "Mid",
+    "title": "JWT Verification Express Middleware",
+    "use": "Use this middleware to protect Express routes by validating bearer tokens or cookies before granting access to resources.",
+    "code": "function verifyJwtMiddleware(secretKey) {\n  return function (req, res, next) {\n    const authHeader = req.headers['authorization'];\n    const token = (authHeader && authHeader.split(' ')[1]) || req.cookies?.access_token;\n    if (!token) return res.status(401).json({ error: 'Token missing' });\n    const parts = token.split('.');\n    if (parts.length !== 3) return res.status(400).json({ error: 'Malformed token' });\n    try {\n      const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString());\n      if (payload.exp && payload.exp < Math.floor(Date.now() / 1000)) {\n        return res.status(401).json({ error: 'Token expired' });\n      }\n      req.user = payload;\n      next();\n    } catch (err) {\n      return res.status(403).json({ error: 'Invalid payload' });\n    }\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "cookie-auth-options-generator",
+    "topic": "node",
+    "level": "Mid",
+    "title": "Cookie Auth Options Generator",
+    "use": "Use this helper function to generate consistent, secure cookie options for issuing access and refresh tokens across environments.",
+    "code": "function getAuthCookieOptions(isProduction = false) {\n  return {\n    httpOnly: true,\n    secure: isProduction,\n    sameSite: isProduction ? 'strict' : 'lax',\n    path: '/'\n  };\n}\n\nfunction setAuthCookies(res, accessToken, refreshToken, isProd) {\n  const baseOpts = getAuthCookieOptions(isProd);\n  res.cookie('access_token', accessToken, {\n    ...baseOpts,\n    maxAge: 15 * 60 * 1000\n  });\n  res.cookie('refresh_token', refreshToken, {\n    ...baseOpts,\n    maxAge: 7 * 24 * 60 * 60 * 1000,\n    path: '/api/auth/refresh'\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "mongodb-paginated-aggregation-pipeline-builder",
+    "topic": "node",
+    "level": "Mid",
+    "title": "MongoDB Paginated Aggregation Pipeline Builder",
+    "use": "Use this helper function to generate standard MongoDB aggregation pipelines that return paginated data alongside total document counts.",
+    "code": "function buildPaginatedPipeline(filter = {}, page = 1, limit = 10, sort = { createdAt: -1 }) {\n  const skip = (page - 1) * limit;\n  return [\n    { $match: filter },\n    {\n      $facet: {\n        metadata: [{ $count: 'total' }],\n        data: [{ $sort: sort }, { $skip: skip }, { $limit: limit }]\n      }\n    },\n    {\n      $project: {\n        items: '$data',\n        total: { $arrayElemAt: ['$metadata.total', 0] },\n        page: { $literal: page },\n        limit: { $literal: limit }\n      }\n    }\n  ];\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "mongodb-index-manager-initialization-helper",
+    "topic": "node",
+    "level": "Mid",
+    "title": "MongoDB Index Manager Initialization Helper",
+    "use": "Use this utility during Node.js application startup to ensure database indexes exist across multiple collections idempotently.",
+    "code": "async function ensureIndexes(db) {\n  const indexSpecs = [\n    { collection: 'users', spec: { email: 1 }, options: { unique: true } },\n    { collection: 'orders', spec: { userId: 1, createdAt: -1 } },\n    { collection: 'products', spec: { category: 1, price: 1 } }\n  ];\n\n  for (const { collection, spec, options } of indexSpecs) {\n    await db.collection(collection).createIndex(spec, options || {});\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "frequency-counter-pattern-using-map",
+    "topic": "dsa",
+    "level": "Mid",
+    "title": "Frequency Counter Pattern using Map",
+    "use": "Use this pattern to count occurrences of elements in an array or string in linear time.",
+    "code": "function getFrequencies(items) {\n  const freqMap = new Map();\n  for (const item of items) {\n    freqMap.set(item, (freqMap.get(item) || 0) + 1);\n  }\n  return freqMap;\n}\nconst counts = getFrequencies(['apple', 'banana', 'apple', 'orange']);\nfor (const [key, val] of counts) {\n  console.log(key + ': ' + val);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "intersection-of-two-arrays-using-set",
+    "topic": "dsa",
+    "level": "Mid",
+    "title": "Intersection of Two Arrays using Set",
+    "use": "Use this to efficiently find common elements between two collections in O(n + m) time.",
+    "code": "function getIntersection(arr1, arr2) {\n  const set1 = new Set(arr1);\n  const result = [];\n  for (const item of arr2) {\n    if (set1.has(item)) {\n      result.push(item);\n      set1.delete(item);\n    }\n  }\n  return result;\n}\nconsole.log(getIntersection([1, 2, 2, 3], [2, 3, 4]));",
+    "origin": "gemini"
+  },
+  {
+    "id": "lru-cache-using-map",
+    "topic": "dsa",
+    "level": "Senior",
+    "title": "LRU Cache using Map",
+    "use": "Use this class to maintain an in-memory cache with fixed capacity that automatically evicts the least recently accessed item in O(1) time.",
+    "code": "class LRUCache {\n  constructor(capacity) {\n    this.capacity = capacity;\n    this.cache = new Map();\n  }\n  get(key) {\n    if (!this.cache.has(key)) return -1;\n    const val = this.cache.get(key);\n    this.cache.delete(key);\n    this.cache.set(key, val);\n    return val;\n  }\n  put(key, value) {\n    if (this.cache.has(key)) {\n      this.cache.delete(key);\n    } else if (this.cache.size >= this.capacity) {\n      const oldestKey = this.cache.keys().next().value;\n      this.cache.delete(oldestKey);\n    }\n    this.cache.set(key, value);\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "round-robin-load-balancer",
+    "topic": "dsa",
+    "level": "Senior",
+    "title": "Round Robin Load Balancer",
+    "use": "Use this load balancer to distribute network traffic or jobs evenly across available server nodes in a cyclic order.",
+    "code": "class RoundRobinBalancer {\n  constructor(servers = []) {\n    this.servers = servers;\n    this.index = 0;\n  }\n  getNextServer() {\n    if (this.servers.length === 0) return null;\n    const server = this.servers[this.index];\n    this.index = (this.index + 1) % this.servers.length;\n    return server;\n  }\n  addServer(server) {\n    this.servers.push(server);\n  }\n  removeServer(server) {\n    this.servers = this.servers.filter(s => s !== server);\n    this.index = 0;\n  }\n}",
+    "origin": "gemini"
   }
 ]

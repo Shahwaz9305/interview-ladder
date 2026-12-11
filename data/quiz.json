@@ -4522,5 +4522,545 @@
     "source": "lydiahallie/javascript-questions",
     "sourceUrl": "https://github.com/lydiahallie/javascript-questions",
     "license": "MIT"
+  },
+  {
+    "id": "which-variable-declaration-keyword-provides-block-scope-in-j",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which variable declaration keyword provides block scope in JavaScript?",
+    "options": [
+      "function",
+      "global",
+      "var",
+      "let"
+    ],
+    "correct": 3,
+    "why": "The let keyword limits a variable's accessibility strictly to the block statement or expression in which it is defined.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-key-feature-of-a-closure-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is a key feature of a closure in JavaScript?",
+    "options": [
+      "It automatically deletes unused global variables from memory.",
+      "It allows a function to access variables from its outer lexical scope even after that outer function returns.",
+      "It forces all functions to run synchronously on a background thread.",
+      "It prevents functions from receiving arguments."
+    ],
+    "correct": 1,
+    "why": "Closures preserve access to variables from an outer enclosing function scope after the parent context has finished executing.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-you-attempt-to-call-a-function-declaration-b",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What happens if you attempt to call a function declaration before its definition line in the code?",
+    "options": [
+      "The program terminates with a SyntaxError.",
+      "A ReferenceError is thrown.",
+      "The function runs normally because function declarations are fully hoisted.",
+      "The function executes but returns null."
+    ],
+    "correct": 2,
+    "why": "Function declarations are hoisted in full to the top of their scope, allowing them to be called prior to their line of definition.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-scope-do-variables-declared-with-var-inside-a-function-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What scope do variables declared with var inside a function possess?",
+    "options": [
+      "Block scope",
+      "Function scope",
+      "Module scope only",
+      "Global scope always"
+    ],
+    "correct": 1,
+    "why": "Variables defined using var inside a function body are bound to function scope rather than block scope.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-error-occurs-when-calling-an-arrow-function-assigned-to",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What error occurs when calling an arrow function assigned to a const variable before its definition line?",
+    "options": [
+      "TypeError",
+      "ReferenceError",
+      "ScopeError",
+      "EvaluationError"
+    ],
+    "correct": 1,
+    "why": "Variables declared with const reside in the Temporal Dead Zone prior to initialization, throwing a ReferenceError if accessed.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-is-a-closure-created-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "When is a closure created in JavaScript?",
+    "options": [
+      "Every time a function is created.",
+      "Only when using the async keyword.",
+      "Only when explicit memory allocation methods are invoked.",
+      "When a variable is explicitly set to null."
+    ],
+    "correct": 0,
+    "why": "In JavaScript, a closure is created automatically whenever a function is instantiated, linking it to its surrounding scope.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-difference-between-function-prototype-ca",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the primary difference between Function.prototype.call and Function.prototype.apply?",
+    "options": [
+      "call accepts arguments individually, while apply accepts an array of arguments.",
+      "call changes 'this' permanently, while apply changes it temporarily.",
+      "call creates a bound function, while apply executes immediately.",
+      "call works only with regular functions, while apply works with arrow functions."
+    ],
+    "correct": 0,
+    "why": "The call method accepts comma-separated arguments, while apply takes arguments bundled in an array.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-the-this-keyword-evaluate-to-inside-an-arrow-funct",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What does the 'this' keyword evaluate to inside an arrow function declared in the global scope?",
+    "options": [
+      "The arrow function itself",
+      "A ReferenceError is thrown",
+      "undefined",
+      "The global object (window or global)"
+    ],
+    "correct": 3,
+    "why": "Arrow functions inherit 'this' lexically from their enclosing context, which in the global scope is the global object.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-function-prototype-bind-is-called-on-an-ar",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What happens when Function.prototype.bind is called on an arrow function?",
+    "options": [
+      "It returns a new function but ignores the provided 'this' argument.",
+      "It changes 'this' to the passed argument.",
+      "It converts the arrow function into a standard function.",
+      "It throws a TypeError."
+    ],
+    "correct": 0,
+    "why": "Arrow functions have a fixed lexical 'this' context that cannot be altered by bind, call, or apply.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-non-strict-mode-what-is-the-value-of-this-when-a-standard",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "In non-strict mode, what is the value of 'this' when a standard function is called standalone like fn()?",
+    "options": [
+      "The global object",
+      "null",
+      "The function instance",
+      "undefined"
+    ],
+    "correct": 0,
+    "why": "Standalone function invocations in non-strict mode use default binding, setting 'this' to the global object.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-a-function-is-invoked-with-the-new-keyword-what-does-th",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "When a function is invoked with the 'new' keyword, what does 'this' point to inside that function?",
+    "options": [
+      "The global object",
+      "undefined",
+      "A newly created object instance",
+      "The function prototype"
+    ],
+    "correct": 2,
+    "why": "The new operator instantiates a fresh plain object and sets 'this' to point to that new object during execution.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-rule-has-the-highest-precedence-when-determining-the-t",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which rule has the HIGHEST precedence when determining the 'this' context of a function call?",
+    "options": [
+      "Implicit binding (dot notation)",
+      "Default binding",
+      "Explicit binding (call or apply)",
+      "Constructor binding (new operator)"
+    ],
+    "correct": 3,
+    "why": "Constructor binding using the new keyword overrides explicit and implicit bindings during instance creation.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-http-cookie-attribute-prevents-client-side-javascript-",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Which HTTP cookie attribute prevents client-side JavaScript from accessing cookies via document.cookie?",
+    "options": [
+      "Domain",
+      "httpOnly",
+      "SameSite",
+      "Secure"
+    ],
+    "correct": 1,
+    "why": "The httpOnly attribute instructs browsers to restrict cookie access strictly to HTTP requests, hiding it from document.cookie.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-makes-a-jwt-signature-tamper-proof-when-using-the-hs256",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What makes a JWT signature tamper-proof when using the HS256 algorithm?",
+    "options": [
+      "Encrypting the payload with AES-256",
+      "Restricting access via SameSite cookies",
+      "Base64 encoding the header and payload",
+      "Hashing the header and payload with a server secret key"
+    ],
+    "correct": 3,
+    "why": "HS256 uses HMAC-SHA256 with a secret key to compute a signature that changes if header or payload content is modified.",
+    "origin": "gemini"
+  },
+  {
+    "id": "where-should-short-lived-access-tokens-ideally-be-stored-on-",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Where should short-lived access tokens ideally be stored on the client side to balance XSS and CSRF security?",
+    "options": [
+      "Global window object properties",
+      "localStorage",
+      "sessionStorage",
+      "In-memory JS state or httpOnly cookies"
+    ],
+    "correct": 3,
+    "why": "In-memory state shields tokens from XSS persistent storage theft, while httpOnly cookies shield tokens from script access entirely.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-purpose-of-the-iss-issuer-registered-cla",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is the primary purpose of the iss (Issuer) registered claim in a JSON Web Token payload?",
+    "options": [
+      "Provides a unique token identifier",
+      "Identifies the expiration timestamp",
+      "Identifies the principal that issued the JWT",
+      "Specifies the target audience"
+    ],
+    "correct": 2,
+    "why": "The iss claim is an RFC 7519 standard claim that identifies the identity or authentication service that issued the token.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-samesite-strict-cookie-attribute-mitigate-cross",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does the SameSite=Strict cookie attribute mitigate Cross-Site Request Forgery (CSRF) attacks?",
+    "options": [
+      "It restricts cookies to subdomains only",
+      "It forces tokens to expire within 15 minutes",
+      "It prevents sending the cookie on cross-site requests entirely",
+      "It encrypts cookie data using HTTPS"
+    ],
+    "correct": 2,
+    "why": "SameSite=Strict stops the browser from attaching the cookie to requests originating from external third-party sites.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-an-asymmetric-jwt-authentication-scheme-rs256-which-key-i",
+    "topic": "node",
+    "level": "Mid",
+    "question": "In an asymmetric JWT authentication scheme (RS256), which key is used by the authorization server to sign the JWT?",
+    "options": [
+      "Private key",
+      "Public key",
+      "Symmetric AES key",
+      "Shared secret key"
+    ],
+    "correct": 0,
+    "why": "The issuing server signs JWTs using its private key, allowing recipient services to verify signatures using the public key.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-operational-advantage-of-using-a-partial",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is the primary operational advantage of using a partial index in MongoDB?",
+    "options": [
+      "It reduces index memory usage and write overhead by indexing only documents matching a filter expression",
+      "It builds indexes in background threads without blocking primary node operations",
+      "It compresses floating-point index keys in compound index structures",
+      "It performs partial text matching across document array fields automatically"
+    ],
+    "correct": 0,
+    "why": "Partial indexes store index entries only for documents meeting a specified filter expression, saving RAM and write performance.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-aggregation-pipeline-stage-is-designed-to-flatten-arra",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Which aggregation pipeline stage is designed to flatten array fields into separate input documents?",
+    "options": [
+      "$facet",
+      "$merge",
+      "$project",
+      "$unwind"
+    ],
+    "correct": 3,
+    "why": "The $unwind stage deconstructs an array field from input documents to output a separate document for each array element.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-by-default-if-an-aggregation-pipeline-stage-exc",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What happens by default if an aggregation pipeline stage exceeds 100 MB of RAM memory usage?",
+    "options": [
+      "MongoDB silently truncates intermediate aggregation streams",
+      "The node switches to single-threaded sequential index evaluation",
+      "The aggregation operation throws an error unless allowDiskUse is enabled",
+      "MongoDB automatically limits output array length to fit into memory"
+    ],
+    "correct": 2,
+    "why": "Aggregation stages have a default 100 MB RAM limit, throwing an error if exceeded unless allowDiskUse(true) is specified.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-the-esr-equal-sort-range-rule-for-compound-index-design-w",
+    "topic": "node",
+    "level": "Mid",
+    "question": "In the ESR (Equal, Sort, Range) rule for compound index design, which field types should come first?",
+    "options": [
+      "Array fields",
+      "Range fields",
+      "Sort fields",
+      "Equality fields"
+    ],
+    "correct": 3,
+    "why": "Equality fields should be placed first to narrow down the dataset immediately before applying ordering or range scans.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-mongodb-aggregation-operator-allows-calculating-moving",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Which MongoDB aggregation operator allows calculating moving window expressions across sets of documents?",
+    "options": [
+      "$bucketAuto",
+      "$rangeWindow",
+      "$setWindowFields",
+      "$slidingWindow"
+    ],
+    "correct": 2,
+    "why": "$setWindowFields computes moving averages, sums, and rank window statistics over spans of documents in a collection.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-query-operator-tests-if-an-array-field-in-mongodb-cont",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Which query operator tests if an array field in MongoDB contains ALL specified elements?",
+    "options": [
+      "$all",
+      "$elemMatch",
+      "$and",
+      "$in"
+    ],
+    "correct": 0,
+    "why": "The $all operator selects documents where the array field contains all elements listed in the query array.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-average-case-time-complexity-of-checking-if-an-e",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the average-case time complexity of checking if an element exists in a JavaScript Set?",
+    "options": [
+      "O(n)",
+      "O(n^2)",
+      "O(log n)",
+      "O(1)"
+    ],
+    "correct": 3,
+    "why": "Hash-based lookup allows average constant O(1) time complexity by locating the target bucket directly.",
+    "origin": "gemini"
+  },
+  {
+    "id": "using-a-hash-map-what-is-the-optimal-time-complexity-to-solv",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Using a Hash Map, what is the optimal time complexity to solve the Two Sum problem on an unsorted array?",
+    "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(1)",
+      "O(n^2)"
+    ],
+    "correct": 1,
+    "why": "A Hash Map checks complement existence in O(1) average time per element, bringing total execution to linear O(n) time.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-statement-correctly-describes-a-key-difference-between",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Which statement correctly describes a key difference between a JavaScript Map and a plain Object?",
+    "options": [
+      "Map keys can be of any data type, while Object keys are cast to strings or symbols.",
+      "Map lookups are always O(n), whereas Object lookups are O(1).",
+      "Objects preserve insertion order during iteration, while Map does not.",
+      "Objects have a built-in .size property, whereas Map requires .length."
+    ],
+    "correct": 0,
+    "why": "Map supports non-string keys such as objects and functions, while plain Object keys are coerced to strings or symbols.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-strategy-where-colliding-elements-in-a-hash-tabl",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the strategy where colliding elements in a hash table are stored together in a linked list at the target index?",
+    "options": [
+      "Dynamic Resizing",
+      "Double Hashing",
+      "Linear Probing",
+      "Separate Chaining"
+    ],
+    "correct": 3,
+    "why": "Separate chaining resolves hash collisions by maintaining a secondary data structure like a list at each bucket.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-you-call-add-on-a-javascript-set-with-a-va",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What happens when you call .add() on a JavaScript Set with a value that is already present?",
+    "options": [
+      "The duplicate value is ignored and the Set remains unchanged.",
+      "An error is thrown.",
+      "The existing value is replaced and the Set size increases.",
+      "The duplicate value is appended at the end."
+    ],
+    "correct": 0,
+    "why": "Sets enforce element uniqueness, so adding an existing element does nothing.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-the-load-factor-of-a-hash-map-represent",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What does the load factor of a hash map represent?",
+    "options": [
+      "The execution time of the hash function.",
+      "The number of duplicate keys currently in the map.",
+      "The ratio of the total number of stored elements to array bucket capacity.",
+      "The memory limit allocated to the underlying array."
+    ],
+    "correct": 2,
+    "why": "The load factor measures capacity utilization of the hash table to determine when resizing is required.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-key-advantage-of-consistent-hashing-over-standar",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What is the key advantage of Consistent Hashing over standard modulo hashing in dynamic server clusters?",
+    "options": [
+      "It minimizes key remapping when servers are added or removed",
+      "It automatically encrypts cached key-value pairs",
+      "It guarantees equal memory usage across all servers without virtual nodes",
+      "It provides exact O(1) lookup without any hash calculations"
+    ],
+    "correct": 0,
+    "why": "Consistent Hashing ensures that adding or removing a server node only requires reassigning a fraction of keys proportional to 1/N.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-cache-eviction-policy-tracks-usage-frequency-to-evict-",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "Which cache eviction policy tracks usage frequency to evict the key with the fewest total access requests?",
+    "options": [
+      "Random Replacement (RR)",
+      "Least Recently Used (LRU)",
+      "Least Frequently Used (LFU)",
+      "First In, First Out (FIFO)"
+    ],
+    "correct": 2,
+    "why": "LFU tracks the total execution count for each key and removes keys with the lowest frequency count when capacity is reached.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-operational-risk-of-using-write-back-wri",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What is the primary operational risk of using Write-Back (Write-Behind) caching compared to Write-Through caching?",
+    "options": [
+      "Risk of data loss if the cache crashes before flushing to persistent storage",
+      "Increased immediate workload on the database during initial write calls",
+      "Inability to perform read operations efficiently",
+      "Higher write latency for client applications"
+    ],
+    "correct": 0,
+    "why": "Because Write-Back caches write data to main memory first and persist to disk asynchronously, volatile data is lost if the node crashes prior to synchronization.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-occurs-during-a-cache-stampede-thundering-herd",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What occurs during a Cache Stampede (Thundering Herd)?",
+    "options": [
+      "Data written to the cache corrupts the persistent storage",
+      "The cache runs out of memory due to oversized keys",
+      "Multiple concurrent requests bypass the cache and overwhelm the backend database upon key expiration",
+      "Load balancers distribute traffic exclusively to inactive servers"
+    ],
+    "correct": 2,
+    "why": "Cache Stampede happens when a hot key expires and hundreds of incoming client calls simultaneously query the database to recompute the missing value.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-load-balancing-algorithm-routes-incoming-traffic-speci",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "Which load balancing algorithm routes incoming traffic specifically to the node processing the smallest number of active streams or requests?",
+    "options": [
+      "Least Connections",
+      "Weighted Round Robin",
+      "Round Robin",
+      "IP Hash"
+    ],
+    "correct": 0,
+    "why": "Least Connections evaluates active open sockets or sessions per target to dynamically route requests to the least burdened host.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-distinguishes-horizontal-scaling-scaling-out-from-verti",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What distinguishes horizontal scaling (scaling out) from vertical scaling (scaling up)?",
+    "options": [
+      "Replacing database storage with in-memory caching",
+      "Adding more server nodes to a distributed system network",
+      "Adding more hardware resources like RAM or CPU cores to a single machine",
+      "Partitioning data across multiple columns in a single table"
+    ],
+    "correct": 1,
+    "why": "Horizontal scaling expands system capacity by adding additional machines to the pool, whereas vertical scaling upgrades the physical hardware of a single server.",
+    "origin": "gemini"
   }
 ]
