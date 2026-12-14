@@ -7,6 +7,7 @@ import DoneButton from '@/components/DoneButton'
 import { topicMeta } from '@/lib/seo'
 import { parseFilters, filterItems } from '@/lib/filter'
 import { paginate } from '@/lib/paginate'
+import SaveBar from '@/components/SaveBar'
 
 export async function generateMetadata({ params }) {
   return topicMeta(await params, 'Output questions')
@@ -54,8 +55,9 @@ export default async function OutputPage({ params, searchParams }) {
               <p className="mt-2 text-sm text-[color:var(--muted)]">{o.why}</p>
             </details>
 
-            <div className="mt-3">
+            <div className="mt-3 space-y-3">
               <DoneButton id={`output:${o.id}`} />
+              <SaveBar id={`output:${o.id}`} />
             </div>
           </article>
         ))}

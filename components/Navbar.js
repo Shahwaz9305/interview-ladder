@@ -24,32 +24,30 @@ export default function Navbar() {
   const pathname = usePathname();
   const [section, topic] = pathname.split('/').slice(1);
 
-  const dashboard = (
-    <Pill href="/dashboard" active={section === 'dashboard'}>Dashboard</Pill>
-  );
-  const projects = (
-    <Pill href="/projects" active={section === 'projects'}>Projects</Pill>
+  const userLinks = (
+    <>
+      <Pill href="/dashboard" active={section === 'dashboard'}>Dashboard</Pill>
+      <Pill href="/projects" active={section === 'projects'}>Projects</Pill>
+      <Pill href="/saved" active={section === 'saved'}>Saved</Pill>
+    </>
   );
 
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-background/80 backdrop-blur">
       <div className="mx-auto max-w-4xl px-4">
-        {/* top row: brand left, account right */}
         <div className="flex items-center justify-between gap-3 pt-3">
           <Link href="/" className="gradient-text text-lg font-bold">
             Interview Ladder
           </Link>
           <div className="flex items-center gap-1">
             <div className="hidden items-center gap-1 sm:flex">
-              {dashboard}
-              {projects}
+              {userLinks}
               <span className="mx-2 h-5 w-px bg-line" aria-hidden />
             </div>
             <AuthButton />
           </div>
         </div>
 
-        {/* second row: content navigation */}
         <nav
           aria-label="Main"
           className="-mx-1 flex items-center gap-1 overflow-x-auto whitespace-nowrap px-1 py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -62,10 +60,7 @@ export default function Navbar() {
           ))}
           <Pill href="/design" active={section === 'design'}>System design</Pill>
           <Pill href="/search" active={section === 'search'}>Search</Pill>
-          <span className="flex items-center gap-1 sm:hidden">
-            {dashboard}
-            {projects}
-          </span>
+          <span className="flex items-center gap-1 sm:hidden">{userLinks}</span>
         </nav>
       </div>
     </header>

@@ -8,6 +8,7 @@ import DoneButton from '@/components/DoneButton'
 import { topicMeta } from '@/lib/seo'
 import { parseFilters, filterItems } from '@/lib/filter'
 import { paginate } from '@/lib/paginate'
+import SaveBar from '@/components/SaveBar'
 
 export async function generateMetadata({ params }) {
   return topicMeta(await params, 'Theory questions')
@@ -71,7 +72,10 @@ export default async function TheoryPage({ params, searchParams }) {
                 </p>
               )}
 
-              <div className="mt-3"><DoneButton id={`theory:${t.id}`} /></div>
+              <div className="mt-3 space-y-3">
+                <DoneButton id={`theory:${t.id}`} />
+                <SaveBar id={`theory:${t.id}`} />
+              </div>
             </div>
           </details>
         ))}

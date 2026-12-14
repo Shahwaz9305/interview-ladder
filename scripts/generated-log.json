@@ -25,5 +25,7 @@
   "revise|javascript": true,
   "revise|react": true,
   "revise|node": true,
-  "revise|dsa": true
+  "revise|dsa": true,
+  "javascript|Mid|Prototypes and classes": true,
+  "dsa|Mid|Sorting and searching algorithms": true
 }

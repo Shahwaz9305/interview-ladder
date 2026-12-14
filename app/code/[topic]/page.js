@@ -6,6 +6,7 @@ import Pagination from '@/components/Pagination'
 import CopyButton from '@/components/CopyButton'
 import { parseFilters, filterItems } from '@/lib/filter'
 import { paginate } from '@/lib/paginate'
+import SaveBar from '@/components/SaveBar'
 
 export default async function CodePage({ params, searchParams }) {
   const { topic } = await params
@@ -35,6 +36,7 @@ export default async function CodePage({ params, searchParams }) {
               <code>{c.code}</code>
             </pre>
             <CopyButton text={c.code} />
+            <div className="mt-3"><SaveBar id={`code:${c.id}`} /></div>
           </article>
         ))}
         {items.length === 0 && <p className="text-[color:var(--muted)]">Nothing matches these filters.</p>}
