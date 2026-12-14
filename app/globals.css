@@ -101,6 +101,15 @@ details[open] > :not(summary) {
   }
 }
 
+/* dark native dropdowns */
+select {
+  color-scheme: dark;
+}
+select option {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
 
 .md > * + * { margin-top: 0.75rem; }
 .md ul { list-style: disc; padding-left: 1.25rem; }
