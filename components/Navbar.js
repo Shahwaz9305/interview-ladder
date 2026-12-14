@@ -29,6 +29,7 @@ export default function Navbar() {
       <Pill href="/dashboard" active={section === 'dashboard'}>Dashboard</Pill>
       <Pill href="/projects" active={section === 'projects'}>Projects</Pill>
       <Pill href="/saved" active={section === 'saved'}>Saved</Pill>
+      <Pill href="/review" active={section === 'review'}>Review</Pill>
     </>
   );
 

@@ -8,6 +8,7 @@ import { topicMeta } from '@/lib/seo'
 import { parseFilters, filterItems } from '@/lib/filter'
 import { paginate } from '@/lib/paginate'
 import SaveBar from '@/components/SaveBar'
+import ReviewBar from '@/components/ReviewBar'
 
 export async function generateMetadata({ params }) {
   return topicMeta(await params, 'Output questions')
@@ -58,6 +59,7 @@ export default async function OutputPage({ params, searchParams }) {
             <div className="mt-3 space-y-3">
               <DoneButton id={`output:${o.id}`} />
               <SaveBar id={`output:${o.id}`} />
+              <ReviewBar  id={`output:${o.id}`} />
             </div>
           </article>
         ))}

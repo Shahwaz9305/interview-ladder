@@ -82,6 +82,7 @@ export default async function Dashboard() {
   const wrong = [...latest.entries()].filter(([, ok]) => !ok).map(([k]) => ({ key: k, ...index[k] })).slice(0, 10)
   const attTotal = att.length
   const attCorrect = att.filter((a) => a.correct).length
+  const dueCount = await db.collection('reviews').countDocuments({ userId: uid, dueDay: { $lte: dayStr(new Date()) } })
 
   // streak and last 7 days
   const perDay = {}
@@ -114,6 +115,11 @@ export default async function Dashboard() {
         <div className="card p-4"><div className="text-2xl font-bold">{attTotal ? pct(attCorrect, attTotal) + '%' : '—'}</div><div className="text-xs text-[color:var(--muted)]">quiz accuracy ({attTotal} answers)</div></div>
         <div className="card p-4"><div className="text-2xl font-bold">{streak}</div><div className="text-xs text-[color:var(--muted)]">day streak</div></div>
       </div>
+
+      <Link href="/review" className="card mb-6 block p-4 hover:border-[color:var(--accent)]">
+        <div className="text-2xl font-bold">{dueCount}</div>
+        <div className="text-xs text-[color:var(--muted)]">questions due for review today. Start a session →</div>
+      </Link>
 
       {lastInfo && (
         <Link href={`/${lastInfo.section}/${lastInfo.topic}`} className="card mb-6 block p-4 hover:border-[color:var(--accent)]">
