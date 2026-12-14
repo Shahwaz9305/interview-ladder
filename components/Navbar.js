@@ -61,6 +61,7 @@ export default function Navbar() {
           ))}
           <Pill href="/design" active={section === 'design'}>System design</Pill>
           <Pill href="/mock" active={section === 'mock'}>Mock interview</Pill>
+          <Pill href="/jd" active={section === 'jd'}>Job match</Pill>
           <Pill href="/search" active={section === 'search'}>Search</Pill>
           <span className="flex items-center gap-1 sm:hidden">{userLinks}</span>
         </nav>
