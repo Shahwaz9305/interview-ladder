@@ -5062,5 +5062,170 @@
     "correct": 1,
     "why": "Horizontal scaling expands system capacity by adding additional machines to the pool, whereas vertical scaling upgrades the physical hardware of a single server.",
     "origin": "gemini"
+  },
+  {
+    "id": "which-object-sits-at-the-top-of-the-prototype-chain-right-be",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which object sits at the top of the prototype chain right before terminating at null?",
+    "options": [
+      "Object.prototype",
+      "Class.prototype",
+      "Array.prototype",
+      "Function.prototype"
+    ],
+    "correct": 0,
+    "why": "Standard objects inherit from Object.prototype, whose internal [[Prototype]] reference points to null.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-the-instanceof-operator-check-when-evaluating-a-in",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What does the instanceof operator check when evaluating 'a instanceof B'?",
+    "options": [
+      "Whether a was instantiated directly with the function named B",
+      "Whether B.prototype exists anywhere in the prototype chain of a",
+      "Whether a and B share the same internal memory pointer",
+      "Whether a possesses every method defined on B"
+    ],
+    "correct": 1,
+    "why": "The instanceof operator walks the prototype chain of the left operand and checks for identity equality against the right operand's prototype property.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-an-es6-hierarchy-where-class-child-extends-parent-what-do",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "In an ES6 hierarchy where 'class Child extends Parent {}', what does Object.getPrototypeOf(Child) return?",
+    "options": [
+      "Parent.prototype",
+      "Parent",
+      "Function.prototype",
+      "Object.prototype"
+    ],
+    "correct": 1,
+    "why": "Subclasses inherit static properties and methods because the subclass constructor's [[Prototype]] points directly to the parent constructor.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-you-invoke-an-es6-class-constructor-without-",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What happens if you invoke an ES6 class constructor without the new keyword, such as User()?",
+    "options": [
+      "It executes normally and binds this to the global object",
+      "It runs in strict mode and returns undefined",
+      "It returns an empty object automatically",
+      "It throws a TypeError"
+    ],
+    "correct": 3,
+    "why": "The ECMAScript specification mandates that class constructors contain a [[Construct]] slot but lack standard function call behavior, throwing a TypeError when called directly.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-are-standard-methods-defined-in-an-es6-class-body-skippe",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Why are standard methods defined in an ES6 class body skipped during a for...in loop over an instance?",
+    "options": [
+      "They are automatically created with their enumerable descriptor set to false",
+      "They are attached to the constructor function rather than the prototype",
+      "They are evaluated lazily only when explicitly called",
+      "They are stored internally as private symbols"
+    ],
+    "correct": 0,
+    "why": "ES6 class declarations automatically set enumerable: false for all prototype methods defined inside the class body.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-worst-case-time-complexity-of-merge-sort",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the worst-case time complexity of Merge Sort?",
+    "options": [
+      "O(n^2)",
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+    ],
+    "correct": 3,
+    "why": "Merge Sort recursively divides the list in half and performs linear merges at each level regardless of initial element arrangement.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-sorting-algorithm-achieves-an-average-time-complexity-",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Which sorting algorithm achieves an average time complexity of O(n) for keys uniformly distributed in a range?",
+    "options": [
+      "Heap Sort",
+      "Bucket Sort",
+      "Quick Sort",
+      "Merge Sort"
+    ],
+    "correct": 1,
+    "why": "Bucket Sort distributes keys evenly across buckets and sorts each bucket in expected O(1) time, yielding O(n) overall.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-lower-bound-for-the-worst-case-time-complexity-o",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the lower bound for the worst-case time complexity of any comparison-based sorting algorithm?",
+    "options": [
+      "Omega(log n)",
+      "Omega(n)",
+      "Omega(n^2)",
+      "Omega(n log n)"
+    ],
+    "correct": 3,
+    "why": "A comparison decision tree requires at least n! leaves, leading to a minimum height of log2(n!) = Omega(n log n).",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-invariant-must-hold-for-an-input-collection-to-enable-c",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What invariant must hold for an input collection to enable classic Binary Search?",
+    "options": [
+      "All values must be unique integers",
+      "Elements must be stored as a linked list",
+      "Elements must be monotonically ordered",
+      "Array size must be an exact power of 2"
+    ],
+    "correct": 2,
+    "why": "Binary search relies on monotonicity to reliably eliminate half of the remaining search space on each comparison.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-of-the-following-in-place-sorting-algorithms-is-not-st",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Which of the following in-place sorting algorithms is NOT stable by default?",
+    "options": [
+      "Counting Sort",
+      "Heap Sort",
+      "Bubble Sort",
+      "Insertion Sort"
+    ],
+    "correct": 1,
+    "why": "Heap operations swap distant elements across the binary heap structure, disrupting the initial relative ordering of identical keys.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-searching-for-an-element-in-an-unsorted-array-of-length",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "When searching for an element in an unsorted array of length n, what is the best possible search time complexity using comparisons?",
+    "options": [
+      "O(log n)",
+      "O(1)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "correct": 2,
+    "why": "Without prior sorting or indexing, every element must potentially be examined, requiring O(n) linear search time.",
+    "origin": "gemini"
   }
 ]

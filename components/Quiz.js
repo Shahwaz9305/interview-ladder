@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useProgress } from '@/hooks/useProgress'
 import Badges from '@/components/Badges'
 import { send } from '@/lib/sync'
+import SaveBar from '@/components/SaveBar'
 
 export default function Quiz({ questions }) {
   const [picked, setPicked] = useState({}) // { [id]: optionIndex }
@@ -55,7 +56,7 @@ export default function Quiz({ questions }) {
             </div>
 
             {done && <p className="mt-3 text-sm text-[color:var(--muted)]">{q.why}</p>}
-
+            <div className="mt-3"><SaveBar id={'quiz:' + q.id} /></div>
             {done && q.origin === 'github' && (
               <p className="mt-2 text-xs text-[color:var(--muted)]">
                 Source: <a className="underline" href={q.sourceUrl} target="_blank" rel="noreferrer">{q.source}</a> ({q.license})

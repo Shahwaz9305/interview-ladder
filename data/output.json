@@ -917,5 +917,85 @@
     "why": "The loop cycles through the target array using modulo arithmetic: index 0, index 1, and back to index 0.",
     "verified": true,
     "origin": "gemini"
+  },
+  {
+    "id": "function-item-1629d9d7",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "function Item() {}\nItem.prototype.count = 10;\nconst a = new Item();\nconst b = new Item();\na.count += 5;\nconsole.log(a.count);\nconsole.log(b.count);",
+    "answer": "15\n10",
+    "why": "The operation a.count += 5 first reads count (10) from the prototype, adds 5, and assigns 15 directly to 'a' as an own property, shadowing the prototype. Object 'b' has no own count property, so its lookup resolves to the unchanged prototype value.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-widget-name-810d0a61",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "function Widget(name) {\n  this.name = name;\n  return { name: \"Override\" };\n}\nWidget.prototype.getName = function() {\n  return this.name;\n};\nconst w = new Widget(\"Original\");\nconsole.log(w.name);\nconsole.log(typeof w.getName);",
+    "answer": "Override\nundefined",
+    "why": "When a constructor explicitly returns an object, the 'new' operator evaluates to that object rather than the newly constructed instance. Because the returned object literal does not inherit from Widget.prototype, getName is undefined.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-parent-27814687",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "class Parent {\n  static identify() {\n    return \"Parent: \" + this.label;\n  }\n}\nParent.label = \"A\";\nclass Child extends Parent {}\nChild.label = \"B\";\nconsole.log(Parent.identify());\nconsole.log(Child.identify());",
+    "answer": "Parent: A\nParent: B",
+    "why": "In ES6 classes, static methods are inherited onto child constructors via prototype delegation (Child.__proto__ === Parent). When Child.identify() executes, 'this' refers to Child, evaluating this.label as 'B'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-counter-9e1de9c7",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "class Counter {\n  val = 1;\n  inc() {\n    return ++this.val;\n  }\n}\nconst c1 = new Counter();\nconst c2 = new Counter();\nconsole.log(c1.inc === c2.inc);\nconsole.log(c1.hasOwnProperty(\"inc\"));\nconsole.log(c1.hasOwnProperty(\"val\"));",
+    "answer": "true\nfalse\ntrue",
+    "why": "Class methods are defined on Counter.prototype, so both instances share the identical inc function reference and neither owns it directly. Class field declarations like val = 1 are installed directly on each newly created instance.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-bubblepasses-arr-6b4e38ae",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "function bubblePasses(arr) {\n  let swaps = 0;\n  for (let i = 0; i < arr.length - 1; i++) {\n    for (let j = 0; j < arr.length - 1 - i; j++) {\n      if (arr[j] > arr[j + 1]) {\n        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];\n        swaps++;\n      }\n    }\n  }\n  console.log(swaps);\n  console.log(arr[0]);\n}\nbubblePasses([5, 1, 4, 2, 8]);",
+    "answer": "4\n1",
+    "why": "Four adjacent inversions are swapped: (5,1), (5,4), (5,2), and (4,2). The final array is [1, 2, 4, 5, 8], so arr[0] is 1.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-findfirstoccurrence-arr-target-8529a368",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "function findFirstOccurrence(arr, target) {\n  let low = 0, high = arr.length - 1, idx = -1;\n  while (low <= high) {\n    const mid = Math.floor((low + high) / 2);\n    if (arr[mid] >= target) {\n      if (arr[mid] === target) idx = mid;\n      high = mid - 1;\n    } else {\n      low = mid + 1;\n    }\n  }\n  console.log(idx);\n}\nfindFirstOccurrence([1, 2, 4, 4, 4, 5, 9], 4);\nfindFirstOccurrence([1, 2, 4, 4, 4, 5, 9], 3);",
+    "answer": "2\n-1",
+    "why": "The algorithm continues searching left upon finding target 4, finding its earliest index at 2. Target 3 does not exist in the array, so -1 is logged.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-partitionstep-nums-b009ad8e",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "function partitionStep(nums) {\n  const pivot = nums[nums.length - 1];\n  let i = 0;\n  for (let j = 0; j < nums.length - 1; j++) {\n    if (nums[j] <= pivot) {\n      [nums[i], nums[j]] = [nums[j], nums[i]];\n      i++;\n    }\n  }\n  [nums[i], nums[nums.length - 1]] = [nums[nums.length - 1], nums[i]];\n  console.log(i);\n  console.log(nums[i]);\n}\npartitionStep([7, 2, 1, 6, 8, 5]);",
+    "answer": "2\n5",
+    "why": "Lomuto partition uses 5 as the pivot. Values 2 and 1 move before index 2, placing pivot 5 at index 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-countinsertions-arr-b64f7d11",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "function countInsertions(arr) {\n  let shifts = 0;\n  for (let i = 1; i < arr.length; i++) {\n    let val = arr[i];\n    let j = i - 1;\n    while (j >= 0 && arr[j] > val) {\n      arr[j + 1] = arr[j];\n      shifts++;\n      j--;\n    }\n    arr[j + 1] = val;\n  }\n  console.log(shifts);\n}\ncountInsertions([4, 3, 2, 1]);",
+    "answer": "6",
+    "why": "A reverse-sorted list of length 4 requires 1 + 2 + 3 = 6 element shifts during insertion sort.",
+    "verified": true,
+    "origin": "gemini"
   }
 ]

@@ -7330,5 +7330,105 @@
     "example": "A viral news website experiencing a sudden spike in traffic when a popular article's cache entry expires at midnight.",
     "code": "async function fetchWithLock(key, cache, fetchFn, locks) {\n  if (cache.has(key)) return cache.get(key);\n  if (locks.has(key)) return locks.get(key);\n  const promise = fetchFn().then(res => { cache.set(key, res); locks.delete(key); return res; });\n  locks.set(key, promise);\n  return promise;\n}",
     "origin": "gemini"
+  },
+  {
+    "id": "how-does-javascript-s-prototype-chain-delegation-work-when-a",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does JavaScript's prototype chain delegation work when accessing a property on an object?",
+    "answer": "When a property is accessed on an object, the runtime first inspects the object's own direct properties. If the property is absent, it traverses the hidden [[Prototype]] reference upward through successive parent prototypes until the property is found or the chain ends at null. If the end of the chain is reached without finding a match, the lookup yields undefined.",
+    "example": "It works like asking a child for a tool; if they do not have it, they ask their parent, who in turn asks the grandparent until someone has it or the family tree ends.",
+    "code": "const vehicle = { wheels: 4 };\nconst car = Object.create(vehicle);\ncar.doors = 2;\n\nconsole.log(car.doors);\nconsole.log(car.wheels);\nconsole.log(car.wings);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-es6-classes-differ-fundamentally-from-traditional-con",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How do ES6 classes differ fundamentally from traditional constructor functions beyond syntactic sugar?",
+    "answer": "While ES6 classes leverage prototype-based inheritance internally, they impose strict architectural constraints. Class constructors cannot be invoked without the 'new' keyword, throwing a TypeError if executed as standard functions. Furthermore, class method declarations are non-enumerable by default, and class statements are not hoisted with initialization, keeping them in a Temporal Dead Zone.",
+    "example": "It is like switching from an informal handshake agreement to a strict legal contract that enforces clear rules and penalties if skipped.",
+    "code": "class Person {\n  constructor(name) { this.name = name; }\n  greet() { return `Hi, ${this.name}`; }\n}\n\nconsole.log(Object.keys(Person.prototype));\ntry {\n  Person(\"Sam\");\n} catch (err) {\n  console.log(err.name);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-role-of-super-in-derived-class-constructors-and-",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the role of super() in derived class constructors, and what happens if it is omitted?",
+    "answer": "In derived classes, the instance object is initially created by the parent constructor rather than the subclass. Calling super() executes the base class constructor and initializes the 'this' binding for the child instance. If a derived constructor attempts to access 'this' or completes execution without calling super(), JavaScript throws a ReferenceError.",
+    "example": "It is like securing a building's foundation before attempting to furnish the second floor.",
+    "code": "class Base {\n  constructor(id) { this.id = id; }\n}\nclass Sub extends Base {\n  constructor(id, label) {\n    super(id);\n    this.label = label;\n  }\n}\nconst item = new Sub(1, \"Item\");\nconsole.log(item.id, item.label);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-object-create-differ-from-instantiating-an-object-u",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does Object.create() differ from instantiating an object using the new keyword?",
+    "answer": "Object.create(proto) creates a brand-new object and directly assigns its internal [[Prototype]] to the supplied proto argument without invoking any constructor logic. The 'new' keyword allocates an object, links its prototype to the constructor's prototype property, and runs the constructor function with 'this' bound to the new instance. This makes Object.create ideal for establishing clean prototype links without triggering constructor side effects.",
+    "example": "It is like photocopying an existing blueprint directly rather than hiring a construction crew to build a house from scratch.",
+    "code": "const proto = { role: \"guest\" };\nconst user1 = Object.create(proto);\nfunction User() { this.role = \"guest\"; }\nconst user2 = new User();\n\nconsole.log(Object.getPrototypeOf(user1) === proto);\nconsole.log(Object.getPrototypeOf(user2) === User.prototype);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-private-class-fields-field-achieve-true-encapsulation",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How do private class fields (#field) achieve true encapsulation compared to underscore conventions?",
+    "answer": "Private class fields prefixed with '#' are enforced at the language and engine level using internal private identifiers rather than standard property keys. They cannot be accessed or modified from outside the declaring class body, nor do they appear in Object.keys(), Object.getOwnPropertyNames(), or across prototype chains. Underscore-prefixed fields are merely visual conventions that remain fully public, mutable, and enumerable at runtime.",
+    "example": "It is like keeping cash inside an armored bank vault with biometric access rather than placing it in an unlocked drawer labeled 'do not open'.",
+    "code": "class BankAccount {\n  #balance = 0;\n  deposit(amount) { this.#balance += amount; }\n  getBalance() { return this.#balance; }\n}\nconst account = new BankAccount();\naccount.deposit(50);\nconsole.log(account.getBalance());\nconsole.log(account.balance);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-distinguishes-a-stable-sorting-algorithm-from-an-unstab",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What distinguishes a stable sorting algorithm from an unstable one?",
+    "answer": "A stable sorting algorithm preserves the relative order of duplicate elements from the original input in the final sorted result. In contrast, an unstable sort provides no guarantees regarding the final relative positioning of equivalent elements. Stability is crucial when sorting collections across multiple criteria sequentially.",
+    "example": "Sorting an already alphabetically arranged roster of employees by their department ID without scrambling alphabetical order within each department.",
+    "code": "const items = [{ k: 1, v: 'a' }, { k: 1, v: 'b' }];\n// Stable sort guarantees 'a' remains before 'b'\nitems.sort((x, y) => x.k - y.k);\nconsole.log(items[0].v === 'a');",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-does-quicksort-degrade-to-o-n-2-worst-case-time-complexi",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Why does QuickSort degrade to O(n^2) worst-case time complexity, and how is it prevented?",
+    "answer": "QuickSort degrades to quadratic time when selected pivots consistently yield heavily unbalanced partitions, such as a 0-to-(n-1) split. This commonly occurs with naive pivot selections on already sorted or reverse-sorted input arrays. Practitioners mitigate this by utilizing randomized pivot selections or the median-of-three technique.",
+    "example": "Dividing a group into sub-teams where the chosen leader repeatedly ends up alone, leaving everyone else in one oversized remaining group.",
+    "code": "function pickPivot(arr, low, high) {\n  const mid = Math.floor((low + high) / 2);\n  const a = arr[low], b = arr[mid], c = arr[high];\n  if ((a - b) * (c - a) >= 0) return low;\n  if ((b - a) * (c - b) >= 0) return mid;\n  return high;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-does-mergesort-require-o-n-auxiliary-space-while-heapsor",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Why does MergeSort require O(n) auxiliary space while HeapSort sorts in-place?",
+    "answer": "MergeSort recursively divides arrays and requires auxiliary temporary buffers to merge independent, sorted subarrays back together without overwriting values. HeapSort builds and organizes an implicit binary heap directly inside the original array indices using parent-child arithmetic. Consequently, HeapSort mutates data in place and requires only O(1) auxiliary space.",
+    "example": "Merging two piles of papers requires a clean third table to assemble them, while reorganizing a single pile on your desk stays in one spot.",
+    "code": "function heapParent(i) { return Math.floor((i - 1) / 2); }\nfunction heapLeft(i) { return 2 * i + 1; }\nfunction heapRight(i) { return 2 * i + 2; }",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-binary-search-be-applied-to-a-monotonic-predicate-fu",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "How can Binary Search be applied to a monotonic predicate function instead of an array?",
+    "answer": "Binary search on answer spaces determines the minimum or maximum threshold where a monotonic boolean condition switches from false to true. The search space consists of a numerical range [low, high] rather than explicit array elements. The algorithm halves the numerical candidate range per iteration by evaluating the predicate on the midpoint.",
+    "example": "Finding the slowest conveyor belt speed that still finishes transport before a factory deadline.",
+    "code": "function minSpeed(predicate, low, high) {\n  let ans = high;\n  while (low <= high) {\n    const mid = Math.floor((low + high) / 2);\n    if (predicate(mid)) { ans = mid; high = mid - 1; }\n    else { low = mid + 1; }\n  }\n  return ans;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-dutch-national-flag-partitioning-improve-quicksort-",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "How does Dutch National Flag partitioning improve QuickSort on arrays with many duplicate values?",
+    "answer": "Standard two-way partitioning places duplicates into sub-problems, forcing unnecessary recursive work on repeated keys. Three-way partitioning divides the array into three segments: elements less than, equal to, and greater than the pivot. Elements matching the pivot end up in their final resting places immediately, excluding them from further recursive calls.",
+    "example": "Sorting colored laundry into separate piles for whites, colors, and darks in a single pass without re-inspecting sorted piles.",
+    "code": "function partition3Way(arr, pivot) {\n  let low = 0, mid = 0, high = arr.length - 1;\n  while (mid <= high) {\n    if (arr[mid] < pivot) [arr[low++], arr[mid++]] = [arr[mid], arr[low]];\n    else if (arr[mid] > pivot) [arr[mid], arr[high--]] = [arr[high], arr[mid]];\n    else mid++;\n  }\n}",
+    "origin": "gemini"
   }
 ]

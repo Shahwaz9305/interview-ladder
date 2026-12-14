@@ -2,6 +2,7 @@
 import { useEffect } from 'react'
 import { setSignedIn, send } from '@/lib/sync'
 import { getLocalKeys, mergeProgress } from '@/hooks/useProgress'
+import { loadSaved } from '@/hooks/useSaved'
 
 export default function SyncProvider() {
   useEffect(() => {
@@ -12,14 +13,20 @@ export default function SyncProvider() {
         if (cancelled || !session?.user) return
         setSignedIn(true)
 
-        const res = await fetch('/api/progress')
-        if (!res.ok) return
-        const { keys } = await res.json()
+        const [progressRes, savedRes] = await Promise.all([
+          fetch('/api/progress'),
+          fetch('/api/saved'),
+        ])
 
-        const have = new Set(keys)
-        const missing = getLocalKeys().filter((k) => !have.has(k))
-        if (missing.length) send({ action: 'import', keys: missing })
-        mergeProgress(keys)
+        if (savedRes.ok) loadSaved((await savedRes.json()).items)
+
+        if (progressRes.ok) {
+          const { keys } = await progressRes.json()
+          const have = new Set(keys)
+          const missing = getLocalKeys().filter((k) => !have.has(k))
+          if (missing.length) send({ action: 'import', keys: missing })
+          mergeProgress(keys)
+        }
       } catch {}
     })()
     return () => { cancelled = true }

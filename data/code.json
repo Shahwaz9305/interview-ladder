@@ -421,5 +421,41 @@
     "use": "Use this load balancer to distribute network traffic or jobs evenly across available server nodes in a cyclic order.",
     "code": "class RoundRobinBalancer {\n  constructor(servers = []) {\n    this.servers = servers;\n    this.index = 0;\n  }\n  getNextServer() {\n    if (this.servers.length === 0) return null;\n    const server = this.servers[this.index];\n    this.index = (this.index + 1) % this.servers.length;\n    return server;\n  }\n  addServer(server) {\n    this.servers.push(server);\n  }\n  removeServer(server) {\n    this.servers = this.servers.filter(s => s !== server);\n    this.index = 0;\n  }\n}",
     "origin": "gemini"
+  },
+  {
+    "id": "prototype-mixin-applicator",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Prototype Mixin Applicator",
+    "use": "Use this utility to compose reusable behavior across multiple unrelated classes without deep inheritance hierarchies.",
+    "code": "function applyMixins(targetClass, ...mixins) {\n  mixins.forEach((mixin) => {\n    Object.getOwnPropertyNames(mixin).forEach((prop) => {\n      if (prop !== \"constructor\") {\n        Object.defineProperty(\n          targetClass.prototype,\n          prop,\n          Object.getOwnPropertyDescriptor(mixin, prop)\n        );\n      }\n    });\n  });\n  return targetClass;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "prototype-property-owner-finder",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Prototype Property Owner Finder",
+    "use": "Use this helper to inspect an object hierarchy and identify the exact prototype in the chain where a specific property is defined.",
+    "code": "function findPropertyOwner(obj, prop) {\n  let current = obj;\n  while (current !== null) {\n    if (Object.prototype.hasOwnProperty.call(current, prop)) {\n      return current;\n    }\n    current = Object.getPrototypeOf(current);\n  }\n  return null;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "merge-sort-algorithm",
+    "topic": "dsa",
+    "level": "Mid",
+    "title": "Merge Sort Algorithm",
+    "use": "Use Merge Sort when guaranteed O(n log n) worst-case time complexity and stability are required.",
+    "code": "function mergeSort(arr) {\n  if (arr.length <= 1) return arr;\n  const mid = Math.floor(arr.length / 2);\n  const left = mergeSort(arr.slice(0, mid));\n  const right = mergeSort(arr.slice(mid));\n  const result = [];\n  let i = 0, j = 0;\n  while (i < left.length && j < right.length) {\n    if (left[i] <= right[j]) result.push(left[i++]);\n    else result.push(right[j++]);\n  }\n  return result.concat(left.slice(i)).concat(right.slice(j));\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "search-in-rotated-sorted-array",
+    "topic": "dsa",
+    "level": "Mid",
+    "title": "Search in Rotated Sorted Array",
+    "use": "Use this algorithm to locate an element in O(log n) time inside a previously sorted array rotated at an unknown pivot.",
+    "code": "function searchRotated(nums, target) {\n  let low = 0, high = nums.length - 1;\n  while (low <= high) {\n    const mid = Math.floor((low + high) / 2);\n    if (nums[mid] === target) return mid;\n    if (nums[low] <= nums[mid]) {\n      if (target >= nums[low] && target < nums[mid]) high = mid - 1;\n      else low = mid + 1;\n    } else {\n      if (target > nums[mid] && target <= nums[high]) low = mid + 1;\n      else high = mid - 1;\n    }\n  }\n  return -1;\n}",
+    "origin": "gemini"
   }
 ]
