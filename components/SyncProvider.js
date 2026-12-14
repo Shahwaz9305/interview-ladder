@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { setSignedIn, send } from '@/lib/sync'
 import { getLocalKeys, mergeProgress } from '@/hooks/useProgress'
 import { loadSaved } from '@/hooks/useSaved'
+import { loadReviews } from '@/hooks/useReview'
 
 export default function SyncProvider() {
   useEffect(() => {
@@ -13,12 +14,14 @@ export default function SyncProvider() {
         if (cancelled || !session?.user) return
         setSignedIn(true)
 
-        const [progressRes, savedRes] = await Promise.all([
+        const [progressRes, savedRes, reviewRes] = await Promise.all([
           fetch('/api/progress'),
           fetch('/api/saved'),
+          fetch('/api/review'),
         ])
 
         if (savedRes.ok) loadSaved((await savedRes.json()).items)
+        if (reviewRes.ok) loadReviews((await reviewRes.json()).items)
 
         if (progressRes.ok) {
           const { keys } = await progressRes.json()

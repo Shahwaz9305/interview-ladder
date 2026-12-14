@@ -2,8 +2,9 @@
 import { useState } from 'react'
 import { useProgress } from '@/hooks/useProgress'
 import Badges from '@/components/Badges'
-import { send } from '@/lib/sync'
 import SaveBar from '@/components/SaveBar'
+import { send, isSignedIn } from '@/lib/sync'
+import { rateItem } from '@/hooks/useReview'
 
 export default function Quiz({ questions }) {
   const [picked, setPicked] = useState({}) // { [id]: optionIndex }
@@ -13,6 +14,7 @@ export default function Quiz({ questions }) {
     if (picked[q.id] !== undefined) return
     setPicked((p) => ({ ...p, [q.id]: i }))
     send({ action: 'attempt', key: 'quiz:' + q.id, correct: i === q.correct })
+    if (isSignedIn()) rateItem('quiz:' + q.id, i === q.correct ? 'got' : 'missed', { auto: true }).catch(() => {})
     if (i === q.correct) mark('quiz:' + q.id)
   }
 
