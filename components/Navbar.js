@@ -12,6 +12,7 @@ const PRACTICE = [
   ['/stories', 'Behavioural stories', 'stories'],
   ['/jd', 'Job match', 'jd'],
   ['/weak', 'Weak areas', 'weak'],
+  ['/saved', 'Saved questions', 'saved'],
 ];
 
 const pillClass = (active) =>
@@ -39,7 +40,7 @@ export default function Navbar() {
     <>
       <Pill href="/dashboard" active={section === 'dashboard'}>Dashboard</Pill>
       <Pill href="/projects" active={section === 'projects'}>Projects</Pill>
-      <Pill href="/saved" active={section === 'saved'}>Saved</Pill>
+      <Pill href="/applications" active={section === 'applications'}>Applications</Pill>
     </>
   );
 
