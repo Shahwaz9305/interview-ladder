@@ -7,7 +7,7 @@ import output from '@/data/output.json'
 
 export const metadata = { title: 'Mock interview' }
 
-const TOPIC_LABEL = { javascript: 'JavaScript', react: 'React', node: 'Node & MongoDB', dsa: 'DSA' }
+const TOPIC_LABEL = { javascript: 'JavaScript', react: 'React', node: 'Node & MongoDB', dsa: 'DSA', weak: 'Weak areas' }
 const field =
   'w-full rounded-lg border border-[color:var(--line)] bg-transparent px-3 py-2 text-sm'
 

@@ -11,6 +11,7 @@ const PRACTICE = [
   ['/mock', 'Mock interview', 'mock'],
   ['/stories', 'Behavioural stories', 'stories'],
   ['/jd', 'Job match', 'jd'],
+  ['/weak', 'Weak areas', 'weak'],
 ];
 
 const pillClass = (active) =>
