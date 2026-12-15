@@ -11,6 +11,7 @@ import SectionTabs from '@/components/SectionTabs';
 import OriginFilter from '@/components/OriginFilter';
 import OriginBadge from '@/components/OriginBadge';
 import Pagination from '@/components/Pagination';
+import Link from 'next/link'
 
 export const generateMetadata = ({ params }) => topicMeta(params, 'quick revise');
 
@@ -34,6 +35,9 @@ export default async function RevisePage({ params, searchParams }) {
     <main className="mx-auto max-w-4xl px-4 py-8">
       <h1 className="mb-4 text-2xl font-bold">{info.name} quick revise</h1>
       <SectionTabs topic={topic} current="revise" />
+      <Link href={`/flashcards/${topic}`} className="mb-4 inline-block rounded-full border border-[color:var(--line)] px-3 py-1 text-sm hover:border-[color:var(--accent)]">
+  Study as flashcards →
+</Link>
 
       {points.length > 0 && (
         <section className="card mb-6 p-5">
