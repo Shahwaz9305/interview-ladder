@@ -5,6 +5,7 @@ import theory from '@/data/theory.json'
 import code from '@/data/code.json'
 import output from '@/data/output.json'
 import quiz from '@/data/quiz.json'
+import { getWeakKeys } from '@/lib/weak'
 
 export const metadata = { title: 'Dashboard' }
 
@@ -88,6 +89,12 @@ export default async function Dashboard() {
   ? Math.round((Date.parse(`${plan.interviewDate}T00:00:00Z`) - Date.parse(`${dayStr(new Date())}T00:00:00Z`)) / 86400000)
   : null
 
+  const weakKeys = await getWeakKeys(db, uid)
+const weakTopic = Object.entries(acc)
+  .filter(([, a]) => a.total >= 3)
+  .map(([t, a]) => ({ t, p: pct(a.correct, a.total) }))
+  .sort((a, b) => a.p - b.p)[0]
+
   // streak and last 7 days
   const perDay = {}
   for (const e of [...prog, ...att]) if (e.day) perDay[e.day] = (perDay[e.day] || 0) + 1
@@ -128,6 +135,13 @@ export default async function Dashboard() {
         ) : (
           <div className="text-sm">Set an interview date to get a daily study plan →</div>
         )}
+      </Link>
+      <Link href="/weak" className="card mb-6 block p-4 hover:border-[color:var(--accent)]">
+        <div className="text-2xl font-bold">{weakKeys.length}</div>
+        <div className="text-xs text-[color:var(--muted)]">
+          questions you missed or were unsure about. Practise weak areas →
+          {weakTopic && ` Weakest topic: ${TOPIC_LABEL[weakTopic.t] || weakTopic.t} (${weakTopic.p}% quiz accuracy)`}
+        </div>
       </Link>
       <Link href="/review" className="card mb-6 block p-4 hover:border-[color:var(--accent)]">
         <div className="text-2xl font-bold">{dueCount}</div>

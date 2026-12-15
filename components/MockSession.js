@@ -130,6 +130,11 @@ export default function MockSession({ cards, minutes, topic, level, retryHref })
       <div className="card p-5">
         <h2 className="text-lg font-semibold">{c.title}</h2>
         {c.frontCode && <pre className={pre}><code>{c.frontCode}</code></pre>}
+        {c.options.length > 0 && (
+          <ul className="mt-3 list-disc pl-5 text-sm">
+            {c.options.map((o, k) => <li key={k}>{o}</li>)}
+          </ul>
+        )}
 
         {!showAnswer && (
           <>
