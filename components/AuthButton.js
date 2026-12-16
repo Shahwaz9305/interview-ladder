@@ -37,6 +37,7 @@ export default function AuthButton() {
       <button
         onClick={() => {
           try { localStorage.removeItem('interview-ladder-progress') } catch {}
+          navigator.serviceWorker?.controller?.postMessage('clear-pages')
           signOut({ redirectTo: '/' })
         }}
         className={btn}
