@@ -457,5 +457,257 @@
     "use": "Use this algorithm to locate an element in O(log n) time inside a previously sorted array rotated at an unknown pivot.",
     "code": "function searchRotated(nums, target) {\n  let low = 0, high = nums.length - 1;\n  while (low <= high) {\n    const mid = Math.floor((low + high) / 2);\n    if (nums[mid] === target) return mid;\n    if (nums[low] <= nums[mid]) {\n      if (target >= nums[low] && target < nums[mid]) high = mid - 1;\n      else low = mid + 1;\n    } else {\n      if (target > nums[mid] && target <= nums[high]) low = mid + 1;\n      else high = mid - 1;\n    }\n  }\n  return -1;\n}",
     "origin": "gemini"
+  },
+  {
+    "id": "environment-variable-config-loader-with-defaults",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Environment Variable Config Loader with Defaults",
+    "use": "Use this function at application startup to safely load environment variables with sensible defaults and fallback values.",
+    "code": "function loadConfig(env = process.env) {\n  return {\n    port: parseInt(env.PORT, 10) || 8080,\n    nodeEnv: env.NODE_ENV || 'development',\n    apiKey: env.API_KEY || null,\n    isProduction: env.NODE_ENV === 'production'\n  };\n}\n\nconst config = loadConfig();\nif (!config.apiKey && config.isProduction) {\n  throw new Error('API_KEY is required in production environment');\n}\nconsole.log('Config loaded successfully for port:', config.port);",
+    "origin": "gemini"
+  },
+  {
+    "id": "simple-custom-env-file-parser",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Simple Custom .env File Parser",
+    "use": "Use this helper function to parse key-value pairs from basic environment file content without relying on external packages.",
+    "code": "function parseEnvContent(rawContent) {\n  const result = {};\n  const lines = rawContent.split('\\n');\n\n  for (const line of lines) {\n    const trimmed = line.trim();\n    if (!trimmed || trimmed.startsWith('#')) continue;\n    const equalsIndex = trimmed.indexOf('=');\n    if (equalsIndex === -1) continue;\n\n    const key = trimmed.slice(0, equalsIndex).trim();\n    const value = trimmed.slice(equalsIndex + 1).trim();\n    result[key] = value;\n  }\n  return result;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "standardized-rest-api-response-formatter",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Standardized REST API Response Formatter",
+    "use": "Use this helper function in Express controllers to ensure consistent JSON payload formatting and HTTP status codes across all API endpoints.",
+    "code": "function formatApiResponse(statusCode, data = null, errorMessage = null) {\n  const isSuccess = statusCode >= 200 && statusCode < 300;\n  const response = {\n    status: isSuccess ? 'success' : 'error',\n    code: statusCode,\n  };\n  if (isSuccess) {\n    response.data = data;\n  } else {\n    response.error = { message: errorMessage || 'An error occurred' };\n  }\n  return response;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "http-request-validation-middleware",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "HTTP Request Validation Middleware",
+    "use": "Use this middleware generator in Express routes to validate mandatory body fields and return a standard 400 Bad Request response when fields are missing.",
+    "code": "function validateRequiredFields(fields) {\n  return function(req, res, next) {\n    const missingFields = fields.filter(field => !req.body || req.body[field] === undefined);\n    if (missingFields.length > 0) {\n      return res.status(400).json({\n        error: 'Bad Request',\n        message: 'Missing required fields: ' + missingFields.join(', ')\n      });\n    }\n    next();\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "streaming-file-copy-with-error-cleanup",
+    "topic": "node",
+    "level": "Mid",
+    "title": "Streaming File Copy with Error Cleanup",
+    "use": "Use this snippet to copy large files efficiently between file system paths while ensuring proper resource cleanup on errors.",
+    "code": "const { createReadStream, createWriteStream } = require('fs');\nconst { pipeline } = require('stream/promises');\n\nasync function copyFileStream(sourcePath, destinationPath) {\n  try {\n    const source = createReadStream(sourcePath);\n    const destination = createWriteStream(destinationPath);\n    await pipeline(source, destination);\n    return true;\n  } catch (err) {\n    console.error('File copy failed:', err.message);\n    throw err;\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "custom-transform-stream-for-text-sanitization",
+    "topic": "node",
+    "level": "Mid",
+    "title": "Custom Transform Stream for Text Sanitization",
+    "use": "Use this transform stream implementation to sanitize data chunks on-the-fly, such as removing non-ASCII characters from text streams.",
+    "code": "const { Transform } = require('stream');\n\nfunction createSanitizeStream() {\n  return new Transform({\n    transform(chunk, encoding, callback) {\n      const sanitized = chunk.toString('utf8').replace(/[^\\x00-\\x7F]/g, '');\n      this.push(sanitized);\n      callback();\n    }\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "express-cors-middleware-configuration",
+    "topic": "node",
+    "level": "Mid",
+    "title": "Express CORS Middleware Configuration",
+    "use": "Use this snippet to enforce strict origin allowlisting and handle preflight CORS requests in Express APIs.",
+    "code": "function createCorsMiddleware(allowedOrigins) {\n  return (req, res, next) => {\n    const origin = req.headers.origin;\n    if (allowedOrigins.includes(origin)) {\n      res.setHeader('Access-Control-Allow-Origin', origin);\n      res.setHeader('Access-Control-Allow-Credentials', 'true');\n    }\n    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');\n    res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');\n    if (req.method === 'OPTIONS') {\n      return res.status(204).end();\n    }\n    next();\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "mongoose-cursor-based-pagination-utility",
+    "topic": "node",
+    "level": "Mid",
+    "title": "Mongoose Cursor-Based Pagination Utility",
+    "use": "Use this utility to execute fast, drift-free cursor pagination on large Mongoose collections using document IDs.",
+    "code": "async function paginateByCursor(model, { cursor, limit = 10, select = '', populate = '' }) {\n  const query = cursor ? { _id: { $gt: cursor } } : {};\n  let execution = model.find(query).sort({ _id: 1 }).limit(limit + 1).select(select);\n  if (populate) execution = execution.populate(populate);\n  const results = await execution.lean();\n  const hasNextPage = results.length > limit;\n  const items = hasNextPage ? results.slice(0, limit) : results;\n  const nextCursor = items.length > 0 ? items[items.length - 1]._id : null;\n  return { items, nextCursor, hasNextPage };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "mongoose-populated-offset-pagination-helper",
+    "topic": "node",
+    "level": "Mid",
+    "title": "Mongoose Populated Offset Pagination Helper",
+    "use": "Use this function to perform standardized offset-based page pagination with optional reference population.",
+    "code": "async function paginateOffset(model, filter = {}, options = {}) {\n  const page = Math.max(1, parseInt(options.page, 10) || 1);\n  const limit = Math.max(1, parseInt(options.limit, 10) || 10);\n  const skip = (page - 1) * limit;\n  const totalDocs = await model.countDocuments(filter);\n  let query = model.find(filter).skip(skip).limit(limit).sort(options.sort || { _id: -1 });\n  if (options.populate) query = query.populate(options.populate);\n  const docs = await query.lean();\n  return {\n    docs,\n    totalDocs,\n    totalPages: Math.ceil(totalDocs / limit),\n    page,\n    limit\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "worker-thread-task-execution-wrapper",
+    "topic": "node",
+    "level": "Senior",
+    "title": "Worker Thread Task Execution Wrapper",
+    "use": "Use this utility to offload heavy CPU-bound computations to worker threads with clean Promise-based lifecycle management.",
+    "code": "const { Worker } = require('worker_threads');\n\nfunction runWorkerTask(workerPath, workerData) {\n  return new Promise((resolve, reject) => {\n    const worker = new Worker(workerPath, { workerData });\n    worker.on('message', (result) => {\n      resolve(result);\n      worker.terminate();\n    });\n    worker.on('error', (err) => {\n      reject(err);\n      worker.terminate();\n    });\n    worker.on('exit', (code) => {\n      if (code !== 0) reject(new Error(`Worker exited with code ${code}`));\n    });\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "cluster-worker-auto-restart-setup",
+    "topic": "node",
+    "level": "Senior",
+    "title": "Cluster Worker Auto-Restart Setup",
+    "use": "Use this pattern in primary process scripts to automatically respawn failed cluster workers without interrupting active service.",
+    "code": "const cluster = require('cluster');\nconst os = require('os');\n\nfunction initializeCluster(startWorkerServer) {\n  if (cluster.isPrimary) {\n    const cpuCount = os.cpus().length;\n    for (let i = 0; i < cpuCount; i++) {\n      cluster.fork();\n    }\n    cluster.on('exit', (worker, code, signal) => {\n      if (!worker.exitedAfterDisconnect) {\n        cluster.fork();\n      }\n    });\n  } else {\n    startWorkerServer();\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "replica-set-transient-write-execution-helper",
+    "topic": "node",
+    "level": "Senior",
+    "title": "Replica Set Transient Write Execution Helper",
+    "use": "Use when executing critical database writes in Node.js to automatically retry transient network errors or failover events during primary election.",
+    "code": "async function executeWithRetry(collection, operationFn, maxRetries = 3) {\n  let attempt = 0;\n  while (attempt < maxRetries) {\n    try {\n      return await operationFn(collection);\n    } catch (err) {\n      attempt++;\n      const isTransient = err.hasErrorLabel && err.hasErrorLabel('TransientTransactionError');\n      if (!isTransient || attempt >= maxRetries) {\n        throw err;\n      }\n      await new Promise((res) => setTimeout(res, 100 * Math.pow(2, attempt)));\n    }\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "dynamic-shard-key-index-auditor",
+    "topic": "node",
+    "level": "Senior",
+    "title": "Dynamic Shard Key Index Auditor",
+    "use": "Use during Node.js service initialization to verify and create compound indexes supporting shard keys before writing data to sharded collections.",
+    "code": "async function ensureShardIndex(db, collectionName, shardKeySpec) {\n  const collection = db.collection(collectionName);\n  const indexes = await collection.indexes();\n  const exists = indexes.some((idx) => {\n    const keys = Object.keys(idx.key);\n    const specKeys = Object.keys(shardKeySpec);\n    return specKeys.every((k, i) => keys[i] === k && idx.key[k] === shardKeySpec[k]);\n  });\n  if (!exists) {\n    await collection.createIndex(shardKeySpec, { background: true });\n  }\n  return true;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "reverse-a-singly-linked-list",
+    "topic": "dsa",
+    "level": "Beginner",
+    "title": "Reverse a Singly Linked List",
+    "use": "Use this function to reverse the direction of all pointer links in a singly linked list in linear time and constant space.",
+    "code": "function reverseLinkedList(head) {\n  let prev = null;\n  let current = head;\n  while (current !== null) {\n    let nextTemp = current.next;\n    current.next = prev;\n    prev = current;\n    current = nextTemp;\n  }\n  return prev;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "find-middle-node-of-linked-list",
+    "topic": "dsa",
+    "level": "Beginner",
+    "title": "Find Middle Node of Linked List",
+    "use": "Use this fast-and-slow pointer approach to find the middle node of a linked list in a single traversal.",
+    "code": "function findMiddle(head) {\n  let slow = head;\n  let fast = head;\n  while (fast !== null && fast.next !== null) {\n    slow = slow.next;\n    fast = fast.next.next;\n  }\n  return slow;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "sliding-window-maximum-subarray-sum-fixed-size",
+    "topic": "dsa",
+    "level": "Mid",
+    "title": "Sliding Window Maximum Subarray Sum (Fixed Size)",
+    "use": "Use this pattern to find the maximum or minimum sum of contiguous elements in an array when the window length is fixed.",
+    "code": "function maxSubarraySum(arr, k) {\n  if (arr.length < k) return null;\n  let maxSum = 0;\n  let windowSum = 0;\n  for (let i = 0; i < k; i++) {\n    windowSum += arr[i];\n  }\n  maxSum = windowSum;\n  for (let i = k; i < arr.length; i++) {\n    windowSum += arr[i] - arr[i - k];\n    if (windowSum > maxSum) maxSum = windowSum;\n  }\n  return maxSum;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "longest-substring-without-repeating-characters-variable-slid",
+    "topic": "dsa",
+    "level": "Mid",
+    "title": "Longest Substring Without Repeating Characters (Variable Sliding Window)",
+    "use": "Use this pattern when finding continuous sequences or substrings meeting dynamic unique character constraints.",
+    "code": "function lengthOfLongestSubstring(s) {\n  let left = 0;\n  let maxLength = 0;\n  const charMap = new Map();\n  for (let right = 0; right < s.length; right++) {\n    const char = s[right];\n    if (charMap.has(char) && charMap.get(char) >= left) {\n      left = charMap.get(char) + 1;\n    }\n    charMap.set(char, right);\n    maxLength = Math.max(maxLength, right - left + 1);\n  }\n  return maxLength;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "level-order-traversal-bfs-of-a-binary-tree",
+    "topic": "dsa",
+    "level": "Mid",
+    "title": "Level-Order Traversal (BFS) of a Binary Tree",
+    "use": "Use this when you need to process a tree level by level or find the shortest path in an unweighted tree structure.",
+    "code": "function levelOrder(root) {\n  if (!root) return [];\n  const result = [];\n  const queue = [root];\n  while (queue.length > 0) {\n    const levelSize = queue.length;\n    const currentLevel = [];\n    for (let i = 0; i < levelSize; i++) {\n      const node = queue.shift();\n      currentLevel.push(node.val);\n      if (node.left) queue.push(node.left);\n      if (node.right) queue.push(node.right);\n    }\n    result.push(currentLevel);\n  }\n  return result;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "max-depth-of-binary-tree-dfs",
+    "topic": "dsa",
+    "level": "Mid",
+    "title": "Max Depth of Binary Tree (DFS)",
+    "use": "Use this recursive DFS algorithm when you need to compute the maximum height or depth of a binary tree.",
+    "code": "function maxDepth(root) {\n  if (!root) {\n    return 0;\n  }\n  const leftDepth = maxDepth(root.left);\n  const rightDepth = maxDepth(root.right);\n  if (leftDepth > rightDepth) {\n    return leftDepth + 1;\n  }\n  return rightDepth + 1;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "0-1-knapsack-problem-space-optimized-1d-array",
+    "topic": "dsa",
+    "level": "Senior",
+    "title": "0/1 Knapsack Problem (Space-Optimized 1D Array)",
+    "use": "Use this pattern to find the maximum value subset under weight limits or solve subset sum constraints in O(N * W) time and O(W) space.",
+    "code": "function knapsack(weights, values, capacity) {\n  const dp = new Array(capacity + 1).fill(0);\n  for (let i = 0; i < weights.length; i++) {\n    const w = weights[i], v = values[i];\n    for (let j = capacity; j >= w; j--) {\n      dp[j] = Math.max(dp[j], dp[j - w] + v);\n    }\n  }\n  return dp[capacity];\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "longest-common-subsequence-tabulation",
+    "topic": "dsa",
+    "level": "Senior",
+    "title": "Longest Common Subsequence (Tabulation)",
+    "use": "Use this pattern to compare sequence similarity between strings or arrays in O(M * N) time and O(M * N) space.",
+    "code": "function longestCommonSubsequence(text1, text2) {\n  const m = text1.length, n = text2.length;\n  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));\n  for (let i = 1; i <= m; i++) {\n    for (let j = 1; j <= n; j++) {\n      if (text1[i - 1] === text2[j - 1]) {\n        dp[i][j] = dp[i - 1][j - 1] + 1;\n      } else {\n        dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n  return dp[m][n];\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "controlled-input-with-live-validation",
+    "topic": "react",
+    "level": "Beginner",
+    "title": "Controlled Input with Live Validation",
+    "use": "Use this component to manage a controlled text input with real-time error validation message rendering.",
+    "code": "function SimpleValidatedInput() {\n  const [text, setText] = React.useState(\"\");\n  const [error, setError] = React.useState(\"\");\n\n  const handleChange = (e) => {\n    const val = e.target.value;\n    setText(val);\n    if (val.length > 0 && val.length < 5) {\n      setError(\"Must be at least 5 characters\");\n    } else {\n      setError(\"\");\n    }\n  };\n\n  return (\n    <div>\n      <input type=\"text\" value={text} onChange={handleChange} />\n      {error && <p style={{ color: \"red\" }}>{error}</p>}\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "custom-useonclickoutside-hook",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Custom useOnClickOutside Hook",
+    "use": "Use this custom hook to close dropdowns, modals, or context menus when a user clicks outside the targeted DOM element.",
+    "code": "function useOnClickOutside(ref, handler) {\n  React.useEffect(() => {\n    const listener = (event) => {\n      if (!ref.current || ref.current.contains(event.target)) {\n        return;\n      }\n      handler(event);\n    };\n    document.addEventListener('mousedown', listener);\n    document.addEventListener('touchstart', listener);\n    return () => {\n      document.removeEventListener('mousedown', listener);\n      document.removeEventListener('touchstart', listener);\n    };\n  }, [ref, handler]);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "custom-uselocalstorage-state-hook",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Custom useLocalStorage State Hook",
+    "use": "Use this hook to sync and persist state values to window.localStorage automatically whenever state changes.",
+    "code": "function useLocalStorage(key, initialValue) {\n  const [storedValue, setStoredValue] = React.useState(() => {\n    try {\n      const item = window.localStorage.getItem(key);\n      return item ? JSON.parse(item) : initialValue;\n    } catch {\n      return initialValue;\n    }\n  });\n  const setValue = (value) => {\n    const valueToStore = value instanceof Function ? value(storedValue) : value;\n    setStoredValue(valueToStore);\n    window.localStorage.setItem(key, JSON.stringify(valueToStore));\n  };\n  return [storedValue, setValue];\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "route-based-code-splitting-with-react-router-and-suspense",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Route-based Code Splitting with React Router and Suspense",
+    "use": "Use this layout pattern at top-level navigation routes to lazily fetch page bundles and show a unified loading indicator.",
+    "code": "import React, { lazy, Suspense } from 'react';\nimport { BrowserRouter, Routes, Route } from 'react-router-dom';\n\nconst Home = lazy(() => import('./pages/Home'));\nconst Dashboard = lazy(() => import('./pages/Dashboard'));\nconst NotFound = lazy(() => import('./pages/NotFound'));\n\nexport default function AppRoutes() {\n  return (\n    <BrowserRouter>\n      <Suspense fallback={<div className=\"spinner\">Loading route...</div>}>\n        <Routes>\n          <Route path=\"/\" element={<Home />} />\n          <Route path=\"/dashboard\" element={<Dashboard />} />\n          <Route path=\"*\" element={<NotFound />} />\n        </Routes>\n      </Suspense>\n    </BrowserRouter>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "lazy-component-preloader-factory-utility",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Lazy Component Preloader Factory Utility",
+    "use": "Use this helper function to define lazy components that expose an explicit preloading function for mouse hover or focus handlers.",
+    "code": "import React, { lazy } from 'react';\n\nexport function lazyWithPreload(factory) {\n  let promise = null;\n  const load = () => {\n    if (!promise) {\n      promise = factory();\n    }\n    return promise;\n  };\n  const Component = lazy(load);\n  Component.preload = load;\n  return Component;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "streaming-server-component-with-suspense-fallback",
+    "topic": "react",
+    "level": "Senior",
+    "title": "Streaming Server Component with Suspense Fallback",
+    "use": "Use this component pattern to stream asynchronous server component data without blocking the main document response.",
+    "code": "import { Suspense } from 'react';\n\nasync function AsyncUserData({ userId }) {\n  const res = await fetch(`https://api.internal/users/${userId}`);\n  const user = await res.json();\n  return <div className=\"card\"><h3>{user.name}</h3><p>{user.email}</p></div>;\n}\n\nexport default function UserProfilePage({ userId }) {\n  return (\n    <section className=\"profile-wrapper\">\n      <h2>User Details</h2>\n      <Suspense fallback={<p>Loading user profile...</p>}>\n        <AsyncUserData userId={userId} />\n      </Suspense>\n    </section>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "client-boundary-form-with-optimistic-action-state",
+    "topic": "react",
+    "level": "Senior",
+    "title": "Client Boundary Form with Optimistic Action State",
+    "use": "Use this pattern to trigger server actions from interactive client components with immediate UI feedback.",
+    "code": "'use client';\nimport { useOptimistic, useTransition } from 'react';\n\nexport function LikeButton({ initialLikes, saveLikeAction }) {\n  const [isPending, startTransition] = useTransition();\n  const [likes, setOptimisticLikes] = useOptimistic(\n    initialLikes,\n    (current, update) => current + update\n  );\n\n  const handleLike = () => {\n    startTransition(async () => {\n      setOptimisticLikes(1);\n      await saveLikeAction();\n    });\n  };\n\n  return (\n    <button onClick={handleLike} disabled={isPending}>\n      Likes: {likes}\n    </button>\n  );\n}",
+    "origin": "gemini"
   }
 ]

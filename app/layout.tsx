@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar.js"
 import SyncProvider from '@/components/SyncProvider'
+import DailyCards from '@/components/DailyCards'
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Navbar/>
         <SyncProvider />
+        <DailyCards />
         {children}</body>
     </html>
   );

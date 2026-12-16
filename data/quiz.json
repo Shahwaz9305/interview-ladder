@@ -5227,5 +5227,1355 @@
     "correct": 2,
     "why": "Without prior sorting or indexing, every element must potentially be examined, requiring O(n) linear search time.",
     "origin": "gemini"
+  },
+  {
+    "id": "what-npm-cli-command-creates-a-new-package-json-file-interac",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What npm CLI command creates a new package.json file interactively using step-by-step prompts?",
+    "options": [
+      "npm create",
+      "npm setup",
+      "npm init",
+      "npm start"
+    ],
+    "correct": 2,
+    "why": "Running npm init prompts interactive questions to set up metadata and generates a valid package.json file.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-node-js-what-is-the-default-data-type-of-values-stored-on",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "In Node.js, what is the default data type of values stored on the process.env object?",
+    "options": [
+      "Boolean",
+      "String",
+      "Object",
+      "Number"
+    ],
+    "correct": 1,
+    "why": "Environment variables passed into Node.js processes are always read as string primitives on process.env.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-flag-is-passed-to-npm-install-to-save-a-package-into-d",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which flag is passed to npm install to save a package into devDependencies?",
+    "options": [
+      "--save-dev",
+      "--save-prod",
+      "--save-optional",
+      "--global"
+    ],
+    "correct": 0,
+    "why": "The --save-dev flag (or shortcut -D) writes the installed package into the devDependencies block in package.json.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-package-json-semantic-versioning-what-update-range-does-t",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "In package.json semantic versioning, what update range does the prefix ^1.4.0 permit during npm update?",
+    "options": [
+      "Any version update including major breaking changes",
+      "Only patch updates up to 1.4.x",
+      "Minor and patch updates up to <2.0.0",
+      "Exact version 1.4.0 only"
+    ],
+    "correct": 2,
+    "why": "The caret symbol allows automatic updates to minor versions and patch fixes while preserving the major release number.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-you-execute-an-npm-script-using-npm-run-sc",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What happens when you execute an npm script using npm run <script-name>?",
+    "options": [
+      "npm executes the shell command defined under that key in the scripts object",
+      "npm compiles the script into binary executable code",
+      "npm installs missing dependencies before running",
+      "npm launches a web browser to monitor execution"
+    ],
+    "correct": 0,
+    "why": "npm run reads the string value corresponding to the script name in package.json scripts and executes it in a subshell.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-should-package-lock-json-be-committed-to-version-control",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Why should package-lock.json be committed to version control systems like Git?",
+    "options": [
+      "It reduces the physical size of the node_modules folder",
+      "It contains secret environment variables needed for production builds",
+      "It ensures all developers install the exact same tree of sub-dependencies",
+      "It automatically runs tests before committing changes"
+    ],
+    "correct": 2,
+    "why": "Committing package-lock.json guarantees consistent dependency tree installations across all developer machines and automated builds.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-http-status-code-should-a-rest-api-return-when-a-clien",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which HTTP status code should a REST API return when a client sends invalid JSON syntax in the request body?",
+    "options": [
+      "500 Internal Server Error",
+      "400 Bad Request",
+      "422 Unprocessable Entity",
+      "406 Not Acceptable"
+    ],
+    "correct": 1,
+    "why": "The 400 Bad Request status code indicates that the server cannot process the request due to client error, such as malformed JSON request syntax.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-http-method-is-defined-as-both-safe-read-only-and-idem",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which HTTP method is defined as both safe (read-only) and idempotent according to RFC standards?",
+    "options": [
+      "PUT",
+      "GET",
+      "POST",
+      "PATCH"
+    ],
+    "correct": 1,
+    "why": "GET is both safe because it does not modify server state and idempotent because repeated identical requests produce identical results.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-http-status-code-is-most-appropriate-when-a-resource-cr",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What HTTP status code is most appropriate when a resource creation fails because an entity with the same unique identifier already exists?",
+    "options": [
+      "422 Unprocessable Entity",
+      "403 Forbidden",
+      "400 Bad Request",
+      "409 Conflict"
+    ],
+    "correct": 3,
+    "why": "The 409 Conflict status code is specifically intended for requests that conflict with the current state of the target server resource.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-rest-api-design-which-http-method-is-explicitly-intended-",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "In REST API design, which HTTP method is explicitly intended to apply partial updates to an existing resource?",
+    "options": [
+      "PUT",
+      "PATCH",
+      "UPDATE",
+      "POST"
+    ],
+    "correct": 1,
+    "why": "PATCH is designed for applying partial modifications to a resource, whereas PUT is intended to replace an existing resource representation entirely.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-purpose-of-the-http-location-response-he",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the primary purpose of the HTTP Location response header when used with a 201 Created status code?",
+    "options": [
+      "To provide the absolute or relative URI of the newly created resource",
+      "To specify the physical IP address of the server",
+      "To restrict allowed client domain origins for security",
+      "To define the content type format of the response body"
+    ],
+    "correct": 0,
+    "why": "The Location response header provides client applications with the URI to access the newly created resource following a 201 Created response.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-http-status-code-should-an-api-return-when-a-client-ex",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which HTTP status code should an API return when a client exceeds its permitted request quota within a given timeframe?",
+    "options": [
+      "504 Gateway Timeout",
+      "408 Request Timeout",
+      "429 Too Many Requests",
+      "503 Service Unavailable"
+    ],
+    "correct": 2,
+    "why": "The 429 Too Many Requests status code explicitly indicates that the client has sent too many requests in a given amount of time for rate limiting.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-default-highwatermark-value-for-a-standard-node-",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is the default highWaterMark value for a standard Node.js non-object mode Readable stream?",
+    "options": [
+      "128 KB (131072 bytes)",
+      "8 KB (8192 bytes)",
+      "64 KB (65536 bytes)",
+      "16 KB (16384 bytes)"
+    ],
+    "correct": 3,
+    "why": "Standard Node.js Readable streams default to a highWaterMark of 16 KB (16384 bytes), whereas file stream implementations default to 64 KB.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-http-content-type-header-is-required-to-transmit-file-",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Which HTTP Content-Type header is required to transmit file uploads alongside regular form parameters?",
+    "options": [
+      "application/octet-stream",
+      "application/x-www-form-urlencoded",
+      "text/plain",
+      "multipart/form-data"
+    ],
+    "correct": 3,
+    "why": "The multipart/form-data header enables HTTP requests to send distinct binary file parts separated by boundaries.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-event-is-emitted-by-a-node-js-readable-stream-when-all",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Which event is emitted by a Node.js Readable stream when all data chunks have been consumed?",
+    "options": [
+      "end",
+      "finish",
+      "close",
+      "drain"
+    ],
+    "correct": 0,
+    "why": "The 'end' event signals that there is no more data to be consumed from the Readable stream.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-a-return-value-of-false-from-stream-write-chunk-in",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What does a return value of false from stream.write(chunk) indicate in Node.js?",
+    "options": [
+      "The underlying network stream has disconnected",
+      "An unhandled error occurred in the writable stream",
+      "The stream was closed before the chunk could be written",
+      "The stream internal buffer size has met or exceeded the highWaterMark limit"
+    ],
+    "correct": 3,
+    "why": "Returning false signals backpressure, indicating the application should pause writing until the 'drain' event fires.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-type-of-node-js-stream-allows-reading-input-transformi",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Which type of Node.js stream allows reading input, transforming it inline, and passing output down a pipeline?",
+    "options": [
+      "Passthrough stream",
+      "Duplex stream",
+      "Writable stream",
+      "Transform stream"
+    ],
+    "correct": 3,
+    "why": "Transform streams are specialized Duplex streams where output is dynamically computed based on written input.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-buffer-allocunsafe-faster-than-buffer-alloc-in-node-j",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Why is Buffer.allocUnsafe() faster than Buffer.alloc() in Node.js?",
+    "options": [
+      "It allocates memory directly inside the V8 heap",
+      "It does not initialize allocated memory with zeros",
+      "It compresses memory before allocation",
+      "It bypasses JavaScript runtime engine checks"
+    ],
+    "correct": 1,
+    "why": "Buffer.allocUnsafe skips zero-filling the allocated memory block, making allocation faster but potentially exposing old memory contents.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-response-header-allows-a-web-server-to-specify-which-o",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Which response header allows a web server to specify which origins are permitted to access its resources via cross-origin requests?",
+    "options": [
+      "X-Frame-Options",
+      "Access-Control-Allow-Methods",
+      "Content-Security-Policy",
+      "Access-Control-Allow-Origin"
+    ],
+    "correct": 3,
+    "why": "The Access-Control-Allow-Origin response header indicates whether the response can be shared with requesting code from the given origin.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-a-browser-receives-access-control-allow-or",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What happens when a browser receives Access-Control-Allow-Origin: * alongside Access-Control-Allow-Credentials: true?",
+    "options": [
+      "The request succeeds only if the method is GET",
+      "The browser blocks the response due to CORS specification violation",
+      "The browser permits requests but strips credential cookies",
+      "The server memory automatically drops the session store"
+    ],
+    "correct": 1,
+    "why": "The CORS specification explicitly forbids using a wildcard '*' origin when Access-Control-Allow-Credentials is set to true.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-rate-limiting-what-is-a-primary-limitation-of-the-fixed-w",
+    "topic": "node",
+    "level": "Mid",
+    "question": "In rate limiting, what is a primary limitation of the Fixed Window Counter algorithm?",
+    "options": [
+      "Traffic bursts equal to twice the rate limit can occur across window reset boundaries",
+      "It requires storing every individual request timestamp in memory",
+      "It causes severe client-side clock synchronization failures",
+      "It cannot be implemented using Redis or distributed caches"
+    ],
+    "correct": 0,
+    "why": "Requests made at the tail end of one window and the start of the next window can result in double the permitted volume passing through in a brief timeframe.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-helmet-js-enhance-security-in-express-applications-",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does Helmet.js enhance security in Express applications by default?",
+    "options": [
+      "By implementing automatic rate limiting on all incoming routes",
+      "By sanitizing SQL and NoSQL database queries inline",
+      "By encrypting all JSON request bodies using AES-256",
+      "By setting security-focused HTTP response headers automatically"
+    ],
+    "correct": 3,
+    "why": "Helmet.js is a collection of middleware functions that set security HTTP headers to protect against common web vulnerabilities.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-function-of-the-access-control-max-age-r",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is the primary function of the Access-Control-Max-Age response header in CORS?",
+    "options": [
+      "Sets the sliding window duration for API rate limiting algorithms",
+      "Specifies how long the JSON Web Token remains valid",
+      "Configures the maximum expiration period for session cookies",
+      "Defines how many seconds the browser can cache the CORS preflight response"
+    ],
+    "correct": 3,
+    "why": "Access-Control-Max-Age tells the browser for how long the result of a preflight OPTIONS request can be cached.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-http-status-code-should-an-api-return-when-a-client-req",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What HTTP status code should an API return when a client request is blocked by rate limiting middleware?",
+    "options": [
+      "401 Unauthorized",
+      "403 Forbidden",
+      "400 Bad Request",
+      "429 Too Many Requests"
+    ],
+    "correct": 3,
+    "why": "The 429 Too Many Requests status code is specified by RFC 6585 to indicate that the client has sent too many requests in a given amount of time.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-mongoose-perform-population-under-the-hood-when-fet",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does Mongoose perform population under the hood when fetching referenced documents?",
+    "options": [
+      "It creates native foreign key constraints inside the MongoDB engine",
+      "It loads all database collections into Node.js memory and joins them",
+      "It runs a single native MongoDB $lookup aggregation command by default",
+      "It executes separate secondary queries to fetch referenced documents by ID"
+    ],
+    "correct": 3,
+    "why": "Mongoose populate fires additional query commands behind the scenes to fetch referenced IDs and merges the results in application code.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-mongoose-schema-feature-allows-referencing-a-model-wit",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Which Mongoose schema feature allows referencing a model without storing child IDs on the parent document?",
+    "options": [
+      "Discriminators",
+      "Compound Indexes",
+      "Virtual Populate",
+      "Embedded Subdocuments"
+    ],
+    "correct": 2,
+    "why": "Virtual populate connects documents dynamically using localField and foreignField mapping options.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-cursor-based-pagination-preferred-over-offset-based-s",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Why is cursor-based pagination preferred over offset-based skip() pagination for large collections?",
+    "options": [
+      "Cursor pagination allows jumping directly to any page number",
+      "skip() forces MongoDB to scan through all skipped documents, degrading performance linearly",
+      "skip() requires loading all database indexes into Node.js memory",
+      "Cursor pagination automatically caches query results across cluster processes"
+    ],
+    "correct": 1,
+    "why": "MongoDB must scan and discard all skipped documents when using skip(), causing high CPU and latency spikes on large offsets.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-using-lean-on-a-mongoose-query-that-includ",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What happens when using .lean() on a Mongoose query that includes populate()?",
+    "options": [
+      "Populated fields are returned as plain JavaScript objects without document instance methods",
+      "Population is skipped and only raw ObjectIds are returned",
+      "An error is thrown because lean() does not support populated paths",
+      "Populated documents are automatically converted into JSON string buffers"
+    ],
+    "correct": 0,
+    "why": ".lean() works with populate to yield lightweight plain objects, skipping document hydration entirely.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-option-key-in-a-mongoose-populate-config-object-specif",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Which option key in a Mongoose populate config object specifies which fields to include or exclude from the populated model?",
+    "options": [
+      "fields",
+      "filter",
+      "select",
+      "project"
+    ],
+    "correct": 2,
+    "why": "The select option inside populate defines which projection fields of the populated target schema to return.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-mongoose-populate-return-for-a-single-reference-fi",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What does Mongoose populate() return for a single reference field if the target referenced document was deleted?",
+    "options": [
+      "It throws a DocumentNotFoundError exception",
+      "It automatically deletes the parent document from MongoDB",
+      "It sets the populated property value to null",
+      "It keeps the original ObjectId string without modifying the field"
+    ],
+    "correct": 2,
+    "why": "If a referenced document no longer exists in the target collection, Mongoose assigns null to single populated references.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-phase-of-the-node-js-event-loop-executes-callbacks-sch",
+    "topic": "node",
+    "level": "Senior",
+    "question": "Which phase of the Node.js event loop executes callbacks scheduled by setImmediate()?",
+    "options": [
+      "Check phase",
+      "Poll phase",
+      "Timers phase",
+      "Pending callbacks phase"
+    ],
+    "correct": 0,
+    "why": "The Check phase occurs directly after the Poll phase and is dedicated specifically to running setImmediate() callbacks.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-an-uncaught-exception-is-thrown-inside-a-n",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What happens when an uncaught exception is thrown inside a Node.js Worker thread created via worker_threads?",
+    "options": [
+      "The entire Node.js main process immediately crashes with error code 1.",
+      "The worker thread event loop silently resets and restarts execution.",
+      "The worker thread emits an 'error' event and terminates, leaving the main process running unless unhandled.",
+      "The error is automatically caught by process.on('uncaughtException') on the main thread."
+    ],
+    "correct": 2,
+    "why": "Unhandled errors inside worker threads emit an error event on the Worker instance and terminate that specific thread without crashing the main process directly.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-mechanism-transfers-ownership-of-an-arraybuffer-betwee",
+    "topic": "node",
+    "level": "Senior",
+    "question": "Which mechanism transfers ownership of an ArrayBuffer between threads without memory copying?",
+    "options": [
+      "Buffer.allocUnsafe()",
+      "process.send()",
+      "postMessage transferList parameter",
+      "v8.serialize()"
+    ],
+    "correct": 2,
+    "why": "Including an ArrayBuffer in the transferList array passed to postMessage transfers zero-copy byte ownership directly to the receiving thread.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-does-process-nexttick-run-prior-to-promise-microtasks-in",
+    "topic": "node",
+    "level": "Senior",
+    "question": "Why does process.nextTick() run prior to Promise microtasks in Node.js?",
+    "options": [
+      "Because Promises run asynchronously on separate CPU threads.",
+      "Because process.nextTick is built into V8 while Promises are implemented in libuv.",
+      "Because Node.js manages a dedicated nextTick queue that is drained before V8 microtasks.",
+      "Because process.nextTick schedules tasks directly into the libuv thread pool."
+    ],
+    "correct": 2,
+    "why": "Node.js maintains an internal nextTick queue that takes precedence over the standard V8 Promise microtask queue at every tick boundary.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-default-cluster-connection-scheduling-algorithm-",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What is the default cluster connection scheduling algorithm in Node.js on non-Windows platforms?",
+    "options": [
+      "Kernel operating system handoff",
+      "Random process selection",
+      "Round-robin (SCHED_RR)",
+      "Least connections priority"
+    ],
+    "correct": 2,
+    "why": "Node.js defaults to SCHED_RR (round-robin) on non-Windows platforms to ensure incoming connections are distributed evenly among cluster workers.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-advantage-of-using-worker-threads-over-c",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What is the primary advantage of using Worker Threads over Cluster processes for heavy calculations?",
+    "options": [
+      "Worker threads completely bypass the Node.js event loop.",
+      "Worker threads share memory within a single process, avoiding multi-process overhead and serialization cost.",
+      "Worker threads automatically convert standard single-threaded JS into multi-threaded native assembly.",
+      "Worker threads bypass JavaScript JIT compilation."
+    ],
+    "correct": 1,
+    "why": "Worker threads run inside one OS process and can share memory using SharedArrayBuffer without the heavy footprint and IPC overhead of cluster process forks.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-writeconcern-w-majority-is-requested-durin",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What happens when writeConcern { w: \"majority\" } is requested during a write operation on a MongoDB replica set with 3 nodes?",
+    "options": [
+      "The write succeeds instantly on primary and replicates asynchronously without blocking.",
+      "The write returns only after all 3 nodes have written the operation to disk.",
+      "The write returns after being acknowledged by at least 2 replica set members.",
+      "The write fails if any single node in the replica set is offline."
+    ],
+    "correct": 2,
+    "why": "A majority of a 3-node replica set is calculated as Math.floor(3/2) + 1 = 2 nodes, requiring acknowledgement from primary and one secondary.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-shard-key-selection-strategy-is-most-susceptible-to-wr",
+    "topic": "node",
+    "level": "Senior",
+    "question": "Which shard key selection strategy is most susceptible to write hot-spotting on a single shard in a MongoDB cluster?",
+    "options": [
+      "High cardinality values with hashed sharding",
+      "Compound keys with a hashed prefix",
+      "Random UUID strings with ranged sharding",
+      "Monotonically increasing values with ranged sharding"
+    ],
+    "correct": 3,
+    "why": "Monotonically increasing keys with ranged sharding route all new inserts to the highest range chunk on a single shard.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-operational-purpose-of-a-ttl-time-to-liv",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What is the primary operational purpose of a TTL (Time-To-Live) index in MongoDB?",
+    "options": [
+      "Expire network socket connections between driver client pools and mongos processes.",
+      "Automatically delete documents from a collection after a specified duration.",
+      "Limit the maximum execution time of read operations on indexed collections.",
+      "Cache index entries in RAM for a set time window before invalidating."
+    ],
+    "correct": 1,
+    "why": "MongoDB TTL indexes remove documents automatically after a specified delay based on a date-typed field.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-occurs-during-a-mongodb-replica-set-primary-election-wh",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What occurs during a MongoDB replica set primary election when the current primary node experiences a network partition?",
+    "options": [
+      "The cluster halts operations until manual intervention restores the offline primary.",
+      "The secondary node with the lowest priority is instantly promoted to primary.",
+      "Secondaries hold an election and promote the eligible node with highest priority and up-to-date oplog.",
+      "The mongos routing layer assigns primary status to the node with lowest latency."
+    ],
+    "correct": 2,
+    "why": "Eligible secondaries initiate an election, voting for the node matching highest priority and most current oplog state.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-mongodb-sharding-architecture-what-role-does-the-mongos-p",
+    "topic": "node",
+    "level": "Senior",
+    "question": "In MongoDB sharding architecture, what role does the mongos process serve?",
+    "options": [
+      "It stores application metadata and chunk distribution states for all sharded collections.",
+      "It manages replication and failover synchronization between secondary nodes.",
+      "It acts as a query router directing client requests to the appropriate shard nodes.",
+      "It runs background garbage collection and compaction on primary node storage engines."
+    ],
+    "correct": 2,
+    "why": "The mongos process acts as a lightweight router caching cluster metadata to direct queries to specific shards.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-key-limitation-applies-to-mongodb-partial-indexes-compa",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What key limitation applies to MongoDB Partial Indexes compared to standard compound indexes?",
+    "options": [
+      "Partial indexes can only be created on primary nodes in a replica set.",
+      "Partial indexes cannot be built on string or ObjectId fields.",
+      "The query planner only uses a partial index if the query predicate fully includes the partialFilterExpression.",
+      "They do not support unique constraints across indexed partial documents."
+    ],
+    "correct": 2,
+    "why": "To prevent incomplete query output, the query optimizer ignores partial indexes unless the query predicate fully satisfies the index filter.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-operational-advantage-of-inserting-a-node-a",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is the main operational advantage of inserting a node at the head of a linked list over inserting at the start of an array?",
+    "options": [
+      "Arrays cannot store more than 100 elements",
+      "Linked list insertion requires zero memory allocation",
+      "Linked list head insertion takes O(1) time instead of O(n)",
+      "Linked list elements are stored in sorted order automatically"
+    ],
+    "correct": 2,
+    "why": "Inserting at the head of a linked list only updates references in O(1) time, while arrays must shift all existing elements in O(n) time.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-a-two-pointer-sum-problem-on-a-sorted-array-what-action-s",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "In a two-pointer sum problem on a sorted array, what action should you take if the current sum is less than the target?",
+    "options": [
+      "Move the left pointer rightward",
+      "Reset the left pointer to index 0",
+      "Move the right pointer leftward",
+      "Swap the left and right elements"
+    ],
+    "correct": 0,
+    "why": "Moving the left pointer rightward selects a larger value in a sorted array, increasing the sum toward the target.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-time-complexity-of-finding-the-middle-element-of",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is the time complexity of finding the middle element of a singly linked list using fast and slow pointers?",
+    "options": [
+      "O(n)",
+      "O(n^2)",
+      "O(1)",
+      "O(log n)"
+    ],
+    "correct": 0,
+    "why": "The fast pointer traverses the list of n nodes once, resulting in linear O(n) time complexity.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-floyd-s-cycle-detection-algorithm-what-condition-proves-t",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "In Floyd's Cycle Detection Algorithm, what condition proves that a linked list does NOT contain a cycle?",
+    "options": [
+      "The list size exceeds 100 nodes",
+      "The fast pointer reaches null or its next property is null",
+      "The slow pointer catches up to the head node",
+      "The slow pointer moves faster than the fast pointer"
+    ],
+    "correct": 1,
+    "why": "A list without a cycle ends at null, which the fast pointer will reach during traversal.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-extra-auxiliary-space-complexity-of-reversing-a-",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is the extra auxiliary space complexity of reversing a singly linked list iteratively in-place?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n^2)",
+      "O(1)"
+    ],
+    "correct": 3,
+    "why": "The iterative approach only reassigns a fixed number of pointer variables, taking O(1) auxiliary space.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-the-two-pointer-technique-optimal-for-checking-if-a-s",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "Why is the two-pointer technique optimal for checking if a string is a palindrome?",
+    "options": [
+      "It compares characters from both ends moving inward in a single pass",
+      "It automatically sorts all characters in alphabetical order",
+      "It guarantees execution in logarithmic time",
+      "It converts the string into a balanced binary tree"
+    ],
+    "correct": 0,
+    "why": "Comparing inward from both ends checks symmetry efficiently in O(n) time and O(1) extra space.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-condition-required-to-prevent-infinite-r",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the primary condition required to prevent infinite recursion in a recursive function?",
+    "options": [
+      "A memoization table",
+      "A base case",
+      "A global stack counter",
+      "A dynamic loop"
+    ],
+    "correct": 1,
+    "why": "A base case specifies the explicit termination condition that halts recursive calls and prevents call stack overflow.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-a-fixed-size-sliding-window-of-length-k-over-an-array-of-",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "In a fixed-size sliding window of length k over an array of size n, how many total valid contiguous windows are evaluated?",
+    "options": [
+      "k",
+      "n - k + 1",
+      "n - k",
+      "n + k"
+    ],
+    "correct": 1,
+    "why": "Shifting a window of length k from index 0 to index n - k yields exactly n - k + 1 subarrays.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-worst-case-auxiliary-space-complexity-of-an-un-m",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the worst-case auxiliary space complexity of an un-memoized linear recursive function with depth n?",
+    "options": [
+      "O(log n)",
+      "O(1)",
+      "O(n)",
+      "O(2^n)"
+    ],
+    "correct": 2,
+    "why": "The peak call stack space consumed by linear recursion directly corresponds to the maximum recursion depth n.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-data-structure-is-most-commonly-paired-with-sliding-wi",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Which data structure is most commonly paired with sliding window to track frequencies of characters in O(1) average time?",
+    "options": [
+      "Binary Search Tree",
+      "Stack",
+      "Queue",
+      "Hash Map or Map"
+    ],
+    "correct": 3,
+    "why": "A Hash Map or Map allows constant time lookups and updates for element frequencies as the sliding window boundaries move.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-a-variable-size-sliding-window-algorithm-seeking-a-dynami",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "In a variable-size sliding window algorithm seeking a dynamic subarray sum >= target, when is the left pointer incremented?",
+    "options": [
+      "Unconditionally during every iteration step",
+      "When the current window sum is less than target",
+      "When the current window sum is greater than or equal to target",
+      "Only when the right pointer reaches the last element"
+    ],
+    "correct": 2,
+    "why": "The left pointer advances to shrink the window and test for minimal lengths once the target sum constraint is satisfied.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-does-memoization-improve-the-time-complexity-of-overlapp",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Why does memoization improve the time complexity of overlapping recursive subproblems?",
+    "options": [
+      "It caches subproblem results to prevent duplicate calculations",
+      "It eliminates call stack overhead entirely",
+      "It converts recursive function calls into tail calls automatically",
+      "It reduces array memory allocations"
+    ],
+    "correct": 0,
+    "why": "Memoization ensures each subproblem input is evaluated only once by looking up previously saved return values in O(1) time.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-a-standard-binary-tree-with-n-nodes-what-is-the-worst-cas",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "In a standard Binary Tree with N nodes, what is the worst-case space complexity of Breadth-First Search (BFS)?",
+    "options": [
+      "O(1)",
+      "O(log N)",
+      "O(N)",
+      "O(N^2)"
+    ],
+    "correct": 2,
+    "why": "In a complete binary tree, the maximum width at the lowest level contains up to N/2 nodes, leading to an O(N) space complexity for the queue.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-tree-traversal-method-processes-nodes-in-strictly-non-",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Which tree traversal method processes nodes in strictly non-decreasing order when executed on a Binary Search Tree (BST)?",
+    "options": [
+      "In-Order Traversal",
+      "Pre-Order Traversal",
+      "Level-Order Traversal",
+      "Post-Order Traversal"
+    ],
+    "correct": 0,
+    "why": "In-Order traversal visits left subtree, current node, and right subtree, which naturally processes BST nodes in ascending sorted order.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-maximum-height-of-a-skewed-binary-search-tree-co",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the maximum height of a skewed Binary Search Tree containing N nodes?",
+    "options": [
+      "O(N log N)",
+      "O(N)",
+      "O(1)",
+      "O(log N)"
+    ],
+    "correct": 1,
+    "why": "A completely skewed binary search tree behaves like a linked list, resulting in a height of O(N).",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-queue-operation-pattern-is-used-during-breadth-first-s",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Which queue operation pattern is used during Breadth-First Search to traverse tree levels?",
+    "options": [
+      "LIFO (Last-In, First-Out)",
+      "Random Access",
+      "FIFO (First-In, First-Out)",
+      "Priority Ordering"
+    ],
+    "correct": 2,
+    "why": "BFS requires nodes to be processed in the exact order they were discovered, which is strictly managed by a FIFO queue.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-using-recursive-dfs-on-a-balanced-binary-tree-of-n-node",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "When using recursive DFS on a balanced binary tree of N nodes, what is the call stack space complexity?",
+    "options": [
+      "O(log N)",
+      "O(N log N)",
+      "O(N)",
+      "O(1)"
+    ],
+    "correct": 0,
+    "why": "The height of a balanced binary tree is log2(N), which corresponds directly to the maximum depth of the call stack.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-reason-post-order-traversal-is-preferred",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the primary reason post-order traversal is preferred for deleting all nodes in a binary tree?",
+    "options": [
+      "It visits nodes in sorted numerical order.",
+      "It visits children before their parent, preventing orphaned subtrees.",
+      "It processes the root before any subtrees.",
+      "It uses less memory than pre-order traversal."
+    ],
+    "correct": 1,
+    "why": "Post-order traversal ensures child nodes are processed and cleaned up before their parent node is safely deleted.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-fundamental-property-distinguishes-dynamic-programming-",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What fundamental property distinguishes Dynamic Programming from Greedy algorithms?",
+    "options": [
+      "Greedy algorithms require auxiliary memoization arrays, whereas DP does not.",
+      "Dynamic Programming only works on problems with non-overlapping subproblems.",
+      "Dynamic Programming checks all overlapping choices to ensure overall global optimality.",
+      "Greedy algorithms evaluate subproblem dependencies recursively before committing to choices."
+    ],
+    "correct": 2,
+    "why": "Dynamic Programming considers multiple optimal subproblems to find global optimal solutions, whereas Greedy commits locally without re-evaluating.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-time-complexity-of-solving-the-longest-common-su",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What is the time complexity of solving the Longest Common Subsequence (LCS) problem of two strings of lengths M and N using dynamic programming?",
+    "options": [
+      "O(M + N)",
+      "O(M * N)",
+      "O(M log N)",
+      "O(2^(M + N))"
+    ],
+    "correct": 1,
+    "why": "LCS builds a 2D table of size (M+1) x (N+1) where each state takes O(1) computation time, resulting in O(M * N) overall.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-space-optimizing-0-1-knapsack-tabulation-from-2d-to-a-1",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "When space-optimizing 0/1 Knapsack tabulation from 2D to a 1D array, why must the inner capacity loop run in reverse (high capacity to low capacity)?",
+    "options": [
+      "It prevents reusing the same item multiple times in a single iteration step.",
+      "It prevents stack overflow caused by recursive evaluation.",
+      "It decreases overall asymptotic time complexity from O(N*W) to O(N).",
+      "It ensures array boundary bounds are preserved during JS engine optimizations."
+    ],
+    "correct": 0,
+    "why": "Iterating backward guarantees that values from the previous item step (dp[w - weight]) are not overwritten before being evaluated.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-auxiliary-space-complexity-of-a-fully-space-opti",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What is the auxiliary space complexity of a fully space-optimized dynamic programming solution for the N-th Fibonacci number?",
+    "options": [
+      "O(N^2)",
+      "O(1)",
+      "O(N)",
+      "O(log N)"
+    ],
+    "correct": 1,
+    "why": "Only two variables are required to track previous intermediate states (prev and curr), yielding O(1) space complexity.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-are-subproblem-states-structured-and-ordered-when-solvin",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "How are subproblem states structured and ordered when solving Interval Dynamic Programming problems like Burst Balloons?",
+    "options": [
+      "Subproblems process elements exclusively from right to left using a single index pointer.",
+      "Subproblems are ordered by interval lengths, from smallest window length to largest.",
+      "Subproblems are computed using breadth-first traversal across level trees.",
+      "Subproblems are evaluated by recursive Depth-First Search without memorized keys."
+    ],
+    "correct": 1,
+    "why": "Interval DP evaluates smaller sub-intervals first (length 1, 2, ... N) so larger intervals can combine already solved sub-interval results.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-category-of-dp-state-transition-allows-item-choices-to",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "Which category of DP state transition allows item choices to be reused indefinitely within capacity constraints?",
+    "options": [
+      "0/1 Knapsack Pattern",
+      "Bitmask State Optimization Pattern",
+      "Unbounded Knapsack Pattern",
+      "Interval Matrix DP Pattern"
+    ],
+    "correct": 2,
+    "why": "Unbounded Knapsack permits infinite reuse of available choices or items per state step (e.g. Coin Change).",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-defines-a-controlled-input-component-in-react",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What defines a controlled input component in React?",
+    "options": [
+      "An input that cannot be modified by user keystrokes",
+      "An input managed exclusively through CSS rules",
+      "An input that uses HTML5 default validation",
+      "An input whose value is driven by React component state"
+    ],
+    "correct": 3,
+    "why": "Controlled inputs rely on React state as the single source of truth for their rendered values.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-event-is-typically-used-to-capture-user-text-input-upd",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "Which event is typically used to capture user text input updates in controlled React components?",
+    "options": [
+      "onHover",
+      "onSubmit",
+      "onChange",
+      "onFocus"
+    ],
+    "correct": 2,
+    "why": "The onChange event fires every time the user modifies the content of an input element.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-e-preventdefault-commonly-called-inside-a-form-s-onsu",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "Why is e.preventDefault() commonly called inside a form's onSubmit event handler in React?",
+    "options": [
+      "To prevent browser page refresh on form submission",
+      "To clear all input fields in the form",
+      "To trigger automatic component re-rendering",
+      "To disable input field focus"
+    ],
+    "correct": 0,
+    "why": "Calling e.preventDefault() stops the standard HTML browser refresh action so React can process the form via JavaScript.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-controlled-checkbox-inputs-determine-their-selected-s",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How do controlled checkbox inputs determine their selected status in React?",
+    "options": [
+      "Via the selected attribute",
+      "Via the checked attribute",
+      "Via the value attribute",
+      "Via the defaultValue attribute"
+    ],
+    "correct": 1,
+    "why": "Controlled checkboxes pass a boolean value to the checked prop rather than using the value prop.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-primary-advantage-of-controlled-inputs-over-uncont",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is a primary advantage of controlled inputs over uncontrolled inputs?",
+    "options": [
+      "They render without needing JSX syntax",
+      "They consume less memory in large applications",
+      "They bypass the need for event handler functions",
+      "They enable instant, real-time validation and input masking"
+    ],
+    "correct": 3,
+    "why": "Controlled inputs update component state on every change, enabling real-time validation and conditional UI updates.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-you-update-a-specific-field-in-a-single-multi-input-",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How can you update a specific field in a single multi-input form state object in React?",
+    "options": [
+      "By calling state.updateField(key, value)",
+      "By replacing the state with only the single updated field key",
+      "By mutating the state object directly with object assignment",
+      "By spreading previous state and overriding the target field key dynamically"
+    ],
+    "correct": 3,
+    "why": "React state should be updated immutably using object spread syntax to avoid direct state mutation.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-key-architectural-advantage-of-using-the-compound-",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is a key architectural advantage of using the Compound Components pattern in React?",
+    "options": [
+      "It replaces the need for local state inside custom hooks.",
+      "It allows flexible layout structuring while implicitly sharing state among related sub-components.",
+      "It automatically memoizes all child props using React.memo under the hood.",
+      "It guarantees that sub-components re-render faster than independent components."
+    ],
+    "correct": 1,
+    "why": "Compound components share internal state via context while letting consumers control layout and DOM placement of sub-components.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-occurs-if-a-custom-hook-attempts-to-call-another-react-",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What occurs if a custom hook attempts to call another React hook conditionally (inside an if statement)?",
+    "options": [
+      "It violates the Rules of Hooks and can cause inconsistent state alignment across re-renders.",
+      "React will trigger a silent warning only in production builds.",
+      "React will run the conditional hook only when the condition evaluates to true without error.",
+      "The hook will automatically convert into a custom Higher-Order Component."
+    ],
+    "correct": 0,
+    "why": "All React hooks must be called unconditionally at the top level to ensure hook execution order remains identical across re-renders.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-custom-hook-state-not-shared-automatically-between-mu",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why is custom hook state NOT shared automatically between multiple components calling the exact same hook?",
+    "options": [
+      "Each component instance calling a custom hook gets its own isolated state memory stack.",
+      "Custom hooks store state in global scope, but only for class components.",
+      "State is shared only when the hook returns an object instead of an array.",
+      "Custom hooks share logic and state by default unless wrapped in React.memo."
+    ],
+    "correct": 0,
+    "why": "Custom hooks share stateful logic, but every invocation creates isolated state instances for each component call.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-a-custom-hook-why-should-handler-functions-passed-to-usee",
+    "topic": "react",
+    "level": "Mid",
+    "question": "In a custom hook, why should handler functions passed to useEffect event listeners be memoized with useCallback or defined inside the effect?",
+    "options": [
+      "To allow the hook to return render props directly.",
+      "To prevent memory leaks by guaranteeing the handler isn't re-created with new references on re-renders when referenced in dependency arrays.",
+      "To force event listeners to run synchronously before DOM updates.",
+      "Because non-memoized handlers cause React to skip cleaning up event listeners."
+    ],
+    "correct": 1,
+    "why": "Unmemoized handlers in dependency arrays cause useEffect to tear down and re-subscribe event listeners unnecessarily on every render.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-problem-did-hocs-introduce-that-custom-hooks-successful",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What problem did HOCs introduce that Custom Hooks successfully eliminate?",
+    "options": [
+      "Wrapper hell and potential prop name collisions between wrapper functions.",
+      "Incompatibility with TypeScript and standard JavaScript object destructuring.",
+      "Slower DOM reflows when updating component state.",
+      "Inability to access lifecycle methods in functional components."
+    ],
+    "correct": 0,
+    "why": "HOCs add unnecessary nested component wrappers (wrapper hell) and risk overwriting identical prop names passed to wrapped components.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-purpose-of-the-render-props-pattern-in-r",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the primary purpose of the Render Props pattern in React?",
+    "options": [
+      "To force a component to re-render without modifying internal state or props.",
+      "To automatically wrap components with Context Providers at render time.",
+      "To pass state and behavioral logic down to child components via a prop whose value is a function.",
+      "To dynamically render CSS styles using inline JavaScript functions."
+    ],
+    "correct": 2,
+    "why": "The render prop pattern delegates visual rendering to a callback function while sharing reusable state logic from the parent.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-type-of-argument-must-be-passed-into-react-lazy",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What type of argument must be passed into React.lazy()?",
+    "options": [
+      "An object containing component fallback props",
+      "A plain string representing the file path of the module",
+      "A function returning a Promise that resolves to a module with a default export",
+      "A functional component definition with prop types"
+    ],
+    "correct": 2,
+    "why": "React.lazy requires a factory function executing dynamic import() which returns a Promise resolving to a module with a default React component.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-occurs-when-a-react-lazy-component-suspends-without-a-r",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What occurs when a React.lazy component suspends without a React.Suspense parent boundary?",
+    "options": [
+      "The lazy component converts to a synchronous component automatically",
+      "React renders a blank div until the promise finishes resolving",
+      "React throws a unhandled runtime render exception",
+      "The browser halts JavaScript execution entirely"
+    ],
+    "correct": 2,
+    "why": "If no Suspense boundary exists higher in the tree when a lazy component suspends, React raises an uncaught exception.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-must-component-modules-be-exported-to-work-directly-with",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How must component modules be exported to work directly with standard React.lazy syntax?",
+    "options": [
+      "Using named export (export const MyComponent)",
+      "Using default export (export default MyComponent)",
+      "Exporting via CommonJS module.exports",
+      "Wrapping exports in React.memo directly"
+    ],
+    "correct": 1,
+    "why": "React.lazy requires the promise returned by dynamic import() to resolve to an object containing a .default property.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-architectural-benefit-of-route-based-cod",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the primary architectural benefit of route-based code splitting?",
+    "options": [
+      "It enforces server-side rendering for every route automatically",
+      "It reduces initial JavaScript payload size downloaded by the browser",
+      "It prevents all re-renders across child route components",
+      "It eliminates client-side routing state entirely"
+    ],
+    "correct": 1,
+    "why": "Splitting code by route ensures users download only the code necessary for the initial page view.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-react-component-structure-is-required-to-catch-dynamic",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Which React component structure is required to catch dynamic import network failures?",
+    "options": [
+      "React.Fragment container",
+      "useTransition hook handler",
+      "React Error Boundary component",
+      "React.Suspense fallback UI"
+    ],
+    "correct": 1,
+    "why": "Suspense handles pending asynchronous promises, but network errors during dynamic chunk loading must be caught by an Error Boundary.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-starttransition-enhance-user-experience-during-dyna",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does startTransition enhance user experience during dynamic React Router navigations?",
+    "options": [
+      "It cancels all pending dynamic import HTTP requests automatically",
+      "It converts client-side dynamic imports into synchronous imports",
+      "It bypasses the need for React.lazy wrapper functions",
+      "It maintains the current view UI visible while the next route chunk loads"
+    ],
+    "correct": 3,
+    "why": "Wrapping route state updates in startTransition delays unmounting the current screen until the next lazy route component resolves.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-primary-boundary-function-does-the-use-client-directive",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What primary boundary function does the 'use client' directive perform in React Server Components?",
+    "options": [
+      "It designates the entry point boundary between server-only code and modules included in the client JavaScript bundle.",
+      "It converts child components back into asynchronous server components automatically.",
+      "It disables React hydration completely for all downstream DOM elements.",
+      "It forces the component to render strictly on the client side without emitting initial HTML on the server."
+    ],
+    "correct": 0,
+    "why": "The 'use client' directive creates an explicit boundary indicating that the module and its imports must be packaged into the client bundle.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-can-t-function-references-like-custom-event-handlers-be-",
+    "topic": "react",
+    "level": "Senior",
+    "question": "Why can't function references like custom event handlers be passed directly as props from a Server Component to a Client Component?",
+    "options": [
+      "Server Components render in Web Workers where functions are sandboxed.",
+      "Function values cannot be serialized into the JSON-like RSC network stream protocol.",
+      "Client components automatically overwrite all prop functions with empty wrappers.",
+      "Browser event handlers are obsolete in React Server Component architectures."
+    ],
+    "correct": 1,
+    "why": "Data passing across the server-client network boundary must be serializable, which excludes JS functions.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-streaming-ssr-with-suspense-lower-the-time-to-first",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How does Streaming SSR with Suspense lower the Time to First Byte (TTFB) of a page?",
+    "options": [
+      "By executing client-side state hooks directly inside Node.js streams.",
+      "By streaming the initial document shell immediately without waiting for slow asynchronous backend requests.",
+      "By compiling all React components into raw web assembly binaries on the server.",
+      "By waiting for all database queries to complete before sending the first byte."
+    ],
+    "correct": 1,
+    "why": "Streaming SSR transmits initial HTML instantly while slow asynchronous data chunks resolve and stream later over the open HTTP connection.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-client-bundle-benefit-is-achieved-when-importing-large-",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What client bundle benefit is achieved when importing large third-party utility libraries strictly inside React Server Components?",
+    "options": [
+      "The library code remains entirely on the server, adding zero bytes to the client JavaScript bundle.",
+      "The library code is transpiled to WebGL directives on the browser.",
+      "The library executes faster by sharing CPU cores between client and server.",
+      "The library is automatically split into micro-bundles cached inside browser IndexedDB."
+    ],
+    "correct": 0,
+    "why": "Server Components run exclusively on the server, meaning imported libraries are executed server-side and omitted from the client bundle.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-react-18-selective-hydration-respond-when-a-user-cl",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How does React 18 Selective Hydration respond when a user clicks on an unhydrated component rendered via a Suspense boundary?",
+    "options": [
+      "React discards the user click event and displays an error boundary.",
+      "React prioritizes the hydration of the clicked component before hydrating non-interactive components.",
+      "React defers hydration until the browser main thread remains completely idle for 5 seconds.",
+      "React triggers a full page reload from the server."
+    ],
+    "correct": 1,
+    "why": "Selective hydration captures user interactions on unhydrated markup and elevates that boundary's hydration priority in the execution queue.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-a-client-component-attempts-to-render-an-imp",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What happens if a Client Component attempts to render an imported Server Component directly as a child component inside its own file?",
+    "options": [
+      "React throws a runtime exception and breaks the entire component tree.",
+      "The Server Component renders on the server only during static build time.",
+      "The Server Component is automatically converted into a Client Component and bundled for the client.",
+      "The application fails to compile due to missing DOM window access."
+    ],
+    "correct": 2,
+    "why": "Importing a module directly inside a 'use client' file implicitly pulls that file into the client bundle, treating it as a Client Component.",
+    "origin": "gemini"
   }
 ]

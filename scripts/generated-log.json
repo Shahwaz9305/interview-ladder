@@ -27,5 +27,20 @@
   "revise|node": true,
   "revise|dsa": true,
   "javascript|Mid|Prototypes and classes": true,
-  "dsa|Mid|Sorting and searching algorithms": true
+  "dsa|Mid|Sorting and searching algorithms": true,
+  "node|Beginner|npm, package.json and environment variables": true,
+  "node|Beginner|REST API design and HTTP status codes": true,
+  "node|Mid|File uploads, streams and buffers": true,
+  "node|Mid|Rate limiting, CORS and API security": true,
+  "node|Mid|Mongoose relations, populate and pagination": true,
+  "node|Senior|Worker threads, clustering and the Node event loop": true,
+  "node|Senior|MongoDB replication, sharding and index strategy": true,
+  "dsa|Beginner|Linked lists and the two-pointer technique": true,
+  "dsa|Mid|Recursion and sliding window": true,
+  "dsa|Mid|Trees, BFS and DFS": true,
+  "dsa|Senior|Dynamic programming patterns": true,
+  "react|Beginner|Forms, controlled inputs and validation": true,
+  "react|Mid|Custom hooks and component patterns": true,
+  "react|Mid|Routing, code splitting and lazy loading": true,
+  "react|Senior|Server components and rendering strategies": true
 }

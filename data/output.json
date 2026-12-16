@@ -997,5 +997,605 @@
     "why": "A reverse-sorted list of length 4 requires 1 + 2 + 3 = 6 element shifts during insertion sort.",
     "verified": true,
     "origin": "gemini"
+  },
+  {
+    "id": "const-processenv-port-4000-node-env-production-e4aa2ccb",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "const processEnv = { PORT: '4000', NODE_ENV: 'production' };\nconst port = Number(processEnv.PORT) || 3000;\nconst isDev = processEnv.NODE_ENV === 'development';\nconsole.log(port);\nconsole.log(isDev);",
+    "answer": "4000\nfalse",
+    "why": "The string '4000' is converted to the number 4000 by Number(). The NODE_ENV value is 'production', which makes the equality comparison for 'development' evaluate to false.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-parsesemver-verstring-5b61aeab",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function parseSemver(verString) {\n  const clean = verString.replace(/[^0-9.]/g, '');\n  const parts = clean.split('.').map(Number);\n  return parts;\n}\nconst [major, minor, patch] = parseSemver('^2.14.3');\nconsole.log(major);\nconsole.log(minor);\nconsole.log(patch);",
+    "answer": "2\n14\n3",
+    "why": "The regular expression strips the caret symbol, leaving '2.14.3'. Splitting by dot and mapping to numbers produces array values 2, 14, and 3.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-mergescripts-defaultscripts-customscripts-954c252d",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function mergeScripts(defaultScripts, customScripts) {\n  return { ...defaultScripts, ...customScripts };\n}\nconst defaults = { start: 'node server.js', test: 'echo \"No test\"' };\nconst custom = { test: 'jest', build: 'tsc' };\nconst finalScripts = mergeScripts(defaults, custom);\nconsole.log(finalScripts.start);\nconsole.log(finalScripts.test);\nconsole.log(finalScripts.build);",
+    "answer": "node server.js\njest\ntsc",
+    "why": "The object spread operator combines both script objects, where properties in custom override properties with matching names in defaults.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-checkdependency-pkg-depname-e33a9fd6",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function checkDependency(pkg, depName) {\n  const deps = pkg.dependencies || {};\n  const devDeps = pkg.devDependencies || {};\n  if (deps[depName]) return 'prod';\n  if (devDeps[depName]) return 'dev';\n  return 'none';\n}\nconst pkg = {\n  dependencies: { express: '^4.18.0' },\n  devDependencies: { nodemon: '^2.0.0' }\n};\nconsole.log(checkDependency(pkg, 'express'));\nconsole.log(checkDependency(pkg, 'nodemon'));\nconsole.log(checkDependency(pkg, 'jest'));",
+    "answer": "prod\ndev\nnone",
+    "why": "express is found inside the dependencies object returning 'prod', nodemon is inside devDependencies returning 'dev', and jest is in neither returning 'none'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-getstatuscategory-code-bf89000c",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function getStatusCategory(code) {\n  if (code >= 200 && code < 300) return '2xx Success';\n  if (code >= 300 && code < 400) return '3xx Redirection';\n  if (code >= 400 && code < 500) return '4xx Client Error';\n  if (code >= 500 && code < 600) return '5xx Server Error';\n  return 'Unknown Status';\n}\n\nconsole.log(getStatusCategory(201));\nconsole.log(getStatusCategory(404));\nconsole.log(getStatusCategory(503));",
+    "answer": "2xx Success\n4xx Client Error\n5xx Server Error",
+    "why": "The function checks the numeric range of standard HTTP status codes and prints the corresponding high-level HTTP status code category string.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-ismethodidempotent-method-f673ca1e",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function isMethodIdempotent(method) {\n  const idempotentMethods = ['GET', 'HEAD', 'PUT', 'DELETE', 'OPTIONS'];\n  return idempotentMethods.includes(method.toUpperCase());\n}\n\nconsole.log(isMethodIdempotent('GET'));\nconsole.log(isMethodIdempotent('POST'));\nconsole.log(isMethodIdempotent('PUT'));\nconsole.log(isMethodIdempotent('DELETE'));",
+    "answer": "true\nfalse\ntrue\ntrue",
+    "why": "HTTP GET, PUT, and DELETE methods are defined as idempotent in HTTP specifications, whereas POST is non-idempotent because duplicate executions create new resources.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-buildrestpath-resource-id-subresource-2f4f70f9",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function buildRestPath(resource, id, subResource) {\n  let path = '/' + resource;\n  if (id !== undefined && id !== null) path += '/' + id;\n  if (subResource) path += '/' + subResource;\n  return path;\n}\n\nconsole.log(buildRestPath('users'));\nconsole.log(buildRestPath('users', 42));\nconsole.log(buildRestPath('users', 42, 'orders'));",
+    "answer": "/users\n/users/42\n/users/42/orders",
+    "why": "RESTful URL paths follow hierarchical resource modeling, conditionally appending resource identifiers and sub-resource collection names.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-maperrortostatuscode-errortype-6e66748c",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function mapErrorToStatusCode(errorType) {\n  const statusMap = {\n    ValidationError: 400,\n    AuthenticationError: 401,\n    ForbiddenError: 403,\n    NotFoundError: 404,\n    ConflictError: 409\n  };\n  return statusMap[errorType] || 500;\n}\n\nconsole.log(mapErrorToStatusCode('ValidationError'));\nconsole.log(mapErrorToStatusCode('NotFoundError'));\nconsole.log(mapErrorToStatusCode('DatabaseConnectionError'));",
+    "answer": "400\n404\n500",
+    "why": "Known error types map directly to their designated 4xx client status codes, while unrecognized application errors default to 500 Internal Server Error.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatebufferconcat-23ed38fd",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function simulateBufferConcat() {\n  const b1 = Array.from(\"Node\");\n  const b2 = Array.from(\"JS\");\n  const merged = b1.concat(b2);\n  console.log(merged.length);\n  console.log(merged.join(\"\"));\n}\nsimulateBufferConcat();",
+    "answer": "6\nNodeJS",
+    "why": "Combining the character arrays yields a single array of 6 characters. Merging and joining them outputs length 6 followed by 'NodeJS'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatestreamflow-chunks-highwatermark-960c5cf0",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function simulateStreamFlow(chunks, highWaterMark) {\n  let bufferSize = 0;\n  for (const chunkLen of chunks) {\n    bufferSize += chunkLen;\n    const canPush = bufferSize < highWaterMark;\n    console.log(canPush ? \"FLOW\" : \"PAUSE\");\n    if (!canPush) {\n      bufferSize = 0;\n    }\n  }\n}\nsimulateStreamFlow([10, 20, 30, 15], 25);",
+    "answer": "FLOW\nPAUSE\nPAUSE\nFLOW",
+    "why": "Chunk 10 (size 10 < 25) outputs FLOW. Chunk 20 makes size 30 (>= 25), triggering PAUSE and resetting buffer to 0. Chunk 30 (size 30 >= 25) triggers PAUSE and resets buffer to 0. Chunk 15 (size 15 < 25) outputs FLOW.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-checkbytelengths-str-33e5952e",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function checkByteLengths(str) {\n  let byteCount = 0;\n  for (let i = 0; i < str.length; i++) {\n    const code = str.charCodeAt(i);\n    if (code <= 0x7f) byteCount += 1;\n    else if (code <= 0x7ff) byteCount += 2;\n    else byteCount += 3;\n  }\n  console.log(str.length);\n  console.log(byteCount);\n}\ncheckByteLengths(\"Hi!⚡\");",
+    "answer": "4\n6",
+    "why": "The string has 4 UTF-16 code units. The ASCII characters ('H', 'i', '!') take 1 byte each, while '⚡' (code 0x26A1) requires 3 bytes in UTF-8, resulting in 6 total bytes.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-processstreamchunks-chunks-035b6b2b",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function processStreamChunks(chunks) {\n  const result = chunks\n    .map(c => c.trim())\n    .filter(c => c.length > 0)\n    .reduce((acc, curr) => acc + \"_\" + curr, \"START\");\n  console.log(result);\n}\nprocessStreamChunks([\"  chunk1 \", \"\", \"chunk2\", \"  chunk3 \"]);",
+    "answer": "START_chunk1_chunk2_chunk3",
+    "why": "Trimming removes surrounding spaces, and filtering removes the empty string. Reducing concatenates the remaining non-empty chunks with underscores starting from 'START'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-isoriginallowed-origin-allowedlist-02e91b3e",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function isOriginAllowed(origin, allowedList) {\n  return allowedList.some(rule => {\n    if (rule === '*') return true;\n    if (rule === origin) return true;\n    if (rule.startsWith('*.')) {\n      const suffix = rule.slice(1);\n      return origin.endsWith(suffix);\n    }\n    return false;\n  });\n}\nconsole.log(isOriginAllowed('https://app.site.com', ['https://site.com', '*.site.com']));\nconsole.log(isOriginAllowed('http://evil.com', ['https://site.com']));\nconsole.log(isOriginAllowed('https://site.com', ['*.site.com']));",
+    "answer": "true\nfalse\nfalse",
+    "why": "The first call matches '*.site.com' because 'https://app.site.com' ends with '.site.com'. The second call fails because 'http://evil.com' is not in the allowed list, and the third fails because 'https://site.com' does not end with '.site.com'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-evaluateratelimit-requestcounts-maxlimit-252e1809",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function evaluateRateLimit(requestCounts, maxLimit) {\n  const clients = Object.keys(requestCounts);\n  for (let i = 0; i < clients.length; i++) {\n    const client = clients[i];\n    const count = requestCounts[client];\n    const status = count > maxLimit ? 429 : 200;\n    const remaining = Math.max(0, maxLimit - count);\n    console.log(client + ':' + status + ':' + remaining);\n  }\n}\nevaluateRateLimit({ '192.168.1.1': 3, '192.168.1.2': 7, '192.168.1.3': 5 }, 5);",
+    "answer": "192.168.1.1:200:2\n192.168.1.2:429:0\n192.168.1.3:200:0",
+    "why": "Clients with request counts under or equal to the maxLimit (5) receive a 200 status with their remaining quota calculated. Clients exceeding maxLimit get a 429 status with 0 remaining.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-sanitizequery-input-e7981868",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function sanitizeQuery(input) {\n  if (typeof input !== 'object' || input === null) {\n    return input;\n  }\n  const clean = Array.isArray(input) ? [] : {};\n  for (const key in input) {\n    if (key.startsWith('$')) {\n      continue;\n    }\n    clean[key] = sanitizeQuery(input[key]);\n  }\n  return clean;\n}\nconst payload = { username: 'admin', password: { '$ne': '' }, age: { '$gt': 18, value: 25 } };\nconsole.log(JSON.stringify(sanitizeQuery(payload)));",
+    "answer": "{\"username\":\"admin\",\"password\":{},\"age\":{\"value\":25}}",
+    "why": "The function recursively iterates over the object properties and skips any key starting with '$', removing '$ne' and '$gt' operators from the sanitized result object.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-processbucket-tokens-capacity-refillrate-elapsedsec-7461913b",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function processBucket(tokens, capacity, refillRate, elapsedSeconds, requestedTokens) {\n  const refilled = Math.min(capacity, tokens + elapsedSeconds * refillRate);\n  if (refilled >= requestedTokens) {\n    const remaining = refilled - requestedTokens;\n    console.log('ALLOWED:' + remaining);\n  } else {\n    console.log('DENIED:' + refilled);\n  }\n}\nprocessBucket(2, 10, 2, 3, 5);\nprocessBucket(1, 5, 1, 1, 4);",
+    "answer": "ALLOWED:3\nDENIED:2",
+    "why": "In the first call, 2 starting tokens + (3s * 2 tokens/s) = 8 tokens, allowing 5 tokens requested with 3 left. In the second call, 1 starting token + (1s * 1 token/s) = 2 tokens, which is less than 4 requested.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-posts-97074ef7",
+    "topic": "node",
+    "level": "Mid",
+    "code": "const posts = [\n  { id: 1, title: 'Post A', authorId: 10 },\n  { id: 2, title: 'Post B', authorId: 20 },\n  { id: 3, title: 'Post C', authorId: 10 }\n];\nconst users = { 10: { name: 'Alice' }, 20: { name: 'Bob' } };\nconst populated = posts.map(p => ({ ...p, author: users[p.authorId] }));\nconsole.log(populated[0].author.name);\nconsole.log(populated[1].author.name);\nconsole.log(populated[2].author.name);",
+    "answer": "Alice\nBob\nAlice",
+    "why": "The code manually mimics Mongoose populate by looking up author IDs in a lookup table and attaching user object references before printing names.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-getpaginationparams-page-limit-83796b26",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function getPaginationParams(page, limit) {\n  const safePage = Math.max(1, page);\n  const safeLimit = Math.max(1, limit);\n  const skip = (safePage - 1) * safeLimit;\n  return { skip, limit: safeLimit };\n}\nconst p1 = getPaginationParams(1, 20);\nconst p2 = getPaginationParams(3, 10);\nconst p3 = getPaginationParams(0, 15);\nconsole.log(p1.skip);\nconsole.log(p2.skip);\nconsole.log(p3.skip);",
+    "answer": "0\n20\n0",
+    "why": "Page 1 yields skip 0, page 3 calculates skip as (3 - 1) * 10 = 20, and invalid page 0 defaults to page 1 which also yields skip 0.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-processcursorresults-items-limit-0fa0e1ee",
+    "topic": "node",
+    "level": "Mid",
+    "code": "function processCursorResults(items, limit) {\n  const hasNext = items.length > limit;\n  const data = hasNext ? items.slice(0, limit) : items;\n  console.log(hasNext ? 1 : 0);\n  console.log(data.length);\n  console.log(data[data.length - 1]);\n}\nprocessCursorResults([101, 102, 103, 104, 105], 4);",
+    "answer": "1\n4\n104",
+    "why": "Fetching 5 items for a limit of 4 confirms a next page exists (1), trims the data array to 4 elements, and outputs the cursor ID of the last item in the page (104).",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-order-127ee1b0",
+    "topic": "node",
+    "level": "Mid",
+    "code": "const order = {\n  id: 'ORD-1',\n  customer: {\n    name: 'Charlie',\n    address: { city: 'Austin' }\n  }\n};\nfunction getNestedValue(obj, path) {\n  return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : null), obj);\n}\nconsole.log(getNestedValue(order, 'customer.name'));\nconsole.log(getNestedValue(order, 'customer.address.city'));\nconsole.log(getNestedValue(order, 'customer.phone'));",
+    "answer": "Charlie\nAustin\nnull",
+    "why": "The function splits dot-notation paths and traverses the object properties, printing existing nested string values or null when a field does not exist.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-runexecutionorder-82064ea7",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function runExecutionOrder() {\n  console.log('1');\n  Promise.resolve().then(() => {\n    console.log('3');\n    Promise.resolve().then(() => {\n      console.log('5');\n    });\n  });\n  Promise.resolve().then(() => {\n    console.log('4');\n  });\n  console.log('2');\n}\nrunExecutionOrder();",
+    "answer": "1\n2\n3\n4\n5",
+    "why": "Synchronous logs run first (1 then 2). The microtask queue processes the first resolved Promise callback (3, queuing 5) followed by the second resolved Promise callback (4), and lastly the newly queued microtask (5).",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-processtaskqueues-d1b0278a",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function processTaskQueues() {\n  const nextTickQueue = ['nt1', 'nt2'];\n  const microtaskQueue = ['p1'];\n  const timerQueue = ['t1'];\n  const output = [];\n\n  while (nextTickQueue.length > 0) {\n    output.push(nextTickQueue.shift());\n  }\n  while (microtaskQueue.length > 0) {\n    output.push(microtaskQueue.shift());\n  }\n  while (timerQueue.length > 0) {\n    output.push(timerQueue.shift());\n  }\n  output.forEach(item => console.log(item));\n}\nprocessTaskQueues();",
+    "answer": "nt1\nnt2\np1\nt1",
+    "why": "In Node.js, nextTick callbacks are processed completely before V8 Promise microtasks, which are in turn drained before macro task timer callbacks.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-runorder-84c770cd",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function runOrder() {\n  Promise.resolve().then(() => {\n    console.log('A');\n  }).then(() => {\n    console.log('B');\n  });\n\n  Promise.resolve().then(() => {\n    console.log('C');\n  }).then(() => {\n    console.log('D');\n  });\n}\nrunOrder();",
+    "answer": "A\nC\nB\nD",
+    "why": "The first `.then()` callbacks (A and C) are registered synchronously and run in the first microtask turn. Their returned promises trigger the second set of `.then()` callbacks (B and D) to run in the next microtask turn.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatesharedbuffer-5e6791c7",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function simulateSharedBuffer() {\n  const buffer = new ArrayBuffer(16);\n  const view32 = new Int32Array(buffer);\n  \n  view32[0] = 10;\n  view32[1] = 20;\n\n  const view8 = new Uint8Array(buffer);\n  view8[0] = 5;\n\n  console.log(view32[0]);\n  console.log(view32[1]);\n}\nsimulateSharedBuffer();",
+    "answer": "5\n20",
+    "why": "Uint8Array and Int32Array share the underlying ArrayBuffer memory space; modifying byte index 0 via view8 changes the lowest byte of the 32-bit integer at view32[0] from 10 to 5 on little-endian architectures.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-getprimarycandidate-nodes-8e545a0f",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function getPrimaryCandidate(nodes) {\n  return nodes\n    .filter(n => n.healthy && n.priority > 0)\n    .sort((a, b) => b.priority - a.priority || b.oplogTime - a.oplogTime)[0].id;\n}\nconst nodes = [\n  { id: 'node1', healthy: true, priority: 1, oplogTime: 100 },\n  { id: 'node2', healthy: true, priority: 2, oplogTime: 95 },\n  { id: 'node3', healthy: false, priority: 5, oplogTime: 100 }\n];\nconsole.log(getPrimaryCandidate(nodes));",
+    "answer": "node2",
+    "why": "Node3 is filtered out due to being unhealthy. Node2 has a higher priority (2) than Node1 (1), making Node2 the winning candidate for election.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-matchesesr-indexkeys-querykeys-sortkeys-rangekeys-852a0425",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function matchesESR(indexKeys, queryKeys, sortKeys, rangeKeys) {\n  let idx = 0;\n  for (const key of queryKeys) {\n    if (indexKeys[idx] !== key) return false;\n    idx++;\n  }\n  for (const key of sortKeys) {\n    if (indexKeys[idx] !== key) return false;\n    idx++;\n  }\n  for (const key of rangeKeys) {\n    if (indexKeys[idx] !== key) return false;\n    idx++;\n  }\n  return true;\n}\nconst index = ['status', 'createdAt', 'amount'];\nconsole.log(matchesESR(index, ['status'], ['createdAt'], ['amount']));\nconsole.log(matchesESR(index, ['status'], ['amount'], ['createdAt']));",
+    "answer": "true\nfalse",
+    "why": "The first call follows the strict Equality -> Sort -> Range rule matching the index order. The second call fails because range field amount appears before sort field createdAt.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-calculatemigration-shards-64be7baf",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function calculateMigration(shards) {\n  const totalChunks = Object.values(shards).reduce((a, b) => a + b, 0);\n  const target = Math.floor(totalChunks / Object.keys(shards).length);\n  const moves = [];\n  for (const [shard, count] of Object.entries(shards)) {\n    if (count > target) {\n      moves.push(`${shard}:${count - target}`);\n    }\n  }\n  return moves.join(',');\n}\nconst clusterState = { shardA: 15, shardB: 5, shardC: 10 };\nconsole.log(calculateMigration(clusterState));",
+    "answer": "shardA:5",
+    "why": "Total chunks (30) divided by 3 shards yields a target of 10 chunks per shard. ShardA currently holds 15 chunks, so 5 chunks need to be migrated away.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-canuseindexprefix-indexfields-queryfields-fb58fe94",
+    "topic": "node",
+    "level": "Senior",
+    "code": "function canUseIndexPrefix(indexFields, queryFields) {\n  for (let i = 0; i < queryFields.length; i++) {\n    if (indexFields[i] !== queryFields[i]) return false;\n  }\n  return true;\n}\nconst compoundIndex = ['zipcode', 'status', 'age'];\nconsole.log(canUseIndexPrefix(compoundIndex, ['zipcode', 'status']));\nconsole.log(canUseIndexPrefix(compoundIndex, ['status', 'age']));",
+    "answer": "true\nfalse",
+    "why": "Queries must match a left-prefix of a compound index. ['zipcode', 'status'] matches the prefix, whereas ['status', 'age'] omits the leading field zipcode.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-node-e4c6f0e3",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "class Node {\n  constructor(val) {\n    this.val = val;\n    this.next = null;\n  }\n}\nlet n1 = new Node(1);\nlet n2 = new Node(2);\nlet n3 = new Node(3);\nn1.next = n2;\nn2.next = n3;\nlet curr = n1;\nwhile (curr) {\n  console.log(curr.val);\n  curr = curr.next;\n}",
+    "answer": "1\n2\n3",
+    "why": "The loop starts at the head node n1 and prints each node's value as it traverses the next pointers until reaching null.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-nums-1-2-4-7-11-a90b2a5e",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "let nums = [1, 2, 4, 7, 11];\nlet target = 9;\nlet left = 0, right = nums.length - 1;\nwhile (left < right) {\n  let sum = nums[left] + nums[right];\n  if (sum === target) {\n    console.log(nums[left]);\n    console.log(nums[right]);\n    break;\n  } else if (sum < target) {\n    left++;\n  } else {\n    right--;\n  }\n}",
+    "answer": "2\n7",
+    "why": "The two pointers narrow down the sorted array until they find the values 2 and 7 whose sum equals target 9.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-node-7c8851a0",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "class Node {\n  constructor(val) {\n    this.val = val;\n    this.next = null;\n  }\n}\nlet head = new Node(10);\nhead.next = new Node(20);\nhead.next.next = new Node(30);\nhead.next.next.next = new Node(40);\nlet slow = head, fast = head;\nwhile (fast && fast.next) {\n  slow = slow.next;\n  fast = fast.next.next;\n}\nconsole.log(slow.val);",
+    "answer": "30",
+    "why": "When fast reaches the end after two steps (from 10 -> 30 -> null), slow has advanced two single steps (10 -> 20 -> 30).",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-arr-0-1-0-3-12-e33a368d",
+    "topic": "dsa",
+    "level": "Beginner",
+    "code": "let arr = [0, 1, 0, 3, 12];\nlet insertPos = 0;\nfor (let i = 0; i < arr.length; i++) {\n  if (arr[i] !== 0) {\n    let temp = arr[insertPos];\n    arr[insertPos] = arr[i];\n    arr[i] = temp;\n    insertPos++;\n  }\n}\nconsole.log(arr[0]);\nconsole.log(arr[1]);\nconsole.log(arr[2]);",
+    "answer": "1\n3\n12",
+    "why": "The two pointers swap non-zero numbers forward in-place, placing 1, 3, and 12 into the first three array slots.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-recursivesum-n-71ca4069",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "function recursiveSum(n) {\n  if (n <= 0) return 0;\n  return n + recursiveSum(n - 2);\n}\nconsole.log(recursiveSum(5));\nconsole.log(recursiveSum(6));",
+    "answer": "9\n12",
+    "why": "recursiveSum(5) evaluates to 5 + 3 + 1 + 0 = 9, while recursiveSum(6) evaluates to 6 + 4 + 2 + 0 = 12.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-minsubarraylen-target-nums-5abdb751",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "function minSubArrayLen(target, nums) {\n  let left = 0, sum = 0, minLen = Infinity;\n  for (let right = 0; right < nums.length; right++) {\n    sum += nums[right];\n    while (sum >= target) {\n      minLen = Math.min(minLen, right - left + 1);\n      sum -= nums[left++];\n    }\n  }\n  return minLen === Infinity ? 0 : minLen;\n}\nconsole.log(minSubArrayLen(7, [2, 3, 1, 2, 4, 3]));",
+    "answer": "2",
+    "why": "The variable sliding window identifies the contiguous subarray [4, 3] at the end of the array, which sums to 7 with a minimum length of 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-printpattern-n-d4e1c8bc",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "function printPattern(n) {\n  if (n <= 0) {\n    console.log(n);\n    return;\n  }\n  console.log(n);\n  printPattern(n - 3);\n  console.log(n);\n}\nprintPattern(7);",
+    "answer": "7\n4\n1\n-2\n1\n4\n7",
+    "why": "The function logs values top-down before recursive calls down to -2, then logs the same values bottom-up as stack frames unwind.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-maxvowels-s-k-35a0eef3",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "function maxVowels(s, k) {\n  const vowels = new Set(['a', 'e', 'i', 'o', 'u']);\n  let count = 0;\n  for (let i = 0; i < k; i++) {\n    if (vowels.has(s[i])) count++;\n  }\n  let maxCount = count;\n  for (let i = k; i < s.length; i++) {\n    if (vowels.has(s[i])) count++;\n    if (vowels.has(s[i - k])) count--;\n    if (count > maxCount) maxCount = count;\n  }\n  console.log(maxCount);\n}\nmaxVowels(\"leetcode\", 3);",
+    "answer": "2",
+    "why": "A fixed window of size 3 slides over 'leetcode', finding a maximum of 2 vowels in windows like 'lee', 'eet', or 'eco'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-treenode-8e2c4e23",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "class TreeNode {\n  constructor(val, left = null, right = null) {\n    this.val = val;\n    this.left = left;\n    this.right = right;\n  }\n}\nconst root = new TreeNode(10, new TreeNode(5, new TreeNode(2), new TreeNode(7)), new TreeNode(15));\nfunction postOrder(node) {\n  if (!node) return;\n  postOrder(node.left);\n  postOrder(node.right);\n  console.log(node.val);\n}\npostOrder(root);",
+    "answer": "2\n7\n5\n15\n10",
+    "why": "Post-order traversal processes the left subtree completely, then the right subtree, and finally prints the root node of each sub-tree.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-treenode-94d90b9f",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "class TreeNode {\n  constructor(val, left = null, right = null) {\n    this.val = val;\n    this.left = left;\n    this.right = right;\n  }\n}\nconst root = new TreeNode(1, new TreeNode(2, new TreeNode(4), new TreeNode(5)), new TreeNode(3));\nconst queue = [root];\nwhile (queue.length > 0) {\n  const curr = queue.shift();\n  console.log(curr.val);\n  if (curr.left) queue.push(curr.left);\n  if (curr.right) queue.push(curr.right);\n}",
+    "answer": "1\n2\n3\n4\n5",
+    "why": "The level-order traversal uses a FIFO queue to visit nodes level by level, printing root 1, then children 2 and 3, followed by leaf nodes 4 and 5.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-treenode-3ae21c76",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "class TreeNode {\n  constructor(val, left = null, right = null) {\n    this.val = val;\n    this.left = left;\n    this.right = right;\n  }\n}\nconst root = new TreeNode(1, new TreeNode(2, null, new TreeNode(4)), new TreeNode(3));\nfunction countLeaves(node) {\n  if (!node) return 0;\n  if (!node.left && !node.right) return 1;\n  return countLeaves(node.left) + countLeaves(node.right);\n}\nconsole.log(countLeaves(root));",
+    "answer": "2",
+    "why": "Nodes containing values 4 and 3 have no left or right children, making them leaf nodes and resulting in a total leaf count of 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "class-treenode-6ea7c9a7",
+    "topic": "dsa",
+    "level": "Mid",
+    "code": "class TreeNode {\n  constructor(val, left = null, right = null) {\n    this.val = val;\n    this.left = left;\n    this.right = right;\n  }\n}\nconst root = new TreeNode(8, new TreeNode(3, new TreeNode(1), new TreeNode(6)), new TreeNode(10));\nfunction findPath(node, target, path = []) {\n  if (!node) return false;\n  path.push(node.val);\n  if (node.val === target) return true;\n  if (findPath(node.left, target, path) || findPath(node.right, target, path)) return true;\n  path.pop();\n  return false;\n}\nconst p = [];\nfindPath(root, 6, p);\nfor (let i = 0; i < p.length; i++) {\n  console.log(p[i]);\n}",
+    "answer": "8\n3\n6",
+    "why": "The function performs a DFS search to find the target node 6, collecting nodes 8, 3, and 6 along the branch path.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-fib-n-memo-60c3bb00",
+    "topic": "dsa",
+    "level": "Senior",
+    "code": "function fib(n, memo = {}) {\n  if (n in memo) return memo[n];\n  if (n <= 1) return n;\n  memo[n] = fib(n - 1, memo) + fib(n - 2, memo);\n  return memo[n];\n}\nconsole.log(fib(6));",
+    "answer": "8",
+    "why": "The top-down memoized recursive function calculates Fibonacci number 6, which evaluates to 8 without recomputing shared states.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-coinchange-coins-amount-df77a4eb",
+    "topic": "dsa",
+    "level": "Senior",
+    "code": "function coinChange(coins, amount) {\n  const dp = new Array(amount + 1).fill(amount + 1);\n  dp[0] = 0;\n  for (let i = 1; i <= amount; i++) {\n    for (const coin of coins) {\n      if (i - coin >= 0) {\n        dp[i] = Math.min(dp[i], dp[i - coin] + 1);\n      }\n    }\n  }\n  return dp[amount] > amount ? -1 : dp[amount];\n}\nconsole.log(coinChange([1, 2, 5], 11));",
+    "answer": "3",
+    "why": "The dynamic programming table calculates the minimum coins needed for 11 using [1, 2, 5], which takes 3 coins (5 + 5 + 1).",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-uniquepaths-m-n-99a0afb5",
+    "topic": "dsa",
+    "level": "Senior",
+    "code": "function uniquePaths(m, n) {\n  const row = new Array(n).fill(1);\n  for (let i = 1; i < m; i++) {\n    for (let j = 1; j < n; j++) {\n      row[j] += row[j - 1];\n    }\n  }\n  return row[n - 1];\n}\nconsole.log(uniquePaths(3, 3));",
+    "answer": "6",
+    "why": "Using space-optimized dynamic programming grid paths, the number of distinct routes from top-left to bottom-right in a 3x3 grid is 6.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-maxsubarray-nums-762fbe65",
+    "topic": "dsa",
+    "level": "Senior",
+    "code": "function maxSubArray(nums) {\n  let currentMax = nums[0];\n  let globalMax = nums[0];\n  for (let i = 1; i < nums.length; i++) {\n    currentMax = Math.max(nums[i], currentMax + nums[i]);\n    globalMax = Math.max(globalMax, currentMax);\n  }\n  return globalMax;\n}\nconsole.log(maxSubArray([-2, 1, -3, 4, -1, 2, 1, -5, 4]));",
+    "answer": "6",
+    "why": "Kadane's 1D DP algorithm finds the maximum contiguous subarray sum, which corresponds to subarray [4, -1, 2, 1] summing to 6.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateformstate-bc51d9da",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function simulateFormState() {\n  let form = { name: \"\", email: \"\" };\n  function updateField(name, value) {\n    form = { ...form, [name]: value };\n  }\n  updateField(\"name\", \"Alice\");\n  updateField(\"email\", \"alice@example.com\");\n  console.log(form.name);\n  console.log(form.email);\n}\nsimulateFormState();",
+    "answer": "Alice\nalice@example.com",
+    "why": "The spread operator constructs a new state object with updated property values dynamically matching the target field name.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-validateform-values-95e95779",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function validateForm(values) {\n  const errors = {};\n  if (!values.username) {\n    errors.username = \"Required\";\n  }\n  if (values.age < 18) {\n    errors.age = \"Must be adult\";\n  }\n  return errors;\n}\nconst result1 = validateForm({ username: \"Bob\", age: 15 });\nconst result2 = validateForm({ username: \"\", age: 20 });\nconsole.log(result1.age);\nconsole.log(result2.username);",
+    "answer": "Must be adult\nRequired",
+    "why": "The validation function evaluates each field object against rules and populates error messages for broken constraints.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatecontrolledinput-0d65a75d",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function simulateControlledInput() {\n  let state = \"hello\";\n  function handleChange(newValue) {\n    state = newValue.trim();\n  }\n  handleChange(\"  world  \");\n  console.log(state);\n  handleChange(\" react \");\n  console.log(state);\n}\nsimulateControlledInput();",
+    "answer": "world\nreact",
+    "why": "Input change event handlers strip whitespace before updating state values.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatecheckboxtoggle-a684fbf2",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function simulateCheckboxToggle() {\n  let state = { acceptTerms: false };\n  function handleToggle(eTargetChecked) {\n    state = { ...state, acceptTerms: eTargetChecked };\n  }\n  console.log(state.acceptTerms);\n  handleToggle(true);\n  console.log(state.acceptTerms);\n}\nsimulateCheckboxToggle();",
+    "answer": "false\ntrue",
+    "why": "The state begins with acceptTerms as false and toggles to true when updated by the event handler.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatecompoundcomponent-0ac5ea85",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateCompoundComponent() {\n  let activeTab = 'home';\n  function setActive(tab) {\n    activeTab = tab;\n    console.log(\"Tab switched to: \" + activeTab);\n  }\n  function TabPanel({ name, current }) {\n    if (name === current) {\n      console.log(\"Rendering panel: \" + name);\n    }\n  }\n  TabPanel({ name: 'home', current: activeTab });\n  TabPanel({ name: 'profile', current: activeTab });\n  setActive('profile');\n  TabPanel({ name: 'home', current: activeTab });\n  TabPanel({ name: 'profile', current: activeTab });\n}\nsimulateCompoundComponent();",
+    "answer": "Rendering panel: home\nTab switched to: profile\nRendering panel: profile",
+    "why": "Initially activeTab is 'home', so only the home panel renders. After updating activeTab to 'profile', subsequent checks execute the profile panel render logic.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateuseprevious-59399c9c",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateUsePrevious() {\n  let prevRef = { current: undefined };\n  function usePrevious(value) {\n    const current = prevRef.current;\n    prevRef.current = value;\n    return current;\n  }\n  console.log(\"Render 1: \" + usePrevious(\"first\"));\n  console.log(\"Render 2: \" + usePrevious(\"second\"));\n  console.log(\"Render 3: \" + usePrevious(\"third\"));\n}\nsimulateUsePrevious();",
+    "answer": "Render 1: undefined\nRender 2: first\nRender 3: second",
+    "why": "The ref stores the value from the current call after returning the previous state stored in prevRef.current, acting as a previous value tracker across sequential calls.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulaterenderprop-20f2e074",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateRenderProp() {\n  function MouseTracker({ render }) {\n    console.log(\"MouseTracker inner logic\");\n    return render({ x: 10, y: 20 });\n  }\n  console.log(\"Before track\");\n  MouseTracker({\n    render: (coords) => {\n      console.log(\"Render prop callback with x: \" + coords.x);\n      return \"JSX Output\";\n    }\n  });\n  console.log(\"After track\");\n}\nsimulateRenderProp();",
+    "answer": "Before track\nMouseTracker inner logic\nRender prop callback with x: 10\nAfter track",
+    "why": "The MouseTracker component logs its inner execution, passes coordinate parameters to the render prop callback function, and returns execution back to the caller.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatehoc-be3c2d63",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateHOC() {\n  function withLogger(componentName, renderFn) {\n    return function EnrichedComponent(props) {\n      console.log(\"HOC before render: \" + componentName);\n      const result = renderFn(props);\n      console.log(\"HOC after render: \" + componentName);\n      return result;\n    };\n  }\n  const Button = (props) => {\n    console.log(\"Button rendering: \" + props.label);\n    return \"button-node\";\n  };\n  const EnhancedButton = withLogger(\"SubmitButton\", Button);\n  EnhancedButton({ label: \"Save\" });\n}\nsimulateHOC();",
+    "answer": "HOC before render: SubmitButton\nButton rendering: Save\nHOC after render: SubmitButton",
+    "why": "The Higher-Order Component intercepts the invocation, logging before and after calling the underlying component function.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-matchroute-pathname-routes-0b2c64c2",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function matchRoute(pathname, routes) {\n  for (const route of routes) {\n    if (route.path === pathname) {\n      return route.name;\n    }\n    if (route.path.includes(':')) {\n      const base = route.path.split('/:')[0];\n      if (pathname.startsWith(base + '/')) {\n        return route.name + ' (dynamic)';\n      }\n    }\n  }\n  return 'NotFound';\n}\n\nconst routes = [\n  { path: '/', name: 'Home' },\n  { path: '/users/:id', name: 'UserProfile' },\n  { path: '/settings', name: 'Settings' }\n];\n\nconsole.log(matchRoute('/', routes));\nconsole.log(matchRoute('/users/42', routes));\nconsole.log(matchRoute('/dashboard', routes));",
+    "answer": "Home\nUserProfile (dynamic)\nNotFound",
+    "why": "The matcher checks static paths first, matches '/users/42' against dynamic route pattern '/users/:id', and defaults to 'NotFound' for unrecognized routes.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-modulecache-449c5239",
+    "topic": "react",
+    "level": "Mid",
+    "code": "const moduleCache = {};\n\nfunction loadChunk(chunkName) {\n  if (moduleCache[chunkName]) {\n    console.log('Cache hit:', chunkName);\n    return moduleCache[chunkName];\n  }\n  console.log('Loading chunk:', chunkName);\n  moduleCache[chunkName] = { loaded: true, name: chunkName };\n  return moduleCache[chunkName];\n}\n\nloadChunk('Dashboard');\nloadChunk('Dashboard');\nloadChunk('Analytics');",
+    "answer": "Loading chunk: Dashboard\nCache hit: Dashboard\nLoading chunk: Analytics",
+    "why": "The first request for 'Dashboard' executes module loading logic and stores the result in moduleCache. Subsequent calls find the entry in moduleCache and log a cache hit.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-resolvepipeline-path-2713716f",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function resolvePipeline(path) {\n  const segments = path.split('/').filter(Boolean);\n  const matched = ['root'];\n  let current = '';\n\n  for (const seg of segments) {\n    current += '/' + seg;\n    matched.push(current);\n  }\n\n  matched.forEach(route => console.log(route));\n}\n\nresolvePipeline('/admin/dashboard/analytics');",
+    "answer": "root\n/admin\n/admin/dashboard\n/admin/dashboard/analytics",
+    "why": "Nested router paths build a structural hierarchy starting from the root layout and appending each sub-path segment sequentially.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-createlazystatustracker-38d62b56",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function createLazyStatusTracker() {\n  let status = 'pending';\n  let result = null;\n\n  return {\n    resolve(data) {\n      status = 'resolved';\n      result = data;\n    },\n    read() {\n      console.log('Status:', status);\n      if (status === 'resolved') {\n        console.log('Result:', result);\n      }\n    }\n  };\n}\n\nconst tracker = createLazyStatusTracker();\ntracker.read();\ntracker.resolve('LoadedModule');\ntracker.read();",
+    "answer": "Status: pending\nStatus: resolved\nResult: LoadedModule",
+    "why": "The tracker initially reads the default 'pending' state. After calling resolve(), state updates to 'resolved' and outputs the loaded result string.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulaterscserialization-cbb8cd71",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateRscSerialization() {\n  const serverNode = {\n    $$typeof: Symbol.for('react.element'),\n    type: 'div',\n    props: { children: ['Server Header', { $$typeof: Symbol.for('react.element'), type: 'span', props: { children: 'Content' } }] }\n  };\n\n  function serialize(node) {\n    if (typeof node === 'string') return node;\n    return {\n      tag: node.type,\n      children: Array.isArray(node.props.children)\n        ? node.props.children.map(serialize)\n        : serialize(node.props.children)\n    };\n  }\n\n  const payload = serialize(serverNode);\n  console.log(payload.tag);\n  console.log(payload.children[0]);\n  console.log(payload.children[1].tag);\n}\nsimulateRscSerialization();",
+    "answer": "div\nServer Header\nspan",
+    "why": "The simulated RSC serialization walks the element tree and converts Virtual DOM nodes into pure serializable structures, logging tag names and primitive children.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatehydrationpriority-a2d7854d",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateHydrationPriority() {\n  const queue = [\n    { id: 'Header', priority: 1 },\n    { id: 'CommentsSection', priority: 1 },\n    { id: 'Footer', priority: 1 }\n  ];\n\n  function simulateClick(id) {\n    const target = queue.find(item => item.id === id);\n    if (target) target.priority = 0;\n  }\n\n  simulateClick('CommentsSection');\n  queue.sort((a, b) => a.priority - b.priority);\n\n  queue.forEach(item => console.log(item.id));\n}\nsimulateHydrationPriority();",
+    "answer": "CommentsSection\nHeader\nFooter",
+    "why": "Selective hydration intercepts user interaction on unhydrated components and lowers their priority rank number, sorting the clicked section to the head of the hydration queue.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateclientboundarycontext-d5c9b34a",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateClientBoundaryContext() {\n  const tree = {\n    name: 'ServerRoot',\n    isClient: false,\n    child: {\n      name: 'ClientCard',\n      isClient: true,\n      child: {\n        name: 'NestedBadge',\n        isClient: false\n      }\n    }\n  };\n\n  function evaluateTree(node, inClientBoundary = false) {\n    const currentIsClient = inClientBoundary || node.isClient;\n    console.log(`${node.name}: ${currentIsClient ? 'Client Bundle' : 'Server Only'}`);\n    if (node.child) evaluateTree(node.child, currentIsClient);\n  }\n\n  evaluateTree(tree);\n}\nsimulateClientBoundaryContext();",
+    "answer": "ServerRoot: Server Only\nClientCard: Client Bundle\nNestedBadge: Client Bundle",
+    "why": "Once a component introduces a 'use client' boundary, all sub-components instantiated inside that client module file tree are included into the client JavaScript bundle.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateselectivestreamrender-6c43375d",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateSelectiveStreamRender() {\n  const chunks = [\n    { name: 'Shell HTML', ready: true },\n    { name: 'Async Feed', ready: false },\n    { name: 'Footer HTML', ready: true }\n  ];\n\n  function processStream() {\n    chunks.forEach(chunk => {\n      if (chunk.ready) {\n        console.log(`Streamed: ${chunk.name}`);\n      } else {\n        console.log(`Suspended: ${chunk.name}`);\n      }\n    });\n  }\n\n  processStream();\n}\nsimulateSelectiveStreamRender();",
+    "answer": "Streamed: Shell HTML\nSuspended: Async Feed\nStreamed: Footer HTML",
+    "why": "Streaming SSR sends ready HTML chunks immediately over the HTTP connection while placing Suspense markers for pending asynchronous data sections.",
+    "verified": false,
+    "origin": "gemini"
   }
 ]
