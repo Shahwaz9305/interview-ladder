@@ -36,8 +36,12 @@ export default async function RevisePage({ params, searchParams }) {
       <h1 className="mb-4 text-2xl font-bold">{info.name} quick revise</h1>
       <SectionTabs topic={topic} current="revise" />
       <Link href={`/flashcards/${topic}`} className="mb-4 inline-block rounded-full border border-[color:var(--line)] px-3 py-1 text-sm hover:border-[color:var(--accent)]">
-  Study as flashcards →
-</Link>
+        Study as flashcards →
+      </Link>
+
+      <Link href={`/cheatsheet/${topic}`} className="mb-4 ml-2 inline-block rounded-full border border-[color:var(--line)] px-3 py-1 text-sm hover:border-[color:var(--accent)]">
+        Printable cheat sheet →
+      </Link>
 
       {points.length > 0 && (
         <section className="card mb-6 p-5">

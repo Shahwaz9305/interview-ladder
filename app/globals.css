@@ -144,3 +144,17 @@ select option {
 @media (prefers-reduced-motion: reduce) {
   .daily-backdrop, .daily-pop, .daily-float, .daily-border { animation: none }
 }
+
+
+@media print {
+  header, nav, footer, [role='dialog'], .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .cheatsheet { max-width: none; padding: 0; font-size: 11pt; }
+  .cheatsheet, .cheatsheet * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #bbb !important;
+  }
+  .cheatsheet a { text-decoration: none; }
+  .cheatsheet pre { white-space: pre-wrap; border: 1px solid #ccc; }
+}

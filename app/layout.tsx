@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar.js"
 import SyncProvider from '@/components/SyncProvider'
 import DailyCards from '@/components/DailyCards'
+import RegisterSW from '@/components/RegisterSW'
+import InstallPrompt from '@/components/InstallPrompt'
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +32,7 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport = { themeColor: '#0b0d1a' }
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -40,6 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar/>
         <SyncProvider />
         <DailyCards />
+        <RegisterSW />
+        <InstallPrompt />
         {children}</body>
     </html>
   );
