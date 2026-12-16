@@ -7430,5 +7430,725 @@
     "example": "Sorting colored laundry into separate piles for whites, colors, and darks in a single pass without re-inspecting sorted piles.",
     "code": "function partition3Way(arr, pivot) {\n  let low = 0, mid = 0, high = arr.length - 1;\n  while (mid <= high) {\n    if (arr[mid] < pivot) [arr[low++], arr[mid++]] = [arr[mid], arr[low]];\n    else if (arr[mid] > pivot) [arr[mid], arr[high--]] = [arr[high], arr[mid]];\n    else mid++;\n  }\n}",
     "origin": "gemini"
+  },
+  {
+    "id": "what-is-package-json-and-why-is-it-important-in-a-node-js-pr",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is package.json and why is it important in a Node.js project?",
+    "answer": "The package.json file acts as the primary manifest for a Node.js application, storing essential metadata like the project name, version, and main entry point. It keeps track of external package dependencies and defines custom terminal scripts for building, testing, or executing the app. Having this manifest allows developers to easily reproduce project setups and share dependencies across different environments.",
+    "example": "When downloading a Node project from GitHub, running npm install uses package.json to download all necessary libraries automatically.",
+    "code": "const pkg = {\n  name: 'my-app',\n  version: '1.0.0',\n  scripts: {\n    start: 'node index.js'\n  }\n};\nconsole.log(pkg.name);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-dependencies-and-devdependenc",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the difference between dependencies and devDependencies in package.json?",
+    "answer": "Dependencies listed under the dependencies block are required for the application to function properly in production, such as web servers or database drivers. devDependencies contain packages that are only needed during development or testing, such as linters, test frameworks, or build tools. Distinguishing between them helps minimize the bundle size and security risk when deploying the app to production.",
+    "example": "You install express under dependencies because the server needs it to handle web requests, but install jest under devDependencies to run unit tests locally.",
+    "code": "const isProd = process.env.NODE_ENV === 'production';\nif (isProd) {\n  console.log('Running in production mode');\n} else {\n  console.log('Running in development mode');\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-semantic-versioning-semver-symbols-like-caret-and-til",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How do semantic versioning (SemVer) symbols like caret (^) and tilde (~) work in package.json?",
+    "answer": "Semantic versioning uses a MAJOR.MINOR.PATCH format to signify breaking changes, new backwards-compatible features, and bug fixes. The caret symbol (^) allows automatic updates to minor and patch releases that do not introduce breaking changes. The tilde symbol (~) strictly limits updates to patch releases within the specified minor version.",
+    "example": "Specifying ^1.2.0 in package.json allows npm to update the package to 1.3.0, but blocks an update to 2.0.0.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-environment-variables-work-in-node-js-and-how-do-you-",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How do environment variables work in Node.js, and how do you access them using process.env?",
+    "answer": "Environment variables are key-value pairs maintained by the host system to pass configuration settings into running processes. In Node.js, these values are exposed globally through the process.env object. Using environment variables allows you to keep sensitive credentials and environment-specific settings out of your codebase.",
+    "example": "You can define PORT=5000 in your hosting platform settings so your Node.js application listens on port 5000 in production without changing source code.",
+    "code": "const port = process.env.PORT || 3000;\nconst dbUrl = process.env.DATABASE_URL;\n\nif (!dbUrl) {\n  console.log('Warning: No DATABASE_URL provided!');\n}\nconsole.log(`Server port: ${port}`);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-get-and-post-http-methods-in-",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the difference between GET and POST HTTP methods in REST APIs?",
+    "answer": "GET requests are designed solely to retrieve data from a server without causing side effects or altering server state. In contrast, POST requests send payload data to the server to create a new resource or execute processing. Furthermore, GET request parameters are attached in the URL query string, while POST parameters are contained within the request body.",
+    "example": "Browsing an online catalog's product list uses GET, while submitting a new account registration form uses POST.",
+    "code": "const express = require('express');\nconst app = express();\n\napp.get('/users', (req, res) => {\n  res.status(200).json([{ id: 1, name: 'Alice' }]);\n});\n\napp.post('/users', (req, res) => {\n  res.status(201).json({ message: 'User created' });\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-the-404-not-found-http-status-code-signify-and-whe",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What does the 404 Not Found HTTP status code signify, and when should it be returned?",
+    "answer": "The HTTP 404 Not Found status code indicates that the server cannot locate the requested endpoint or target resource. In REST APIs, it should be returned when a client requests a route URL that does not exist or a specific database record ID that cannot be found. Returning 404 helps client applications clearly distinguish missing records from internal server errors.",
+    "example": "Trying to view a user profile with an ID that has already been deleted from the database returns a 404 status.",
+    "code": "app.get('/users/:id', (req, res) => {\n  const user = findUserInDb(req.params.id);\n  if (!user) {\n    return res.status(404).json({ error: 'User not found' });\n  }\n  res.status(200).json(user);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-the-201-created-status-code-versus-20",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the purpose of the 201 Created status code versus 200 OK?",
+    "answer": "Status code 200 OK indicates a general successful HTTP request where requested data is returned or a state modification succeeded. Status code 201 Created specifically signals that the request succeeded and resulted in the creation of a new resource on the server. Using 201 Created often includes a Location header or response body pointing to the newly created resource.",
+    "example": "Placing a new order creates an order record and returns 201 Created, whereas fetching your order history returns 200 OK.",
+    "code": "app.post('/api/products', (req, res) => {\n  const newProduct = { id: 101, name: 'Keyboard' };\n  res.status(201).json(newProduct);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-idempotent-http-method-execution-in-rest-api-design",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is idempotent HTTP method execution in REST API design?",
+    "answer": "An HTTP method is idempotent if executing multiple identical requests has the exact same effect on the server state as executing a single request. Methods like GET, PUT, and DELETE are idempotent, whereas POST is non-idempotent because duplicate requests create multiple distinct resources. Designing idempotent routes ensures predictable outcomes even when network retries occur automatically.",
+    "example": "Deleting a file by ID multiple times results in the file remaining deleted without altering server state further.",
+    "code": "app.delete('/files/:id', (req, res) => {\n  deleteFileFromStorage(req.params.id);\n  res.status(204).send();\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-401-unauthorized-and-403-forb",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the difference between 401 Unauthorized and 403 Forbidden status codes?",
+    "answer": "The 401 Unauthorized status code means the client must authenticate itself to receive the requested response (missing or invalid credentials). The 403 Forbidden status code means the server recognizes who the client is, but that client lacks sufficient permissions to access the resource. In short, 401 indicates missing authentication, while 403 indicates insufficient authorization.",
+    "example": "Accessing profile settings without logging in returns 401, while a regular user trying to open an admin dashboard returns 403.",
+    "code": "app.get('/admin', (req, res) => {\n  if (!req.user) {\n    return res.status(401).json({ error: 'Authentication required' });\n  }\n  if (req.user.role !== 'admin') {\n    return res.status(403).json({ error: 'Access denied' });\n  }\n  res.status(200).json({ data: 'Admin Panel' });\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-node-js-buffer-and-why-is-it-necessary-for-handlin",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is a Node.js Buffer and why is it necessary for handling binary data?",
+    "answer": "A Buffer is a fixed-length allocation of memory raw binary data stored outside the V8 JavaScript engine heap. It enables Node.js to interact directly with file system operations, TCP streams, and network protocols without binary-to-string encoding overhead. This direct memory access prevents excessive garbage collection and performance degradation during binary operations.",
+    "example": "Reading raw image data from disk into memory before writing it directly to an HTTP socket response.",
+    "code": "const buf = Buffer.from('NodeJS');\nconsole.log(buf.toString('hex'));\nconsole.log(buf.length);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-multipart-form-data-encoding-work-and-why-is-standa",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does multipart/form-data encoding work and why is standard JSON parsing inadequate for file uploads?",
+    "answer": "The multipart/form-data content type separates payload fields using unique boundary strings, allowing raw binary files and text inputs to coexist in a single payload. Standard JSON middleware requires decoding the entire body as UTF-8 text and holding it in memory, which leads to heap overflow on large files. Multipart streaming middleware parses incoming byte chunks on-the-fly and pipes file streams directly to disk or cloud storage.",
+    "example": "Uploading a 500MB video file alongside form parameters like title and tags in a web application.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-operational-difference-between-stream-pipe-",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is the main operational difference between stream.pipe() and stream.pipeline() in Node.js?",
+    "answer": "The stream.pipe() method forwards data between streams but does not forward errors or automatically destroy streams when failures occur. In contrast, stream.pipeline() correctly propagates errors down the entire stream chain and destroys all streams to prevent memory and file descriptor leaks. It also returns a Promise or accepts a callback for clean asynchronous error handling.",
+    "example": "Chaining a unzipping stream directly to a disk write stream without leaving unclosed file handles on failure.",
+    "code": "const { pipeline } = require('stream');\npipeline(readable, transform, writable, (err) => {\n  if (err) console.error('Pipeline failed:', err);\n  else console.log('Pipeline succeeded.');\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-are-the-core-differences-between-readable-writable-dupl",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What are the core differences between Readable, Writable, Duplex, and Transform streams in Node.js?",
+    "answer": "Readable streams represent sources from which data can be read, while Writable streams represent destinations where data can be written. Duplex streams implement both independent Readable and Writable interfaces simultaneously, like a TCP socket connection. Transform streams are Duplex streams where the written input is converted and output as readable data through a defined transformation function.",
+    "example": "Compressing an incoming file stream using a Gzip transform stream before saving it to storage.",
+    "code": "const { Transform } = require('stream');\nconst upper = new Transform({\n  transform(chunk, enc, cb) {\n    cb(null, chunk.toString().toUpperCase());\n  }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-highwatermark-in-node-js-streams-and-how-does-it-con",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is highWaterMark in Node.js streams and how does it control stream buffering?",
+    "answer": "The highWaterMark is a property that defines the maximum byte threshold (or object count in objectMode) a stream will buffer internally. When a Writable stream's internal buffer hits this limit, write() returns false to signal backpressure to the producer. Adjusting highWaterMark tunes the balance between memory utilization and read/write throughput.",
+    "example": "Lowering stream buffer limits when running low-memory containers to avoid out-of-memory crashes.",
+    "code": "const { Readable } = require('stream');\nconst readStream = new Readable({\n  highWaterMark: 64 * 1024,\n  read() {}\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-cors-preflight-request-and-when-does-a-browser-tri",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is a CORS preflight request, and when does a browser trigger it?",
+    "answer": "A CORS preflight request is an automatically issued OPTIONS HTTP request sent by browsers prior to the main request to determine if the cross-origin operation is safe to send. The browser triggers a preflight when the request uses HTTP methods other than GET, HEAD, or POST, or includes custom headers or non-standard Content-Type values. If the server responds with valid Access-Control-Allow-* headers, the browser proceeds to execute the actual HTTP request.",
+    "example": "A frontend app hosted on web.example.com sending a PUT request with a custom Authorization header to api.example.com triggers a preflight OPTIONS request.",
+    "code": "app.use((req, res, next) => {\n  res.setHeader('Access-Control-Allow-Origin', 'https://trusted.com');\n  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');\n  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');\n  if (req.method === 'OPTIONS') return res.sendStatus(204);\n  next();\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-sliding-window-rate-limiting-algorithm-work-com",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does the sliding window rate limiting algorithm work compared to a fixed window algorithm?",
+    "answer": "Fixed window rate limiting resets request counters at rigid time boundaries, which can allow a double-capacity traffic spike if requests cluster around the boundary reset. The sliding window algorithm resolves this by tracking request activity over a continuous moving time frame using timestamps or weighted segment averages. This ensures consistent rate enforcement and prevents boundary burst vulnerabilities.",
+    "example": "An API allowing 100 requests per minute will block an attacker attempting 100 requests at 0:59 followed by 100 requests at 1:01 when using a sliding window algorithm.",
+    "code": "function isRateLimited(timestamps, windowMs, limit) {\n  const now = Date.now();\n  const validTimestamps = timestamps.filter(t => t > now - windowMs);\n  if (validTimestamps.length >= limit) return true;\n  validTimestamps.push(now);\n  return false;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-content-security-policy-csp-header-and-how-does-it",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is a Content Security Policy (CSP) header and how does it secure Node.js web applications?",
+    "answer": "Content Security Policy (CSP) is an HTTP response header that dictates which external sources and script execution environments the browser is permitted to load resources from. By restricting inline script execution and unapproved domain connections, CSP serves as a vital defense layer against Cross-Site Scripting (XSS) and data injection attacks. In Node.js applications, CSP headers are typically set dynamically using middleware packages like Helmet.",
+    "example": "A banking platform sets a CSP header restricting script execution solely to its own domain to stop injected malicious scripts from sending user keystrokes to remote servers.",
+    "code": "const helmet = require('helmet');\napp.use(\n  helmet.contentSecurityPolicy({\n    directives: {\n      defaultSrc: [\"'self'\"],\n      scriptSrc: [\"'self'\", 'https://trustedscripts.com']\n    }\n  })\n);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-nosql-query-injection-occur-in-node-js-mongodb-appl",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does NoSQL query injection occur in Node.js MongoDB applications, and how can it be prevented?",
+    "answer": "NoSQL injection occurs when unvalidated user input containing MongoDB query operators like $gt or $ne is passed directly into database operations. Attackers can exploit this to bypass authentication logic or extract unauthorized data without knowing exact values. It can be prevented by sanitizing request bodies using middleware like express-mongo-sanitize or explicitly casting inputs to expected primitive data types.",
+    "example": "An attacker sends {\"username\": \"admin\", \"password\": {\"$ne\": \"\"}} in a JSON payload to log into an account without providing a password.",
+    "code": "const sanitize = require('express-mongo-sanitize');\napp.use(express.json());\napp.use(sanitize());\napp.post('/login', async (req, res) => {\n  const user = await db.collection('users').findOne({ username: String(req.body.username) });\n  res.json(user);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-relying-solely-on-the-x-forwarded-for-header-for-ip-b",
+    "topic": "node",
+    "level": "Mid",
+    "question": "Why is relying solely on the X-Forwarded-For header for IP-based rate limiting insecure, and how should it be handled?",
+    "answer": "The X-Forwarded-For header can be forged easily by clients if the server trusts incoming HTTP headers directly without verification. An attacker can supply a random IP address in each request header to bypass client-IP-based rate limits entirely. To handle this securely, Express applications behind reverse proxies must configure 'trust proxy' so Express only parses headers set by trusted upstream proxy nodes.",
+    "example": "An automated bot sends 1,000 login requests with a unique spoofed X-Forwarded-For IP address in each request to defeat basic rate limit counters.",
+    "code": "// Configure Express to trust only the first upstream proxy\napp.set('trust proxy', 1);\napp.use((req, res, next) => {\n  const clientIp = req.ip;\n  // process clientIp safely\n  next();\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-mongoose-populate-work-under-the-hood-when-fetching",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does Mongoose populate() work under the hood when fetching referenced documents?",
+    "answer": "Mongoose populate does not execute a database-level join directly inside the MongoDB engine. Instead, it executes the primary query first, extracts all referenced object IDs, and then executes a separate secondary query using the $in operator to fetch matching documents. Finally, Mongoose hydrates and stitches the referenced documents back into the original result objects.",
+    "example": "It is like retrieving a list of book records from a catalog, copying all author IDs, and querying the authors table to attach author profile objects to each book.",
+    "code": "const postSchema = new Schema({\n  title: String,\n  author: { type: Schema.Types.ObjectId, ref: 'User' }\n});\nconst post = await Post.findById(postId)\n  .populate('author', 'name email');",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-virtual-populate-in-mongoose-and-what-problem-does-i",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What is Virtual Populate in Mongoose and what problem does it solve?",
+    "answer": "Virtual populate establishes schema relationships without requiring foreign keys or array IDs to be explicitly stored on the parent document. It connects a parent document to child documents using localField and foreignField definitions dynamically at query time. This prevents unbounded array growth in parent documents while maintaining fully queryable relational population.",
+    "example": "It is like looking up all reviews written for a product using the product's ID without storing an ever-growing array of review IDs inside the product document itself.",
+    "code": "userSchema.virtual('posts', {\n  ref: 'Post',\n  localField: '_id',\n  foreignField: 'author'\n});\nconst user = await User.findById(userId)\n  .populate('posts');",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-using-the-lean-query-option-impact-populated-docume",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How does using the .lean() query option impact populated documents in Mongoose?",
+    "answer": "Applying .lean() skips Mongoose document hydration, returning plain JavaScript objects instead of full Mongoose Document instances. When paired with populate(), Mongoose still executes the secondary queries to fetch referenced data, but returns those populates as plain objects. This drastically reduces memory usage and speeds up execution by avoiding virtuals, getters, and document change tracking.",
+    "example": "It is like receiving plain printed receipts instead of heavy interactive smart devices when rendering read-only monthly audit reports.",
+    "code": "const posts = await Post.find()\n  .populate('author', 'name')\n  .lean();\nconsole.log(posts[0].author.name);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-are-the-trade-offs-between-offset-based-and-cursor-base",
+    "topic": "node",
+    "level": "Mid",
+    "question": "What are the trade-offs between Offset-Based and Cursor-Based pagination in Mongoose?",
+    "answer": "Offset-based pagination uses skip() and limit(), which is easy to implement but suffers from degraded query performance on large collections because MongoDB must scan through all skipped documents. Cursor-based pagination uses indexed field filtering (such as _id > lastId) to fetch the next result set immediately, making it significantly faster and resistant to pagination drift. However, cursor pagination does not natively support jumping directly to arbitrary page numbers.",
+    "example": "It is like jumping directly to a book bookmark versus flipping and counting through every preceding page from page one.",
+    "code": "const query = lastId ? { _id: { $gt: lastId } } : {};\nconst items = await Item.find(query)\n  .sort({ _id: 1 })\n  .limit(pageSize)\n  .lean();",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-populate-nested-or-multi-level-relationships-in-m",
+    "topic": "node",
+    "level": "Mid",
+    "question": "How do you populate nested or multi-level relationships in Mongoose?",
+    "answer": "Nested population is configured by passing an object structure into populate() containing a path property along with a nested populate option. Mongoose resolves these paths recursively by issuing sequential database queries for each depth level. Deeply nested population should be used carefully on high-traffic endpoints because each layer requires an additional round-trip query to the database.",
+    "example": "It is like looking up a customer order, populating the customer profile from that order, and then populating that customer's primary address record.",
+    "code": "const orders = await Order.find().populate({\n  path: 'user',\n  select: 'name',\n  populate: {\n    path: 'address',\n    select: 'city zipcode'\n  }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-what-order-are-microtasks-process-nexttick-and-promises-e",
+    "topic": "node",
+    "level": "Senior",
+    "question": "In what order are microtasks (process.nextTick and Promises) executed across Node.js event loop phases?",
+    "answer": "Microtasks are executed immediately after the currently running synchronous operation finishes, before the event loop advances to its next phase. Node's process.nextTick queue takes precedence and drains completely before the resolved Promise microtask queue is processed. Recursively scheduling process.nextTick will completely starve the event loop, preventing subsequent phases like timers or I/O polling from executing.",
+    "example": "Microtasks act like VIP emergency room patients who skip ahead of the regular waiting queue every single time a physician becomes available.",
+    "code": "process.nextTick(() => {\n  console.log('nextTick callback');\n});\nPromise.resolve().then(() => {\n  console.log('Promise resolved');\n});\nconsole.log('Synchronous log');",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-worker-communication-using-sharedarraybuffer-and-at",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How does worker communication using SharedArrayBuffer and Atomics differ from postMessage serialization?",
+    "answer": "Standard postMessage transfers use the structured clone algorithm to copy data between threads, incurring CPU serialization overhead for large payloads. SharedArrayBuffer enables multiple worker threads to read and write directly to the exact same physical memory allocation with zero-copy overhead. Atomics operations must be used when mutating this shared memory to prevent data races and ensure thread-safe atomic operations across threads.",
+    "example": "Passing data via postMessage is like photocopying a 500-page book to hand to a colleague, while SharedArrayBuffer lets both colleagues read from the exact same physical book at the same time.",
+    "code": "const sab = new SharedArrayBuffer(1024);\nconst int32 = new Int32Array(sab);\nAtomics.store(int32, 0, 42);\nAtomics.add(int32, 0, 10);\nconsole.log(Atomics.load(int32, 0));",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-node-js-event-loop-handle-cpu-heavy-operations-",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How does the Node.js event loop handle CPU-heavy operations versus I/O-bound operations?",
+    "answer": "I/O operations such as network calls and file reads are non-blocking or offloaded to the libuv thread pool, keeping the main event loop free to handle concurrency. CPU-bound operations execute synchronously on the main JavaScript thread, locking up the event loop and blocking incoming network traffic and scheduled timers. Offloading intensive computations to worker threads frees the main thread event loop to continue serving user traffic.",
+    "example": "A single cashier at a fast-food restaurant can take orders rapidly while kitchen staff prepare food in the back, but if the cashier leaves the register to bake a cake, the entire customer queue stops moving.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-node-js-cluster-module-distribute-incoming-tcp-",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How does the Node.js Cluster module distribute incoming TCP connections among worker processes?",
+    "answer": "By default on non-Windows operating systems, the cluster primary process listens on a network port, accepts incoming TCP connections, and distributes them across worker processes using a round-robin algorithm. Alternatively, Node.js can be configured to let workers share the listening socket directly, allowing the operating system kernel to distribute incoming connections. Round-robin is generally preferred because kernel scheduling often yields highly skewed connection counts across workers.",
+    "example": "Round-robin cluster load balancing is like a host at a restaurant handing incoming dining parties to servers one by one in turn to prevent any server from becoming overloaded.",
+    "code": "const cluster = require('cluster');\nif (cluster.isPrimary) {\n  cluster.schedulingPolicy = cluster.SCHED_RR;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-a-hashed-shard-key-differ-from-a-ranged-shard-key-i",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How does a Hashed Shard Key differ from a Ranged Shard Key in MongoDB sharding, and when should each be used?",
+    "answer": "Hashed shard keys compute an MD5 hash of the shard key field to distribute writes evenly across shards, effectively preventing write hotspots. Ranged shard keys group documents with contiguous key values on the same shard, optimizing range queries at the risk of creating hot shards when using monotonically increasing keys. Select hashed sharding for high-throughput write workloads with auto-incrementing IDs, and ranged sharding for queries targeting contiguous data ranges.",
+    "example": "An IoT application receiving millions of sequential device log entries per second uses hashed sharding to distribute incoming writes across all shards evenly.",
+    "code": "async function configureShardKey(db) {\n  await db.admin().command({\n    shardCollection: \"app.device_logs\",\n    key: { deviceId: \"hashed\" }\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-read-preference-in-a-mongodb-replica-set-and-how-do-",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What is read preference in a MongoDB replica set, and how do choices like secondaryPreferred impact consistency and latency?",
+    "answer": "Read preference dictates how MongoDB drivers route read requests to replica set members, such as primary, secondary, or nearest nodes. Using secondaryPreferred offloads read traffic from the primary to secondaries to lower query latency and scale read throughput. However, it exposes the application to eventual consistency and stale reads due to replication lag between the primary and secondaries.",
+    "example": "An e-commerce platform routes product catalog browsing queries to secondary nodes to reduce response times while directing stock checks to the primary node.",
+    "code": "const options = {\n  readPreference: 'secondaryPreferred',\n  readConcern: { level: 'majority' }\n};\nconst collection = db.collection('orders', options);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-partial-index-in-mongodb-and-how-does-it-optimize-",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What is a Partial Index in MongoDB, and how does it optimize storage and write performance compared to Sparse Indexes?",
+    "answer": "Partial indexes index only documents in a collection that satisfy a specified filter expression, reducing overall index size and maintenance overhead. Unlike sparse indexes which only check for field existence, partial indexes support complex filtering logic based on field values. This smaller memory footprint preserves RAM for hot data and speeds up write operations because unaffected writes skip index updates.",
+    "example": "A ride-hailing app creates a partial index only on active drivers with status active to quickly match rides without indexing millions of offline drivers.",
+    "code": "await db.collection(\"users\").createIndex(\n  { email: 1 },\n  { partialFilterExpression: { status: \"active\" } }\n);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-mongodb-chunk-balancer-work-during-sharding-and",
+    "topic": "node",
+    "level": "Senior",
+    "question": "How does the MongoDB chunk balancer work during sharding, and how can chunk migration impact node performance?",
+    "answer": "The MongoDB balancer runs in the background to maintain even chunk distribution across shards by moving chunks from over-allocated to under-allocated shards when thresholds are exceeded. During migration, documents are transferred over the network, indexed on the destination shard, and deleted from the source shard, consuming CPU, disk I/O, and bandwidth. High migration activity can induce application latency spikes, requiring administrators to configure restricted balancing windows during off-peak hours.",
+    "example": "A financial application restricts cluster chunk balancing to run only between 1:00 AM and 4:00 AM to prevent database latency spikes during core trading hours.",
+    "code": "await db.admin().command({\n  balancerWithAutoSplit: true,\n  settings: \"balancer\",\n  activeWindow: { start: \"01:00\", stop: \"04:00\" }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-wildcard-index-in-mongodb-and-what-are-its-key-per",
+    "topic": "node",
+    "level": "Senior",
+    "question": "What is a Wildcard Index in MongoDB, and what are its key performance considerations?",
+    "answer": "Wildcard indexes dynamically index arbitrary or nested fields within documents, enabling efficient queries on unstructured or user-defined custom schemas. While they eliminate the need to explicitly index every dynamic path, they consume substantial RAM and degrade write performance as every sub-field must be processed during insertions. They should be targeted at specific sub-documents rather than entire collections to control resource consumption.",
+    "example": "A product management system with custom attributes uses a wildcard index on the attributes sub-document to allow fast filtering across unpredictable key-value pairs.",
+    "code": "await db.collection(\"products\").createIndex(\n  { \"attributes.$**\": 1 }\n);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-singly-linked-list-and-how-does-it-store-data",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is a Singly Linked List and how does it store data?",
+    "answer": "A singly linked list is a linear data structure where elements, called nodes, are not stored in contiguous memory locations. Each node contains a data value and a pointer reference to the next node in the sequence. The list starts at a head node and terminates when a node points to null.",
+    "example": "Think of a scavenger hunt where each clue contains an item and directions to the location of the next clue.",
+    "code": "class Node {\n  constructor(val) {\n    this.val = val;\n    this.next = null;\n  }\n}\nconst head = new Node(10);\nhead.next = new Node(20);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-two-pointer-technique-work-on-sorted-arrays",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "How does the Two-Pointer technique work on sorted arrays?",
+    "answer": "The two-pointer technique uses two indices that move through an array based on specific conditions, usually starting at opposite ends. By comparing values at both pointers, you can narrow down the search space in a single pass. This reduces the time complexity from quadratic O(n^2) to linear O(n).",
+    "example": "Two people starting from opposite ends of a street walk toward each other until they meet at a designated rendezvous spot.",
+    "code": "function hasPairWithTarget(arr, target) {\n  let left = 0, right = arr.length - 1;\n  while (left < right) {\n    let sum = arr[left] + arr[right];\n    if (sum === target) return true;\n    if (sum < target) left++; else right--;\n  }\n  return false;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-floyd-s-cycle-detection-algorithm",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is Floyd's Cycle Detection Algorithm?",
+    "answer": "Floyd's Cycle Detection algorithm, also known as the tortoise and hare algorithm, uses two pointers moving at different speeds through a linked list. The slow pointer moves one node at a time while the fast pointer moves two nodes at a time. If a cycle exists, the fast pointer will eventually catch up to and meet the slow pointer.",
+    "example": "Two runners on a circular track where the faster runner eventually laps the slower runner.",
+    "code": "function hasCycle(head) {\n  let slow = head, fast = head;\n  while (fast && fast.next) {\n    slow = slow.next;\n    fast = fast.next.next;\n    if (slow === fast) return true;\n  }\n  return false;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-key-difference-between-an-array-and-a-linked-lis",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "What is the key difference between an Array and a Linked List regarding memory and access?",
+    "answer": "Arrays store elements in contiguous memory blocks, allowing direct random access by index in O(1) time. Linked list nodes are allocated dynamically across non-contiguous memory, requiring sequential traversal from the head node to reach an index in O(n) time. However, linked lists excel at fast O(1) insertions and deletions at the head without needing memory reallocation.",
+    "example": "An array is like a row of reserved theater seats, whereas a linked list is like a chain of people holding hands across a crowd.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-sliding-window-approach-relate-to-the-two-point",
+    "topic": "dsa",
+    "level": "Beginner",
+    "question": "How does the sliding window approach relate to the two-pointer technique?",
+    "answer": "The sliding window approach is a variation of the two-pointer technique where both pointers typically move in the same direction to form a dynamic subsegment. One pointer expands the window boundary while the other contracts it to satisfy a specific condition. This approach optimizes contiguous subarray search problems into linear time.",
+    "example": "Sliding a frame along a filmstrip to focus on a fixed number of frames at a time.",
+    "code": "function maxSubarrayLen(nums, target) {\n  let left = 0, sum = 0, maxLen = 0;\n  for (let right = 0; right < nums.length; right++) {\n    sum += nums[right];\n    while (sum >= target) {\n      maxLen = Math.max(maxLen, right - left + 1);\n      sum -= nums[left++];\n    }\n  }\n  return maxLen;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-call-stack-overflow-in-recursion-and-how-does-a-ba",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is a call stack overflow in recursion, and how does a base case prevent it?",
+    "answer": "A call stack overflow occurs when recursive function calls exceed the allocated stack memory limit due to missing or unreached termination conditions. A base case acts as the explicit stopping condition that halts recursive calls and begins unwinding the call stack. Without a valid base case, the function calls itself indefinitely until the JavaScript runtime throws a Maximum Call Stack Size Exceeded error.",
+    "example": "Think of Russian nesting dolls where you stop opening smaller dolls once you reach the solid innermost doll.",
+    "code": "function countdown(n) {\n  if (n <= 0) return;\n  console.log(n);\n  countdown(n - 1);\n}\ncountdown(3);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-fixed-size-and-variable-size-",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the difference between fixed-size and variable-size sliding window patterns?",
+    "answer": "A fixed-size sliding window maintains a constant window length k while shifting across the array to evaluate continuous subarrays of exact length k. A variable-size sliding window expands or shrinks its boundaries dynamically based on specific criteria or constraint conditions, such as matching a target sum. Fixed windows shift both pointers simultaneously, whereas variable windows usually advance the right pointer to expand and the left pointer to contract.",
+    "example": "Fixed-size sliding window is like calculating continuous 7-day average temperatures, whereas variable-size is like streaming video chunks until a dynamic buffer threshold is reached.",
+    "code": "function maxSumSubarray(arr, k) {\n  let max = 0, sum = 0;\n  for (let i = 0; i < arr.length; i++) {\n    sum += arr[i];\n    if (i >= k - 1) {\n      max = Math.max(max, sum);\n      sum -= arr[i - (k - 1)];\n    }\n  }\n  return max;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-memoization-in-top-down-recursive-algorithms",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is memoization in top-down recursive algorithms?",
+    "answer": "Top-down recursion with memoization optimizes recursive algorithms by caching the results of expensive function calls based on their unique parameters. When a recursive function is invoked with arguments that have already been computed, it returns the cached result in O(1) time instead of recalculating subproblems. This reduces overlapping subproblems from exponential time complexity down to linear or polynomial time complexity.",
+    "example": "Saving calculated math solutions in a notebook so you can instantly look up previously solved subproblems instead of recalculating them.",
+    "code": "function fib(n, memo = {}) {\n  if (n <= 1) return n;\n  if (memo[n]) return memo[n];\n  memo[n] = fib(n - 1, memo) + fib(n - 2, memo);\n  return memo[n];\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-sliding-window-reduce-time-complexity-from-o-n-2-to",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "How does sliding window reduce time complexity from O(n^2) to O(n) for subarray problems?",
+    "answer": "Brute-force approaches recompute cumulative properties for every contiguous subarray using nested loops, leading to O(n^2) time complexity. Sliding window reuses computed results from the previous window by adding the incoming element at the right edge and subtracting the outgoing element from the left edge. This incremental update mechanism allows processing all elements in a single pass across the array.",
+    "example": "Sliding a framed glass across text on paper and updating total word counts by looking only at newly framed words and newly excluded words.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-tail-call-optimization-tco-in-recursive-functions",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is tail call optimization (TCO) in recursive functions?",
+    "answer": "Tail call optimization is a compiler feature where the final operation of a function is a recursive call, allowing the engine to reuse the current stack frame rather than creating a new one. By executing recursive calls in the tail position, space complexity decreases from O(n) call stack depth to O(1) constant stack space. However, JavaScript engines vary in their runtime engine support for ES6 tail call optimization.",
+    "example": "Handing off a work request directly to a colleague without waiting around to receive their answer before finishing your own task.",
+    "code": "function tailFactorial(n, acc = 1) {\n  if (n <= 1) return acc;\n  return tailFactorial(n - 1, n * acc);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-structural-difference-between-breadth-first",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What is the main structural difference between Breadth-First Search (BFS) and Depth-First Search (DFS) on a tree?",
+    "answer": "BFS explores a tree level by level using a queue data structure to visit all nodes at the current depth before moving deeper. In contrast, DFS explores down a branch as far as possible using a stack or recursion before backtracking. BFS guarantees finding the shortest path on unweighted trees, whereas DFS requires less memory on very wide trees.",
+    "example": "BFS is like scanning an organizational chart level by level (CEO, then Vice Presidents, then Directors), while DFS is like investigating one department down to the lowest intern before moving to the next department.",
+    "code": "function nodeDepths(root) {\n  if (!root) return;\n  const queue = [root];\n  while (queue.length > 0) {\n    const node = queue.shift();\n    if (node.left) queue.push(node.left);\n    if (node.right) queue.push(node.right);\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-are-the-space-complexity-characteristics-of-bfs-versus-",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "What are the space complexity characteristics of BFS versus DFS on a balanced binary tree?",
+    "answer": "For a balanced binary tree with N nodes, BFS has a worst-case space complexity of O(N) because the last level holds up to N/2 leaf nodes in the queue. DFS has a worst-case space complexity of O(H) where H is the height of the tree, which evaluates to O(log N) due to call stack depth. Therefore, DFS is significantly more memory-efficient on wide balanced trees.",
+    "example": "Storing memory for BFS on a wide family tree requires tracking every person in a generation at once, while DFS only tracks one direct line of descent at a time.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-in-order-traversal-differ-from-pre-order-and-post-o",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "How does In-Order traversal differ from Pre-Order and Post-Order traversal in a Binary Search Tree (BST)?",
+    "answer": "In-Order traversal visits the left subtree, the current node, and then the right subtree, which processes nodes in ascending sorted order for a BST. Pre-Order processes the current node before its subtrees, making it ideal for creating a copy or clone of a tree structure. Post-Order visits subtrees first before the root, which is useful for bottom-up tasks like tree deletion or evaluating postfix expressions.",
+    "example": "Pre-Order is like listing an outline title before its sub-sections, while Post-Order is like calculating costs of sub-projects before summing them up for the total budget at the root.",
+    "code": "function inOrder(node, result = []) {\n  if (!node) return result;\n  inOrder(node.left, result);\n  result.push(node.val);\n  inOrder(node.right, result);\n  return result;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-a-queue-used-for-bfs-while-a-stack-or-recursion-is-us",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "Why is a Queue used for BFS while a Stack or recursion is used for DFS?",
+    "answer": "BFS relies on the First-In, First-Out (FIFO) property of a queue to process nodes strictly in the order they are discovered across tree levels. DFS relies on the Last-In, First-Out (LIFO) property of a stack to dive deep into child nodes first before returning to sibling branches. Using a queue prevents BFS from diving deeper until all current level siblings are fully processed.",
+    "example": "A queue ensures customers are served in order of arrival like level-by-level inspection, whereas a stack acts like a pile of documents where the most recent sub-task added is addressed next.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-detect-if-a-given-binary-tree-satisfies-the-binar",
+    "topic": "dsa",
+    "level": "Mid",
+    "question": "How do you detect if a given Binary Tree satisfies the Binary Search Tree (BST) property?",
+    "answer": "A tree is a valid BST if every node's value is strictly greater than all values in its left subtree and strictly less than all values in its right subtree. Simply comparing a node with its direct children is insufficient; instead, lower and upper boundary bounds must be passed recursively down the traversal. If any node violates its allowed min-max range, the tree is not a valid BST.",
+    "example": "It is like verifying a strict age hierarchy in a family tree where every ancestor on the left must be strictly younger than the root.",
+    "code": "function isValidBST(node, min = -Infinity, max = Infinity) {\n  if (!node) return true;\n  if (node.val <= min || node.val >= max) return false;\n  return isValidBST(node.left, min, node.val) &&\n         isValidBST(node.right, node.val, max);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-optimal-substructure-and-over",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What is the difference between Optimal Substructure and Overlapping Subproblems in Dynamic Programming?",
+    "answer": "Optimal Substructure means that an optimal solution to a problem can be constructed from optimal solutions of its smaller subproblems. Overlapping Subproblems occurs when a recursive algorithm revisits the exact same subproblems repeatedly rather than generating new ones. Dynamic Programming is only applicable when a problem exhibits both of these properties.",
+    "example": "Finding the shortest route between two cities requires finding the shortest routes between intermediate cities, and those intermediate routes are reused across multiple itinerary plans.",
+    "code": "function fib(n, memo = {}) {\n  if (n <= 1) return n;\n  if (memo[n]) return memo[n];\n  memo[n] = fib(n - 1, memo) + fib(n - 2, memo);\n  return memo[n];\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-top-down-memoization-and-bottom-up-tabulation-approac",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "How do Top-Down (Memoization) and Bottom-Up (Tabulation) approaches differ in Dynamic Programming?",
+    "answer": "Top-Down memoization uses recursion to solve subproblems lazily as needed, caching their results in a table or hash map. Bottom-Up tabulation solves subproblems iteratively starting from base cases and building up to the main problem solution, typically storing results in an array. While top-down can be more intuitive, bottom-up avoids recursion overhead and call stack limits.",
+    "example": "Top-down is like solving an exam by looking up answers in a reference book only when asked, whereas bottom-up is like studying all chapters sequentially before taking the test.",
+    "code": "function fibTab(n) {\n  const dp = [0, 1];\n  for (let i = 2; i <= n; i++) {\n    dp[i] = dp[i - 1] + dp[i - 2];\n  }\n  return dp[n];\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-space-optimization-state-compression-work-in-dynami",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "How does Space Optimization (State Compression) work in Dynamic Programming array problems?",
+    "answer": "Space optimization reduces DP table auxiliary space by realizing that computing state `i` only depends on a fixed number of preceding states (e.g., `i - 1` or `i - 2`). Instead of maintaining a full `N` or `N x M` matrix, the algorithm updates a few primitive variables or a single 1D array. This drops space complexity from `O(N)` to `O(1)` or `O(N x M)` to `O(M)`.",
+    "example": "Calculating monthly savings where today's total only depends on yesterday's balance and income, eliminating the need to track daily receipts for the entire year.",
+    "code": "function fibOptimized(n) {\n  let prev = 0, curr = 1;\n  for (let i = 2; i <= n; i++) {\n    [prev, curr] = [curr, prev + curr];\n  }\n  return curr;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-defines-the-0-1-knapsack-dynamic-programming-pattern",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What defines the 0/1 Knapsack dynamic programming pattern?",
+    "answer": "The 0/1 Knapsack pattern involves making a binary decision—either include (1) or exclude (0)—for each item given a fixed constraint such as weight or total capacity. State definitions usually track `dp[i][w]`, representing the maximum value attainable using a subset of the first `i` items with capacity `w`. It forms the foundational pattern for decision problems like subset sum and partition problems.",
+    "example": "Deciding which items to pack in a limited luggage allowance to maximize utility without exceeding weight limits.",
+    "code": "function knapsack01(weights, values, capacity) {\n  const dp = new Array(capacity + 1).fill(0);\n  for (let i = 0; i < weights.length; i++) {\n    for (let w = capacity; w >= weights[i]; w--) {\n      dp[w] = Math.max(dp[w], dp[w - weights[i]] + values[i]);\n    }\n  }\n  return dp[capacity];\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-interval-dynamic-programming-and-when-is-it-applied",
+    "topic": "dsa",
+    "level": "Senior",
+    "question": "What is Interval Dynamic Programming and when is it applied?",
+    "answer": "Interval DP solves problems by computing optimal solutions for contiguous sub-intervals `[i, j]` of an array or string, systematically growing the interval length `k = j - i + 1`. The transition typically iterates over all possible split points `k` between `i` and `j` to combine sub-results into `dp[i][j]`. It is primarily applied to problems involving matrix chain multiplications, string palindromes, and merging operations.",
+    "example": "Finding the cheapest way to merge several piles of coins pairwise by evaluating all possible sub-interval merge orders.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-controlled-input-in-react",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is a controlled input in React?",
+    "answer": "A controlled input is an input element whose value is bound to and driven by React component state. When users type in the input, an onChange handler updates the state, which then re-renders the input with the new value. This provides a single source of truth for form field state within React.",
+    "example": "A sign-up form where entering a username live updates the profile preview rendered on the screen.",
+    "code": "function NameInput() {\n  const [name, setName] = React.useState(\"\");\n  return (\n    <input type=\"text\" value={name} onChange={(e) => setName(e.target.value)} />\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-handle-multiple-form-inputs-using-a-single-state-",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How do you handle multiple form inputs using a single state object?",
+    "answer": "You can store form fields together as properties in a single state object and use a single event handler for updates. By reading the name and value attributes from event.target, you update state dynamically using computed property names. This keeps form state clean and easily scalable as new fields are added.",
+    "example": "A shipping address form containing separate fields for street, city, and postal code managed by one state object.",
+    "code": "function Form() {\n  const [formData, setFormData] = React.useState({ firstname: \"\", lastname: \"\" });\n  const handleChange = (e) => {\n    setFormData({ ...formData, [e.target.name]: e.target.value });\n  };\n  return <input name=\"firstname\" value={formData.firstname} onChange={handleChange} />;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-prevent-default-form-submission-behavior-in-react",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How do you prevent default form submission behavior in React?",
+    "answer": "Default HTML form submission triggers a browser page refresh or URL navigation. In React, calling event.preventDefault() inside the form's onSubmit handler stops the page reload. This allows React to validate or transmit form data asynchronously using JavaScript.",
+    "example": "Submitting a search query without interrupting background audio playback on a single-page web app.",
+    "code": "function SearchForm() {\n  const handleSubmit = (e) => {\n    e.preventDefault();\n    console.log(\"Submitted\");\n  };\n  return <form onSubmit={handleSubmit}><button type=\"submit\">Search</button></form>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-is-client-side-inline-form-validation-implemented-in-rea",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How is client-side inline form validation implemented in React?",
+    "answer": "Inline form validation checks user input against specific rules either as state updates or during render. Error messages are stored in state or derived conditionally and rendered alongside the relevant form inputs. This provides immediate visual feedback to users before form submission.",
+    "example": "Displaying a red error message below an email input as soon as the user forgets to include an @ symbol.",
+    "code": "function EmailInput() {\n  const [email, setEmail] = React.useState(\"\");\n  const isValid = email.includes(\"@\");\n  return (\n    <div>\n      <input value={email} onChange={(e) => setEmail(e.target.value)} />\n      {!isValid && email.length > 0 && <span>Invalid email address</span>}\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-compound-components-pattern-in-react-and-what-pr",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the Compound Components pattern in React and what problem does it solve?",
+    "answer": "The Compound Components pattern allows a set of components to work together by implicitly sharing state and logic while giving consumers flexibility in markup structure. Instead of passing complex prop configurations to a single parent component, sub-components express UI relationships cleanly. This pattern avoids prop drilling and decouples component structure from logic.",
+    "example": "Building an accordion UI where users can insert custom HTML between headers and panels without breaking state.",
+    "code": "const ToggleContext = React.createContext();\nfunction Toggle({ children }) {\n  const [on, setOn] = React.useState(false);\n  return <ToggleContext.Provider value={{ on, setOn }}>{children}</ToggleContext.Provider>;\n}\nToggle.On = ({ children }) => {\n  const { on } = React.useContext(ToggleContext);\n  return on ? children : null;\n};",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-are-the-primary-rules-and-naming-conventions-for-creati",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What are the primary rules and naming conventions for creating a custom React hook?",
+    "answer": "Custom hooks must start with the prefix 'use' so that React's static analysis tools can automatically check for violations of the Rules of Hooks. They can call other React hooks conditionally or unconditionally at the top level, encapsulated into reusable functions. Custom hooks return stateful logic or values rather than JSX elements.",
+    "example": "Sharing window resizing logic across distinct responsive layout components without duplicating event listeners.",
+    "code": "function useWindowWidth() {\n  const [width, setWidth] = React.useState(window.innerWidth);\n  React.useEffect(() => {\n    const handleResize = () => setWidth(window.innerWidth);\n    window.addEventListener('resize', handleResize);\n    return () => window.removeEventListener('resize', handleResize);\n  }, []);\n  return width;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-have-custom-hooks-largely-replaced-higher-order-componen",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why have Custom Hooks largely replaced Higher-Order Components (HOCs) and Render Props in modern React?",
+    "answer": "Custom Hooks solve cross-cutting logic sharing without adding extra wrapper nodes to the React component tree. Unlike HOCs, custom hooks do not suffer from prop collisions or implicit prop origins that make code hard to trace. They allow logic to be composed directly within functional components cleanly using standard JavaScript execution flow.",
+    "example": "Refactoring a legacy withUser HOC into a useUser custom hook to eliminate deep component hierarchy nesting in React DevTools.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-should-a-custom-hook-return-an-array-tuple-versus-an-ob",
+    "topic": "react",
+    "level": "Mid",
+    "question": "When should a custom hook return an array (tuple) versus an object?",
+    "answer": "Returning an array is ideal when the consumer needs to easily rename the returned values upon destructuring, especially when calling the hook multiple times. Returning an object is better when the hook provides many properties or optional outputs, preventing position-dependent destructuring issues. Choosing between them depends on API readability and the expected number of returned parameters.",
+    "example": "Returning [value, setValue] as a tuple for positional renaming versus returning { data, error, isLoading, refetch } as an object for explicit property naming.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-should-react-context-consumer-logic-be-encapsulated-with",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why should React Context consumer logic be encapsulated within a custom hook?",
+    "answer": "Encapsulating context consumption in a custom hook hides the internal Context object while providing immediate error handling if the hook is called outside its Provider. It provides a cleaner developer API for components by reducing repetitive useContext imports across the codebase. Additionally, it allows default validation and TypeScript type narrowing in one centralized place.",
+    "example": "Preventing application crashes by throwing an explicit error when useAuth is invoked outside of an AuthProvider.",
+    "code": "const AuthContext = React.createContext(null);\nfunction useAuth() {\n  const context = React.useContext(AuthContext);\n  if (!context) {\n    throw new Error(\"useAuth must be used within an AuthProvider\");\n  }\n  return context;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-dynamic-import-and-how-does-react-lazy-use-it-for-co",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is dynamic import() and how does React.lazy use it for code splitting?",
+    "answer": "Dynamic import() is an ECMAScript standard feature that asynchronously fetches JavaScript modules on demand and returns a Promise resolving to the module. React.lazy takes a function executing dynamic import() and wraps it so that the dynamic module can be rendered like a regular React component. This enables bundlers to split application code into smaller chunks, downloading them only when the component actually renders.",
+    "example": "It is like ordering items individually from an online menu as you decide to eat them rather than delivering the entire pantry on your first order.",
+    "code": "import React, { lazy, Suspense } from 'react';\nconst Analytics = lazy(() => import('./Analytics'));\n\nfunction Dashboard() {\n  return (\n    <Suspense fallback={<div>Loading Analytics...</div>}>\n      <Analytics />\n    </Suspense>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-role-of-react-suspense-when-working-with-lazy-lo",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the role of React.Suspense when working with lazy-loaded components?",
+    "answer": "React.Suspense acts as a boundary component that catches pending promises thrown by asynchronous child operations such as React.lazy module requests. While the asynchronous component module is loading over the network, Suspense renders the temporary React node provided in its fallback prop. Once the module code finishes resolving, Suspense unmounts the fallback UI and renders the loaded component.",
+    "example": "It acts like a holding area sign at an airport gate, showing passengers a temporary message until their specific flight plane is ready for boarding.",
+    "code": "import React, { lazy, Suspense } from 'react';\nconst AdminPanel = lazy(() => import('./AdminPanel'));\n\nexport function App() {\n  return (\n    <Suspense fallback={<p>Loading section...</p>}>\n      <AdminPanel />\n    </Suspense>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-handle-chunk-loading-errors-when-lazy-loading-dyn",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How do you handle chunk loading errors when lazy loading dynamic routes?",
+    "answer": "If a dynamic import fails due to network downtime or outdated asset URLs after a new deployment, React.lazy throws an unhandled runtime exception during render. To catch dynamic import failures cleanly without breaking the entire application, lazy components must be wrapped inside a React Error Boundary. The Error Boundary catches the missing chunk error and renders a fallback error UI or prompts the user to reload the page.",
+    "example": "It works like an automated detour sign on a highway when a road section is temporarily blocked, guiding vehicles to retry or take another path.",
+    "code": "import React, { Component } from 'react';\nclass ChunkErrorBoundary extends Component {\n  state = { hasError: false };\n  static getDerivedStateFromError() {\n    return { hasError: true };\n  }\n  render() {\n    if (this.state.hasError) return <button onClick={() => window.location.reload()}>Retry</button>;\n    return this.props.children;\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-route-based-code-splitting-differ-from-component-ba",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does route-based code splitting differ from component-based code splitting in React?",
+    "answer": "Route-based code splitting creates chunk boundaries at page route declarations, delaying loading until the user navigates to that specific route URL. Component-based code splitting targets individual heavy elements inside a single page, such as complex modal dialogs or chart libraries, loading them only when triggered by user interaction. Route-based splitting provides global bundle size reductions, while component-based splitting fine-tunes intra-page performance.",
+    "example": "Route-based splitting downloads distinct chapters of an e-book as you open them, whereas component-based splitting loads interactive inline diagrams only when clicked.",
+    "code": "import React, { lazy, Suspense, useState } from 'react';\nconst SettingsModal = lazy(() => import('./SettingsModal'));\n\nfunction ProfilePage() {\n  const [open, setOpen] = useState(false);\n  return (\n    <div>\n      <button onClick={() => setOpen(true)}>Edit</button>\n      {open && <Suspense fallback={null}><SettingsModal /></Suspense>}\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-you-preload-a-lazy-loaded-route-component-before-the",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How can you preload a lazy-loaded route component before the user navigates to it?",
+    "answer": "Preloading is accomplished by manually calling the dynamic import() function before React attempts to render the dynamic component. Calling import() triggers the browser to download and store the module file in the module cache ahead of time. When the user eventually triggers navigation, React.lazy resolves immediately from the cache without showing a loading spinner.",
+    "example": "It is like pre-heating an oven while preparing ingredients so cooking starts instantly when ready.",
+    "code": "import React, { lazy } from 'react';\nconst loadProfile = () => import('./UserProfile');\nconst UserProfile = lazy(loadProfile);\n\nfunction NavLink() {\n  return (\n    <a href=\"/profile\" onMouseEnter={loadProfile}>\n      User Profile\n    </a>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-architectural-difference-between-react-serv",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What is the main architectural difference between React Server Components (RSC) and traditional Server-Side Rendering (SSR)?",
+    "answer": "SSR renders HTML on the server and sends a complete document that requires full client-side bundle downloading and hydration to become interactive. React Server Components execute exclusively on the server, outputting a serialized Virtual DOM data stream that never ships component code to the client bundle. While SSR operates per-page during initial navigation, RSC integrates into the component tree lifetime and seamlessly blends server and interactive client nodes.",
+    "example": "An e-commerce product page fetches database details inside zero-bundle-size server components while embedding an interactive client component for adding items to the cart.",
+    "code": "export async function ProductDetails({ productId }) {\n  const product = await db.products.findUnique({ where: { id: productId } });\n  return (\n    <section>\n      <h1>{product.name}</h1>\n      <p>{product.description}</p>\n    </section>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-selective-hydration-function-when-combining-streami",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How does selective hydration function when combining Streaming SSR with React Suspense?",
+    "answer": "Selective hydration enables React to stream server-rendered HTML chunks inside Suspense boundaries while progressively hydrating resolved parts of the page. If a user interacts with an unhydrated HTML section, React pauses non-urgent hydration and prioritizes the target section to respond immediately to user input. This breaks the single all-or-nothing hydration bottleneck and substantially improves Time to Interactive.",
+    "example": "A news feed hydrates user comment buttons instantly when tapped, prioritizing that interactive widget over slow loading analytics cards further down the page.",
+    "code": "import { Suspense } from 'react';\n\nexport default function Page() {\n  return (\n    <main>\n      <Header />\n      <Suspense fallback={<Spinner />}>\n        <SlowCommentsSection />\n      </Suspense>\n    </main>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-constraints-apply-to-react-server-components-compared-t",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What constraints apply to React Server Components compared to Client Components?",
+    "answer": "Server Components cannot use stateful hooks such as useState, useEffect, or useReducer, nor can they handle browser DOM event listeners like onClick or onChange. Additionally, they cannot access browser-only globals like window, document, or localStorage. However, Server Components can directly read file systems, databases, and microservices without exposing credentials or heavy utility libraries to the browser.",
+    "example": "A reporting dashboard queries direct database connectors inside a server component without leaking API tokens or SQL driver libraries to client browsers.",
+    "code": "import fs from 'node:fs/promises';\n\nexport async function ServerConfigReader() {\n  const fileContent = await fs.readFile('./config.json', 'utf-8');\n  const config = JSON.parse(fileContent);\n  return <pre>{config.environment}</pre>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-data-serialization-work-when-passing-props-across-t",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How does data serialization work when passing props across the boundary from a Server Component to a Client Component?",
+    "answer": "Props passed from Server Components to Client Components must be serializable into the RSC wire protocol stream, supporting primitives, plain objects, arrays, and React elements. Functions, class instances, Symbols, and non-serializable objects cannot cross this network boundary directly. Developers use Server Actions or pass primitive identifiers when server functionality needs to be triggered from interactive client children.",
+    "example": "A server component passes serializable product JSON data to a client filter slider component while encapsulating mutation logic inside a Server Action.",
+    "code": "'use client';\n\nexport function ItemFilter({ items, onSelect }) {\n  return (\n    <ul>\n      {items.map(item => (\n        <li key={item.id} onClick={() => onSelect(item.id)}>{item.name}</li>\n      ))}\n    </ul>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-do-static-react-server-components-eliminate-hydration-mi",
+    "topic": "react",
+    "level": "Senior",
+    "question": "Why do static React Server Components eliminate hydration mismatch errors for server-rendered HTML?",
+    "answer": "Traditional SSR hydratess all HTML rendered on the server against client component code, leading to mismatches if server and client render outputs differ. Server Components never execute on the client and ship zero component code to the browser runtime. Because the static server DOM tree is never re-evaluated during client hydration, hydration mismatch errors for those purely server-rendered subtrees are completely eliminated.",
+    "example": "A static terms-of-service documentation layout rendered with a heavy markdown parser avoids hydration checks completely on the user browser.",
+    "code": "export function TermsOfService({ markdownText }) {\n  const htmlContent = parseHeavyMarkdown(markdownText);\n  return <div dangerouslySetInnerHTML={{ __html: htmlContent }} />;\n}",
+    "origin": "gemini"
   }
 ]

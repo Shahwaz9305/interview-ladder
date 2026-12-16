@@ -120,3 +120,27 @@ select option {
 .md a { color: var(--accent); text-decoration: underline; }
 .md table { border-collapse: collapse; }
 .md th, .md td { border: 1px solid var(--line); padding: 0.25rem 0.5rem; }
+
+
+@keyframes daily-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes daily-pop {
+  0%   { opacity: 0; transform: translateY(28px) scale(.94) }
+  60%  { opacity: 1; transform: translateY(-4px) scale(1.01) }
+  100% { opacity: 1; transform: none }
+}
+@keyframes daily-shift { from { background-position: 0% 50% } to { background-position: 200% 50% } }
+@keyframes daily-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+
+.daily-backdrop { animation: daily-fade .25s ease-out both }
+.daily-pop { animation: daily-pop .5s cubic-bezier(.2, .8, .2, 1) both }
+.daily-float { animation: daily-float 2.4s ease-in-out infinite }
+.daily-border {
+  background: linear-gradient(110deg, #6366f1, #22d3ee, #a855f7, #6366f1);
+  background-size: 200% 100%;
+  animation: daily-shift 6s linear infinite;
+  box-shadow: 0 24px 60px -24px rgba(99, 102, 241, .55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-backdrop, .daily-pop, .daily-float, .daily-border { animation: none }
+}
