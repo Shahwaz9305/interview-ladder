@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "id": "safe-default-value-fallback-handler",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Safe Default Value Fallback Handler",
+    "use": "Use this utility to set default values on configuration objects while preserving valid falsy values like 0, false, and empty strings.",
+    "code": "function applyDefaults(userSettings, defaultSettings) {\n  const result = {};\n  const keys = Object.keys(defaultSettings);\n  for (let i = 0; i < keys.length; i++) {\n    const key = keys[i];\n    result[key] = userSettings[key] ?? defaultSettings[key];\n  }\n  return result;\n}\n\nconst defaults = { theme: \"light\", retries: 3, debug: false };\nconst userOpts = { retries: 0, debug: true };\nconsole.log(applyDefaults(userOpts, defaults).retries);",
+    "origin": "gemini"
+  },
+  {
+    "id": "strict-equality-array-comparator",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Strict Equality Array Comparator",
+    "use": "Use this function to determine whether two flat arrays contain identical elements in the exact same positions using strict equality.",
+    "code": "function areArraysEqual(arr1, arr2) {\n  if (arr1.length !== arr2.length) {\n    return false;\n  }\n  for (let i = 0; i < arr1.length; i++) {\n    if (arr1[i] !== arr2[i]) {\n      return false;\n    }\n  }\n  return true;\n}\n\nconsole.log(areArraysEqual([1, \"a\", true], [1, \"a\", true]));\nconsole.log(areArraysEqual([1, 2], [1, \"2\"]));",
+    "origin": "gemini"
+  },
+  {
+    "id": "group-array-of-objects-by-property",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Group Array of Objects by Property",
+    "use": "Use this snippet when you need to categorize a flat list of objects into grouped buckets based on a shared property value.",
+    "code": "function groupByCategory(items, key) {\n  return items.reduce((accumulator, item) => {\n    const category = item[key];\n    if (!accumulator[category]) {\n      accumulator[category] = [];\n    }\n    accumulator[category].push(item);\n    return accumulator;\n  }, {});\n}\n\nconst inventory = [\n  { name: \"Apple\", type: \"fruit\" },\n  { name: \"Carrot\", type: \"vegetable\" },\n  { name: \"Banana\", type: \"fruit\" }\n];\n\nconst grouped = groupByCategory(inventory, \"type\");",
+    "origin": "gemini"
+  },
+  {
+    "id": "clean-and-filter-unique-array-values",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Clean and Filter Unique Array Values",
+    "use": "Use this snippet to sanitize raw string inputs, filter out null or undefined values, and eliminate duplicate entries from an array.",
+    "code": "function getUniqueCleanedValues(arr) {\n  return arr\n    .filter(val => val !== null && val !== undefined)\n    .map(val => String(val).trim().toLowerCase())\n    .filter((val, index, self) => self.indexOf(val) === index);\n}\n\nconst rawInput = [\"  Apple \", null, \"BANANA\", \"apple\", undefined, \" banana \"];\nconst result = getUniqueCleanedValues(rawInput);\nconsole.log(result);",
+    "origin": "gemini"
+  },
+  {
+    "id": "merge-default-settings-with-options",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Merge Default Settings with Options",
+    "use": "Use this function to safely apply user-provided configuration options over baseline default values without modifying the original objects.",
+    "code": "function createConfig(customOptions = {}) {\n  const defaults = {\n    theme: \"light\",\n    showSidebar: true,\n    fontSize: 14\n  };\n\n  return {\n    ...defaults,\n    ...customOptions\n  };\n}\n\nconst userOptions = { theme: \"dark\" };\nconst finalConfig = createConfig(userOptions);\nconsole.log(finalConfig.theme);\nconsole.log(finalConfig.showSidebar);",
+    "origin": "gemini"
+  },
+  {
+    "id": "omit-specific-object-keys-with-rest-syntax",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Omit Specific Object Keys with Rest Syntax",
+    "use": "Use this pattern to remove sensitive or unwanted properties from an object before processing or returning data.",
+    "code": "function extractPublicProfile(userRecord) {\n  const { password, token, ...publicProfile } = userRecord;\n  return publicProfile;\n}\n\nconst rawUser = {\n  id: 101,\n  username: \"alex_dev\",\n  password: \"secret123\",\n  token: \"abc-xyz-987\"\n};\n\nconst cleanUser = extractPublicProfile(rawUser);\nconsole.log(cleanUser.username);\nconsole.log(cleanUser.password);",
+    "origin": "gemini"
+  },
+  {
+    "id": "title-case-string-formatter",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Title Case String Formatter",
+    "use": "Use this function when formatting user input or clean headers so each word starts with a capital letter.",
+    "code": "function toTitleCase(str) {\n  if (!str) return \"\";\n  return str\n    .toLowerCase()\n    .split(\" \")\n    .map(word => word.charAt(0).toUpperCase() + word.slice(1))\n    .join(\" \");\n}\n\nconst input = \"hello world from javascript\";\nconst formatted = toTitleCase(input);\nconsole.log(formatted);",
+    "origin": "gemini"
+  },
+  {
+    "id": "days-between-dates-calculator",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Days Between Dates Calculator",
+    "use": "Use this utility function to calculate the number of calendar days between two given dates.",
+    "code": "function getDaysBetween(date1, date2) {\n  const ONE_DAY = 1000 * 60 * 60 * 24;\n  const d1 = new Date(date1);\n  const d2 = new Date(date2);\n  const diffTime = Math.abs(d2.getTime() - d1.getTime());\n  return Math.floor(diffTime / ONE_DAY);\n}\n\nconst start = \"2025-01-01\";\nconst end = \"2025-01-15\";\nconsole.log(getDaysBetween(start, end));",
+    "origin": "gemini"
+  },
+  {
+    "id": "event-delegation-dynamic-list-listener",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "Event Delegation Dynamic List Listener",
+    "use": "Use this helper function to handle click events efficiently across dynamically created list items without binding individual event listeners to each child node.",
+    "code": "function delegateListClick(containerId, targetSelector, callback) {\n  const container = document.getElementById(containerId);\n  if (!container) return;\n  container.addEventListener(\"click\", (event) => {\n    const matchedTarget = event.target.closest(targetSelector);\n    if (matchedTarget && container.contains(matchedTarget)) {\n      callback(matchedTarget, event);\n    }\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "dom-element-class-switcher-utility",
+    "topic": "javascript",
+    "level": "Beginner",
+    "title": "DOM Element Class Switcher Utility",
+    "use": "Use this function to manage active visual selection states in navigation menus or tab bars by deactivating peer elements.",
+    "code": "function setActiveItem(elementsList, selectedElement, activeClass) {\n  elementsList.forEach((element) => {\n    if (element === selectedElement) {\n      element.classList.add(activeClass);\n    } else {\n      element.classList.remove(activeClass);\n    }\n  });\n}",
+    "origin": "gemini"
+  }
+]

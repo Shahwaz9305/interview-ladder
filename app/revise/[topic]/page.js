@@ -42,6 +42,9 @@ export default async function RevisePage({ params, searchParams }) {
       <Link href={`/cheatsheet/${topic}`} className="mb-4 ml-2 inline-block rounded-full border border-[color:var(--line)] px-3 py-1 text-sm hover:border-[color:var(--accent)]">
         Printable cheat sheet →
       </Link>
+      <Link href={`/asked/${topic}`} className="mb-4 ml-2 inline-block rounded-full border border-[color:var(--line)] px-3 py-1 text-sm hover:border-[color:var(--accent)]">
+        Most asked questions →
+      </Link>
 
       {points.length > 0 && (
         <section className="card mb-6 p-5">
