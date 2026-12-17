@@ -1597,5 +1597,715 @@
     "why": "Streaming SSR sends ready HTML chunks immediately over the HTTP connection while placing Suspense markers for pending asynchronous data sections.",
     "verified": false,
     "origin": "gemini"
+  },
+  {
+    "id": "console-log-null-undefined-22a71b42",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(null == undefined);\nconsole.log(null === undefined);\nconsole.log(0 == false);\nconsole.log(\"\" == 0);",
+    "answer": "true\nfalse\ntrue\ntrue",
+    "why": "Loose equality (==) treats null and undefined as equal to each other, and coerces booleans and empty strings to 0. Strict equality (===) evaluates to false because null and undefined are different types.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "console-log-hello-0-e85553cd",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(\"hello\" && 0);\nconsole.log(0 || \"fallback\");\nconsole.log(\"\" ?? \"default\");\nconsole.log(null ?? \"default\");",
+    "answer": "0\nfallback\n\ndefault",
+    "why": "Logical AND returns the first falsy operand (0), logical OR skips falsy 0 to return 'fallback', and nullish coalescing (??) preserves the empty string while replacing null with 'default'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "console-log-20-3-1a79ef96",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(\"20\" > \"3\");\nconsole.log(\"20\" > 3);\nconsole.log(true + false);\nconsole.log(\"5\" - 2);",
+    "answer": "false\ntrue\n1\n3",
+    "why": "Comparing two strings performs a character-by-character Unicode comparison where '2' is smaller than '3'. When comparing strings with numbers or executing arithmetic, operands are coerced to numbers.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "console-log-ee3de8f0",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(![]);\nconsole.log(!![]);\nconsole.log(!\"\");\nconsole.log(!!0);",
+    "answer": "false\ntrue\ntrue\nfalse",
+    "why": "Arrays are truthy objects, so negating an empty array produces false and double negation produces true. Empty strings and 0 are falsy values, so negating an empty string gives true and double negating 0 gives false.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-nums-1-2-3-0785b5e4",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const nums = [1, 2, 3];\nconst doubled = nums.map(x => x * 2);\nconsole.log(nums.length);\nconsole.log(doubled[0]);\nconsole.log(doubled[2]);",
+    "answer": "3\n2\n6",
+    "why": "The map method creates a new array without modifying the original nums array. The doubled array contains each element multiplied by 2 ([2, 4, 6]).",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-numbers-10-20-30-a176170d",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const numbers = [10, 20, 30];\nconst total = numbers.reduce((acc, current) => {\n  return acc + current;\n}, 5);\nconsole.log(total);",
+    "answer": "65",
+    "why": "The reduce method starts with an initial accumulator value of 5 and adds each element of the numbers array (10, 20, 30) sequentially to reach 65.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-words-apple-banana-kiwi-2455b1f3",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const words = [\"apple\", \"banana\", \"kiwi\"];\nconst longWords = words.filter(word => word.length > 10);\nconsole.log(longWords.length);\nconsole.log(Array.isArray(longWords));",
+    "answer": "0\ntrue",
+    "why": "No string in words has a length greater than 10, so filter returns an empty array. An empty array has a length of 0 and is confirmed as an array by Array.isArray.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-original-1-2-3-4d5027ba",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const original = [1, 2, 3];\nconst result = original.map(x => {\n  if (x > 1) return x;\n});\nconsole.log(result[0]);\nconsole.log(result[1]);",
+    "answer": "undefined\n2",
+    "why": "The map callback does not explicitly return a value for 1, which evaluates to undefined. For index 1 (value 2), it explicitly returns 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-colors-red-green-59ec925c",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const colors = [\"red\", \"green\"];\nconst [primary, secondary, tertiary = \"blue\", ...others] = colors;\nconsole.log(primary);\nconsole.log(tertiary);\nconsole.log(others.length);",
+    "answer": "red\nblue\n0",
+    "why": "primary receives red and secondary receives green. Since tertiary is missing in colors, it takes default value blue, while rest parameter others gathers remaining elements into an empty array.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-base-a-1-b-2-3f6f23fd",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const base = { a: 1, b: 2 };\nconst merged = { b: 10, ...base, c: 30 };\nconsole.log(merged.a);\nconsole.log(merged.b);\nconsole.log(merged.c);",
+    "answer": "1\n2\n30",
+    "why": "Spreading base after b: 10 overrides the property b with value 2. Property a comes from base and c is assigned directly.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-user-id-42-profile-username-alex-fa1ea197",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const user = { id: 42, profile: { username: \"alex\" } };\nconst { profile: { username: handle } } = user;\nconsole.log(handle);\nconsole.log(typeof profile);",
+    "answer": "alex\nundefined",
+    "why": "Nested destructuring renames profile.username to variable handle. No local variable named profile is declared in scope, evaluating typeof profile to undefined.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-sum-first-second-rest-e12f66dc",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "function sum(first, second, ...rest) {\n  console.log(first + second);\n  console.log(rest.length);\n}\nconst numbers = [5, 10, 15, 20];\nsum(...numbers);",
+    "answer": "15\n2",
+    "why": "Spreading numbers passes 5 as first, 10 as second, and 15, 20 into rest. Calculating first + second yields 15, and rest holds two remaining elements.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-text-javascript-6d0016b3",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const text = \"JavaScript\";\nconsole.log(text.slice(0, 4));\nconsole.log(text.slice(-6));",
+    "answer": "Java\nScript",
+    "why": "slice(0, 4) extracts characters from index 0 up to 4 ('Java'), while negative index -6 extracts the last 6 characters ('Script').",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-word-hello-e3d916df",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const word = \"hello\";\nconst result = word.padStart(8, \"*\").padEnd(10, \"!\");\nconsole.log(result);\nconsole.log(word.length);",
+    "answer": "***hello!!\n5",
+    "why": "padStart(8, '*') adds 3 asterisks before 'hello' making length 8, then padEnd(10, '!') appends 2 exclamation marks to reach length 10; the original string length remains 5.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-name-alice-df94833d",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const name = \"Alice\";\nconst score = 40;\nconst msg = `${name} scored ${score + 10} points`;\nconsole.log(msg);\nconsole.log(typeof msg);",
+    "answer": "Alice scored 50 points\nstring",
+    "why": "Template literals evaluate expressions inside `${}` so score + 10 becomes 50, resulting in a single string of type 'string'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-str-apple-banana-cherry-c38b2ce9",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const str = \"apple,banana,cherry\";\nconst parts = str.split(\",\");\nconsole.log(parts.length);\nconsole.log(parts[1].toUpperCase());",
+    "answer": "3\nBANANA",
+    "why": "split(',') turns the string into an array of 3 elements, and index 1 retrieves 'banana' which is converted to uppercase.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-parentnode-name-parent-parent-null-ec8e01be",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const parentNode = { name: \"parent\", parent: null };\nconst childNode = { name: \"child\", parent: parentNode };\nfunction dispatchEvent(node) {\n  console.log(node.name);\n  if (node.parent) {\n    dispatchEvent(node.parent);\n  }\n}\ndispatchEvent(childNode);",
+    "answer": "child\nparent",
+    "why": "The dispatchEvent function recursively logs the current node name first and then bubbles up to log the parent node's name.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-listitems-item-a-item-b-item-c-aeab4f58",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const listItems = [\"Item A\", \"Item B\", \"Item C\"];\nfunction simulateClick(index) {\n  if (index >= 0 && index < listItems.length) {\n    console.log(\"Clicked: \" + listItems[index]);\n  }\n}\nsimulateClick(1);",
+    "answer": "Clicked: Item B",
+    "why": "The index 1 corresponds to the second item in the listItems array, outputting 'Clicked: Item B'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-ispropagationstopped-false-b6a9f295",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "let isPropagationStopped = false;\nfunction childHandler() {\n  console.log(\"Child Handler\");\n  isPropagationStopped = true;\n}\nfunction parentHandler() {\n  if (!isPropagationStopped) {\n    console.log(\"Parent Handler\");\n  }\n}\nchildHandler();\nparentHandler();",
+    "answer": "Child Handler",
+    "why": "The child handler executes first and sets isPropagationStopped to true, which prevents the parent handler from logging its text.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-classes-new-set-btn-6d0f2a15",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const classes = new Set([\"btn\"]);\nclasses.add(\"active\");\nclasses.delete(\"active\");\nconsole.log(classes.has(\"active\"));\nconsole.log(classes.has(\"btn\"));",
+    "answer": "false\ntrue",
+    "why": "Adding 'active' and immediately deleting it leaves only 'btn' in the Set, resulting in false and then true.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-settings-timeout-0-title-f8b9d5a3",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const settings = { timeout: 0, title: '' };\nconst timeout = settings.timeout ?? 1000;\nconst title = settings.title || 'Untitled';\nconsole.log(timeout);\nconsole.log(title);",
+    "answer": "0\nUntitled",
+    "why": "The nullish coalescing operator (??) returns 0 because 0 is not null or undefined. The logical OR operator (||) returns 'Untitled' because an empty string is falsy.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-count-a66463c4",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "let count;\ncount ??= 10;\nlet max = 0;\nmax ||= 100;\nconsole.log(count);\nconsole.log(max);",
+    "answer": "10\n100",
+    "why": "The variable count is undefined, so ??= assigns 10 to it. The variable max is 0, which is falsy, so ||= replaces 0 with 100.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-setup-name-anonymous-role-user-fc21be8f",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "function setup(name = 'Anonymous', role = 'User') {\n  console.log(name);\n  console.log(role);\n}\nsetup(undefined, null);",
+    "answer": "Anonymous\nnull",
+    "why": "Passing undefined triggers the default parameter value 'Anonymous'. Passing null explicitly overrides default parameters, resulting in null.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-user-details-id-5-735379b5",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const user = { details: { id: 5 } };\nconsole.log(user?.details?.id);\nconsole.log(user?.profile?.age);\nconsole.log(user?.getRole?.());",
+    "answer": "5\nundefined\nundefined",
+    "why": "user?.details?.id resolves to 5. Accessing profile or getRole on non-existent properties safely short-circuits and returns undefined instead of throwing an error.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "var-value-10-3eb509ac",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "var value = 10;\nfunction printValue() {\n  console.log(value);\n  var value = 20;\n}\nprintValue();",
+    "answer": "undefined",
+    "why": "Inside `printValue`, the local variable declaration `var value` is hoisted to the top of the function scope with an initial value of `undefined`. This shadows the outer variable `value`, so `console.log(value)` prints `undefined` before assignment.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "greet-fd7985ee",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "greet();\ntry {\n  speak();\n} catch (e) {\n  console.log('error');\n}\nfunction greet() {\n  console.log('hello');\n}\nvar speak = function() {\n  console.log('world');\n};",
+    "answer": "hello\nerror",
+    "why": "The function declaration `greet` is fully hoisted and executable. However, `speak` is a `var` variable hoisted as `undefined`, so invoking `speak()` throws a `TypeError`, which is caught and logs `'error'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "console-log-typeof-identifier-dcba71eb",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "console.log(typeof identifier);\nvar identifier = 'defined';\nfunction identifier() {\n  return 1;\n}\nconsole.log(typeof identifier);",
+    "answer": "function\nstring",
+    "why": "During creation, the function declaration hoists over the variable declaration, setting `identifier` to a function. When execution runs, `var identifier = 'defined'` reassigns it to a string.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-rate-5-3136d05f",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "let rate = 5;\nfunction calculate(val = rate, rate = 10) {\n  return val + rate;\n}\ntry {\n  calculate();\n} catch (e) {\n  console.log('tdz error');\n}",
+    "answer": "tdz error",
+    "why": "Parameter default values evaluate in their own scope from left to right. When `val = rate` runs, it references the parameter `rate` which is still in its Temporal Dead Zone, throwing a `ReferenceError`.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-add-x-y-x-y-2cf77264",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const add = x => y => x + y;\nconst addFive = add(5);\nconsole.log(addFive(3));\nconsole.log(add(10)(20));",
+    "answer": "8\n30",
+    "why": "The function 'add' returns an inner function retaining 'x' via closure. Calling addFive(3) evaluates 5 + 3 = 8, and add(10)(20) evaluates 10 + 20 = 30.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-pipe-fns-val-fns-reduce-acc-fn-fn-acc-val-b9d4d946",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const pipe = (...fns) => val => fns.reduce((acc, fn) => fn(acc), val);\nconst double = x => x * 2;\nconst square = x => x * x;\nconst subtractThree = x => x - 3;\nconst process = pipe(double, square, subtractThree);\nconsole.log(process(3));",
+    "answer": "33",
+    "why": "The pipeline runs left-to-right: double(3) yields 6, square(6) yields 36, and subtractThree(36) yields 33.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-withlogging-fn-args-8e292348",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const withLogging = fn => (...args) => {\n  const result = fn(...args);\n  return result * 2;\n};\nconst sum = (a, b) => a + b;\nconst wrappedSum = withLogging(sum);\nconsole.log(wrappedSum(2, 3));\nconsole.log(wrappedSum(1, 4));",
+    "answer": "10\n10",
+    "why": "wrappedSum calls sum(a, b) and multiplies the result by 2. Both sum(2, 3) * 2 and sum(1, 4) * 2 evaluate to 10.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-currythree-f-a-b-c-f-a-b-c-7a5a81c5",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const curryThree = f => a => b => c => f(a, b, c);\nconst volume = (l, w, h) => l * w * h;\nconst curriedVolume = curryThree(volume);\nconst baseTen = curriedVolume(10);\nconst baseTenHeightFive = baseTen(5);\nconsole.log(baseTenHeightFive(2));\nconsole.log(baseTen(2)(3));",
+    "answer": "100\n60",
+    "why": "baseTenHeightFive(2) calculates 10 * 5 * 2 = 100. Calling baseTen(2)(3) calculates 10 * 2 * 3 = 60.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-countgen-747cf530",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "function* countGen() {\n  yield 10;\n  yield 20;\n  return 30;\n}\nconst gen = countGen();\nconsole.log(gen.next().value);\nconsole.log(gen.next().value);\nconsole.log(gen.next().value);\nconsole.log(gen.next().done);",
+    "answer": "10\n20\n30\ntrue",
+    "why": "The first two next() calls yield values 10 and 20. The third call captures the return value 30 with done: true, causing the final next() call to return done: true with undefined value.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-sym1-symbol-key-f5c73838",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const sym1 = Symbol('key');\nconst sym2 = Symbol('key');\nconst obj = {\n  [sym1]: 'alpha',\n  [sym2]: 'beta',\n  key: 'gamma'\n};\nconsole.log(Object.keys(obj).length);\nconsole.log(obj[sym1]);",
+    "answer": "1\nalpha",
+    "why": "Object.keys ignores Symbol properties and counts only string keys, resulting in 1. Symbol keys remain distinct despite having the same description.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-echo-f87e5f1b",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "function* echo() {\n  const x = yield 1;\n  const y = yield x + 2;\n  yield y + 3;\n}\nconst g = echo();\nconsole.log(g.next().value);\nconsole.log(g.next(5).value);\nconsole.log(g.next(10).value);",
+    "answer": "1\n7\n13",
+    "why": "The first next() yields 1. Passing 5 into the second next() sets x to 5 and yields 5 + 2 = 7. Passing 10 into the third next() sets y to 10 and yields 10 + 3 = 13.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-iterable-8163e28b",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const iterable = {\n  *[Symbol.iterator]() {\n    yield 'A';\n    yield 'B';\n  }\n};\nconsole.log([...iterable].join(''));",
+    "answer": "AB",
+    "why": "Spread syntax uses the Symbol.iterator method to extract yielded elements into an array, which is then joined into a string.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-prototype-mycall-function-context-args-0c91e633",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "Function.prototype.myCall = function(context, ...args) {\n  context = context || globalThis;\n  const fnSymbol = Symbol();\n  context[fnSymbol] = this;\n  const result = context[fnSymbol](...args);\n  delete context[fnSymbol];\n  return result;\n};\nfunction show(a, b) {\n  console.log(this.val + a + b);\n}\nshow.myCall({ val: 10 }, 5, 2);",
+    "answer": "17",
+    "why": "The polyfill temporarily binds function `show` to the provided context `{ val: 10 }` using a unique symbol property. Executing it computes 10 + 5 + 2, resulting in 17.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "if-array-prototype-myfilter-1240803e",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "if (!Array.prototype.myFilter) {\n  Array.prototype.myFilter = function(cb) {\n    const res = [];\n    for (let i = 0; i < this.length; i++) {\n      if (cb(this[i], i, this)) res.push(this[i]);\n    }\n    return res;\n  };\n}\nconst arr = [1, 2, 3, 4, 5];\nconst evens = arr.myFilter(n => n % 2 === 0);\nconsole.log(evens.length);\nconsole.log(evens[0]);",
+    "answer": "2\n2",
+    "why": "The `myFilter` custom polyfill evaluates all even numbers from `[1, 2, 3, 4, 5]`, producing `[2, 4]`. The length is 2 and the first element is 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-fakedebounce-fn-b16b12b6",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "function fakeDebounce(fn) {\n  let timerId = null;\n  return function(val) {\n    if (timerId !== null) {\n      console.log('cancelled ' + timerId);\n    }\n    timerId = val;\n    fn(val);\n  };\n}\nconst d = fakeDebounce(v => console.log('run ' + v));\nd(1);\nd(2);",
+    "answer": "run 1\ncancelled 1\nrun 2",
+    "why": "The first call `d(1)` sets `timerId = 1` and logs 'run 1'. The second call `d(2)` detects `timerId !== null`, logs 'cancelled 1', updates `timerId = 2`, and logs 'run 2'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-target-c348d0dc",
+    "topic": "javascript",
+    "level": "Senior",
+    "code": "const target = {\n  _val: 42,\n  get val() { return this._val; }\n};\nconst handler = {\n  get(target, prop, receiver) {\n    if (prop === '_val') return 100;\n    return Reflect.get(target, prop, receiver);\n  }\n};\nconst proxy = new Proxy(target, handler);\nconsole.log(proxy.val);",
+    "answer": "100",
+    "why": "Reflect.get passing receiver maintains the proxy context for 'this' in the getter. When the getter reads 'this._val', it re-enters the proxy's get trap, returning 100.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-target-count-1-93a17c91",
+    "topic": "javascript",
+    "level": "Senior",
+    "code": "const target = { count: 1 };\nconst { proxy, revoke } = Proxy.revocable(target, {\n  set(target, prop, val, receiver) {\n    return Reflect.set(target, prop, val * 2, receiver);\n  }\n});\nproxy.count = 5;\nconsole.log(proxy.count);\nrevoke();\ntry {\n  console.log(proxy.count);\n} catch (e) {\n  console.log('Revoked');\n}",
+    "answer": "10\nRevoked",
+    "why": "The set trap doubles the assigned value to 10. After calling revoke(), any property access throws a TypeError, triggering the catch block.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-base-10678568",
+    "topic": "javascript",
+    "level": "Senior",
+    "code": "function Base() {\n  this.id = 'base';\n}\nfunction Custom() {\n  this.id = 'custom';\n}\nCustom.prototype.type = 'custom_type';\nconst obj = Reflect.construct(Base, [], Custom);\nconsole.log(obj.id);\nconsole.log(obj.type);",
+    "answer": "base\ncustom_type",
+    "why": "Reflect.construct executes constructor Base (setting this.id = 'base'), but assigns Custom.prototype as the prototype of the new instance.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-wm-new-weakmap-476d8230",
+    "topic": "javascript",
+    "level": "Senior",
+    "code": "const wm = new WeakMap();\nlet key1 = { name: 'A' };\nlet key2 = { name: 'A' };\nwm.set(key1, 10);\nwm.set(key2, 20);\nconsole.log(wm.get(key1));\nconsole.log(wm.get({ name: 'A' }));",
+    "answer": "10\nundefined",
+    "why": "WeakMap keys are matched by reference identity, not structural content. The inline object { name: 'A' } is a distinct reference not stored in the WeakMap.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-createvirtualnode-type-props-children-abbaa24e",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function createVirtualNode(type, props, ...children) {\n  return { type, props: { ...props, children: children.flat() } };\n}\nconst vnode = createVirtualNode('div', { id: 'main' }, 'Hello', 'World');\nconsole.log(vnode.type);\nconsole.log(vnode.props.id);\nconsole.log(vnode.props.children.join(' '));",
+    "answer": "div\nmain\nHello World",
+    "why": "The createVirtualNode function constructs a plain JavaScript object mimicking a Virtual DOM element structure, logging its node type, id prop, and joined child strings.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-diffprops-oldprops-newprops-a8dd5b83",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function diffProps(oldProps, newProps) {\n  const changes = [];\n  for (const key in newProps) {\n    if (oldProps[key] !== newProps[key]) {\n      changes.push(key);\n    }\n  }\n  return changes;\n}\nconst prev = { className: 'btn', disabled: false, id: 'a' };\nconst next = { className: 'btn active', disabled: true, id: 'a' };\nconst diffs = diffProps(prev, next);\ndiffs.forEach(key => console.log(key));",
+    "answer": "className\ndisabled",
+    "why": "The diffProps helper compares property values between old and new prop objects, logging the property keys whose values changed.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-renderelement-element-47177d9c",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function renderElement(element) {\n  if (typeof element === 'string') return element;\n  const children = Array.isArray(element.props.children)\n    ? element.props.children.map(renderElement).join('')\n    : renderElement(element.props.children);\n  return `<${element.type}>${children}</${element.type}>`;\n}\nconst tree = {\n  type: 'p',\n  props: { children: 'Virtual DOM' }\n};\nconsole.log(renderElement(tree));",
+    "answer": "<p>Virtual DOM</p>",
+    "why": "The renderElement function recursively traverses a Virtual DOM node representation and serializes it into an HTML string.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-evaluatejsxexpression-hasuser-username-61c4ef95",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function evaluateJsxExpression(hasUser, userName) {\n  const element = {\n    type: 'div',\n    children: hasUser ? userName : 'Guest'\n  };\n  return element.children;\n}\nconsole.log(evaluateJsxExpression(true, 'Alice'));\nconsole.log(evaluateJsxExpression(false, 'Bob'));",
+    "answer": "Alice\nGuest",
+    "why": "The function evaluates a ternary logic expression commonly used in JSX and returns the computed child text based on the boolean condition.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateeventpropagation-082adb43",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function simulateEventPropagation() {\n  const logs = [];\n  const parentHandler = (e) => logs.push('Parent: ' + e.type);\n  const childHandler = (e) => logs.push('Child: ' + e.type);\n\n  const event = { type: 'click' };\n  childHandler(event);\n  parentHandler(event);\n\n  logs.forEach(l => console.log(l));\n}\nsimulateEventPropagation();",
+    "answer": "Child: click\nParent: click",
+    "why": "When an event occurs on a child element, the child handler executes first before bubbling up to trigger the parent handler.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatestatelifting-8ccc8a16",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function simulateStateLifting() {\n  let activeTab = 'home';\n  function setActiveTab(newTab) {\n    activeTab = newTab;\n    render();\n  }\n  function TabButton({ name, onSelect }) {\n    onSelect(name);\n  }\n  function render() {\n    console.log('Active tab:', activeTab);\n  }\n  render();\n  TabButton({ name: 'profile', onSelect: setActiveTab });\n}\nsimulateStateLifting();",
+    "answer": "Active tab: home\nActive tab: profile",
+    "why": "Initial rendering logs 'Active tab: home', then TabButton calls onSelect which updates activeTab and triggers render to log 'Active tab: profile'.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatecallbackdata-59b9626f",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function simulateCallbackData() {\n  function Parent() {\n    const handleItemSelect = (id, label) => {\n      console.log(id);\n      console.log(label);\n    };\n    Child({ onItemClick: handleItemSelect });\n  }\n  function Child({ onItemClick }) {\n    onItemClick(42, 'Laptop');\n  }\n  Parent();\n}\nsimulateCallbackData();",
+    "answer": "42\nLaptop",
+    "why": "Child component executes the onItemClick callback with arguments 42 and 'Laptop', which Parent receives and prints sequentially.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatemultiplestateupdaters-3a66df41",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function simulateMultipleStateUpdaters() {\n  let count = 0;\n  const increment = (step) => {\n    count += step;\n    console.log(count);\n  };\n  function CounterButtons({ onAdd }) {\n    onAdd(1);\n    onAdd(5);\n  }\n  CounterButtons({ onAdd: increment });\n}\nsimulateMultipleStateUpdaters();",
+    "answer": "1\n6",
+    "why": "The component calls onAdd with step 1 (count becomes 1) and then with step 5 (count becomes 6), logging each updated value.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-formatcssmoduleclass-componentname-localclass-4f569e32",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function formatCssModuleClass(componentName, localClass) {\n  const hash = (componentName + '_' + localClass).length * 42;\n  return `${componentName}_${localClass}__${hash}`;\n}\n\nconsole.log(formatCssModuleClass('Button', 'primary'));\nconsole.log(formatCssModuleClass('Card', 'container'));",
+    "answer": "Button_primary__546\nCard_container__588",
+    "why": "The function calculates a deterministic hash number based on string lengths and outputs formatted scoped class names similar to CSS Modules.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-generatetailwindclasses-base-active-disabled-69062463",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function generateTailwindClasses(base, active, disabled) {\n  const classes = [base];\n  if (active) classes.push('bg-blue-500', 'text-white');\n  if (disabled) classes.push('opacity-50', 'cursor-not-allowed');\n  return classes.join(' ');\n}\n\nconsole.log(generateTailwindClasses('p-4 rounded', true, false));\nconsole.log(generateTailwindClasses('p-4 rounded', false, true));",
+    "answer": "p-4 rounded bg-blue-500 text-white\np-4 rounded opacity-50 cursor-not-allowed",
+    "why": "The utility evaluates boolean arguments to conditionally append Tailwind class names, producing space-delimited output strings.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-evaluatestyledprops-props-364447d8",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function evaluateStyledProps(props) {\n  const bg = props.primary ? 'blue' : props.secondary ? 'gray' : 'white';\n  const size = props.size === 'large' ? '16px' : '12px';\n  return `bg:${bg};padding:${size}`;\n}\n\nconsole.log(evaluateStyledProps({ primary: true, size: 'large' }));\nconsole.log(evaluateStyledProps({ secondary: true }));",
+    "answer": "bg:blue;padding:16px\nbg:gray;padding:12px",
+    "why": "The styling evaluator reads props in order: the first object resolves primary to blue with large padding, and the second resolves secondary to gray with default padding.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-mergeclasses-classlist-7afbed90",
+    "topic": "react",
+    "level": "Beginner",
+    "code": "function mergeClasses(...classList) {\n  return classList.filter(Boolean).join(' ');\n}\n\nconst isHovered = false;\nconst isActive = true;\n\nconsole.log(mergeClasses('btn', isHovered && 'btn-hover', isActive && 'btn-active'));\nconsole.log(mergeClasses('card', null, undefined, 'shadow-md'));",
+    "answer": "btn btn-active\ncard shadow-md",
+    "why": "The helper filters out falsy values like false, null, and undefined, combining the remaining active CSS class strings with single space separators.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateuseref-b9fe5294",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateUseRef() {\n  let state = 0;\n  const ref = { current: 0 };\n  function render(newState) {\n    state = newState;\n    ref.current += 1;\n    console.log(`state:${state},ref:${ref.current}`);\n  }\n  render(1);\n  render(2);\n  render(2);\n}\nsimulateUseRef();",
+    "answer": "state:1,ref:1\nstate:2,ref:2\nstate:2,ref:3",
+    "why": "Mutating ref.current persists counter values across render executions without resetting ref.current.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateusememo-2ca1df98",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateUseMemo() {\n  let lastDeps = null;\n  let memoizedValue = null;\n  function useMemo(factory, deps) {\n    const hasChanged = !lastDeps || deps.some((dep, i) => dep !== lastDeps[i]);\n    if (hasChanged) {\n      memoizedValue = factory();\n      lastDeps = deps;\n      console.log('calculated');\n    } else {\n      console.log('cached');\n    }\n    return memoizedValue;\n  }\n  useMemo(() => 10 * 2, [1]);\n  useMemo(() => 10 * 2, [1]);\n  useMemo(() => 10 * 3, [2]);\n}\nsimulateUseMemo();",
+    "answer": "calculated\ncached\ncalculated",
+    "why": "useMemo re-executes the factory function only when items in the dependency array change compared to the previous invocation.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateusereducer-05694c9c",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateUseReducer() {\n  function reducer(state, action) {\n    switch (action.type) {\n      case 'add': return { count: state.count + action.value };\n      case 'reset': return { count: 0 };\n      default: return state;\n    }\n  }\n  let state = { count: 5 };\n  console.log(state.count);\n  state = reducer(state, { type: 'add', value: 3 });\n  console.log(state.count);\n  state = reducer(state, { type: 'reset' });\n  console.log(state.count);\n}\nsimulateUseReducer();",
+    "answer": "5\n8\n0",
+    "why": "The reducer function accepts current state and an action object, synchronously outputting the next state object based on the switch condition.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateusecallbackrefequality-5aebee53",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateUseCallbackRefEquality() {\n  function createHandler(id) {\n    return () => console.log('ID:', id);\n  }\n  const fn1 = createHandler(1);\n  const fn2 = createHandler(1);\n  const fn3 = fn1;\n  console.log(fn1 === fn2);\n  console.log(fn1 === fn3);\n}\nsimulateUseCallbackRefEquality();",
+    "answer": "false\ntrue",
+    "why": "Re-creating function instances generates distinct memory references evaluating to false, while retaining the existing function reference preserves strict equality.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatediff-oldtree-newtree-32442bfc",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateDiff(oldTree, newTree) {\n  const operations = [];\n  if (oldTree.type !== newTree.type) {\n    operations.push(\"REPLACE_NODE\");\n  } else {\n    operations.push(\"UPDATE_NODE\");\n  }\n  console.log(operations[0]);\n}\n\nsimulateDiff({ type: \"div\" }, { type: \"section\" });\nsimulateDiff({ type: \"span\" }, { type: \"span\" });",
+    "answer": "REPLACE_NODE\nUPDATE_NODE",
+    "why": "React checks element types; changing from 'div' to 'section' triggers node replacement, whereas matching types result in updating node attributes.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-reconcilelist-oldkeys-newkeys-8a6bd3c1",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function reconcileList(oldKeys, newKeys) {\n  const reused = [];\n  const created = [];\n  const oldKeyMap = new Set(oldKeys);\n\n  newKeys.forEach((key) => {\n    if (oldKeyMap.has(key)) {\n      reused.push(key);\n    } else {\n      created.push(key);\n    }\n  });\n\n  console.log(\"Reused: \" + reused.join(\",\"));\n  console.log(\"Created: \" + created.join(\",\"));\n}\n\nreconcileList([\"a\", \"b\", \"c\"], [\"b\", \"c\", \"d\"]);",
+    "answer": "Reused: b,c\nCreated: d",
+    "why": "React uses key equality to identify existing elements across renders, reusing matching keys ('b' and 'c') and creating new DOM nodes for missing ones ('d').",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatefiberlifecycle-66c50a4c",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateFiberLifecycle() {\n  const logs = [];\n  logs.push(\"Render Phase: Render Component A\");\n  logs.push(\"Render Phase: Render Component B\");\n  logs.push(\"Commit Phase: Placement DOM update\");\n  logs.push(\"Commit Phase: Layout Effects\");\n  logs.push(\"Commit Phase: Passive Effects\");\n  \n  logs.forEach(log => console.log(log));\n}\n\nsimulateFiberLifecycle();",
+    "answer": "Render Phase: Render Component A\nRender Phase: Render Component B\nCommit Phase: Placement DOM update\nCommit Phase: Layout Effects\nCommit Phase: Passive Effects",
+    "why": "In React Fiber, all render phase functions execute first to calculate changes before DOM mutations or side effects run in the commit phase.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-testcomponentidentity-6455c977",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function testComponentIdentity() {\n  function createChild() {\n    return function Child() {};\n  }\n  const ChildRender1 = createChild();\n  const ChildRender2 = createChild();\n\n  const isSameComponentType = ChildRender1 === ChildRender2;\n  console.log(isSameComponentType ? \"SAME\" : \"DIFFERENT\");\n}\n\ntestComponentIdentity();",
+    "answer": "DIFFERENT",
+    "why": "Creating a component function inside a render function produces a new function reference every render, causing React to treat it as a different component type and unmount it.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateinputtypes-b1a7d5ae",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateInputTypes() {\n  let controlledState = \"hello\";\n  let uncontrolledRef = { current: \"world\" };\n\n  function renderControlled() {\n    return controlledState;\n  }\n\n  function renderUncontrolled() {\n    return uncontrolledRef.current;\n  }\n\n  console.log(renderControlled());\n  console.log(renderUncontrolled());\n\n  uncontrolledRef.current = \"updated world\";\n  console.log(renderControlled());\n  console.log(renderUncontrolled());\n\n  controlledState = \"updated hello\";\n  console.log(renderControlled());\n}\nsimulateInputTypes();",
+    "answer": "hello\nworld\nhello\nupdated world\nupdated hello",
+    "why": "Mutating a ref object updates the uncontrolled value without changing controlled state. Controlled state changes reflect only when updated explicitly.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatecontrolledwarning-b8410422",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateControlledWarning() {\n  let inputState = undefined;\n\n  function checkInputMode(val) {\n    if (val === undefined || val === null) {\n      return \"Uncontrolled Mode\";\n    }\n    return \"Controlled Mode\";\n  }\n\n  console.log(checkInputMode(inputState));\n  inputState = \"user text\";\n  console.log(checkInputMode(inputState));\n}\nsimulateControlledWarning();",
+    "answer": "Uncontrolled Mode\nControlled Mode",
+    "why": "React treats an input with value={undefined} as uncontrolled. Updating the value to a string later switches the mode to controlled.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatecontrolledkeystrokes-a98fbb44",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateControlledKeystrokes() {\n  let value = \"\";\n  let renderCount = 0;\n\n  function handleKeystroke(char) {\n    value += char;\n    renderCount++;\n    console.log(`Render ${renderCount}: ${value}`);\n  }\n\n  handleKeystroke(\"R\");\n  handleKeystroke(\"e\");\n  handleKeystroke(\"a\");\n  handleKeystroke(\"c\");\n  handleKeystroke(\"t\");\n}\nsimulateControlledKeystrokes();",
+    "answer": "Render 1: R\nRender 2: Re\nRender 3: Rea\nRender 4: Reac\nRender 5: React",
+    "why": "Controlled inputs trigger state updates and standard component re-renders on every single keystroke.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateformreset-38727957",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateFormReset() {\n  let controlledVal = \"user modified\";\n  const defaultVal = \"initial value\";\n  let uncontrolledDomVal = \"user modified\";\n\n  function resetForm() {\n    uncontrolledDomVal = defaultVal;\n  }\n\n  console.log(`Controlled: ${controlledVal}`);\n  console.log(`Uncontrolled DOM: ${uncontrolledDomVal}`);\n\n  resetForm();\n\n  console.log(`Controlled: ${controlledVal}`);\n  console.log(`Uncontrolled DOM: ${uncontrolledDomVal}`);\n}\nsimulateFormReset();",
+    "answer": "Controlled: user modified\nUncontrolled DOM: user modified\nControlled: user modified\nUncontrolled DOM: initial value",
+    "why": "Native HTML form reset restores uncontrolled inputs back to defaultValue, whereas controlled inputs require manual state resets.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateerrorboundaryprocess-shouldfail-99255022",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateErrorBoundaryProcess(shouldFail) {\n  let state = { hasError: false, error: null };\n  console.log('1. Render start');\n  if (shouldFail) {\n    try {\n      throw new Error('Component crashed');\n    } catch (err) {\n      console.log('2. getDerivedStateFromError caught error');\n      state = { hasError: true, error: err.message };\n      console.log('3. componentDidCatch logged error');\n    }\n  }\n  if (state.hasError) {\n    console.log('4. Render fallback UI: ' + state.error);\n  } else {\n    console.log('4. Render normal children');\n  }\n}\nsimulateErrorBoundaryProcess(true);",
+    "answer": "1. Render start\n2. getDerivedStateFromError caught error\n3. componentDidCatch logged error\n4. Render fallback UI: Component crashed",
+    "why": "When an error occurs during rendering, getDerivedStateFromError updates state for fallback UI and componentDidCatch performs logging side effects.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-createresource-promise-065b1783",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function createResource(promise) {\n  let status = 'pending';\n  let result;\n  let suspender = promise.then(\n    (res) => { status = 'success'; result = res; },\n    (err) => { status = 'error'; result = err; }\n  );\n  return {\n    read() {\n      if (status === 'pending') throw suspender;\n      if (status === 'error') throw result;\n      if (status === 'success') return result;\n    }\n  };\n}\nconst mockPromise = Promise.resolve('Data Loaded');\nconst resource = createResource(mockPromise);\ntry {\n  console.log('First read attempt');\n  resource.read();\n} catch (e) {\n  console.log('Suspense caught thrown promise');\n}",
+    "answer": "First read attempt\nSuspense caught thrown promise",
+    "why": "When data is pending, reading from a Suspense-compatible resource throws the active promise, causing Suspense to show fallback UI.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatenestederrorboundary-outerfail-innerfail-639f7f39",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateNestedErrorBoundary(outerFail, innerFail) {\n  try {\n    if (outerFail) throw new Error('Outer fail');\n    try {\n      if (innerFail) throw new Error('Inner fail');\n      console.log('Render Content');\n    } catch (e) {\n      console.log('Handled by Inner Boundary: ' + e.message);\n    }\n  } catch (e) {\n    console.log('Handled by Outer Boundary: ' + e.message);\n  }\n}\nsimulateNestedErrorBoundary(false, true);\nsimulateNestedErrorBoundary(true, false);",
+    "answer": "Handled by Inner Boundary: Inner fail\nHandled by Outer Boundary: Outer fail",
+    "why": "Errors in React are caught by the nearest enclosing Error Boundary relative to the throwing component in the tree.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateboundaryreset-0ee3eef4",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateBoundaryReset() {\n  let state = { hasError: true, error: 'Initial render crash' };\n  console.log('Render UI state error: ' + state.hasError);\n  function resetBoundary() {\n    console.log('Resetting state...');\n    state = { hasError: false, error: null };\n  }\n  resetBoundary();\n  console.log('Render UI state error: ' + state.hasError);\n}\nsimulateBoundaryReset();",
+    "answer": "Render UI state error: true\nResetting state...\nRender UI state error: false",
+    "why": "Invoking a reset handler updates the error boundary state back to non-error status, allowing React to retry rendering the children.",
+    "verified": false,
+    "origin": "gemini"
   }
 ]

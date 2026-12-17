@@ -6577,5 +6577,1610 @@
     "correct": 2,
     "why": "Importing a module directly inside a 'use client' file implicitly pulls that file into the client bundle, treating it as a Client Component.",
     "origin": "gemini"
+  },
+  {
+    "id": "what-will-the-expression-0-default-evaluate-to-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What will the expression 0 ?? \"default\" evaluate to in JavaScript?",
+    "options": [
+      "0",
+      "undefined",
+      "\"default\"",
+      "false"
+    ],
+    "correct": 0,
+    "why": "The nullish coalescing operator (??) returns its right operand only when its left operand is null or undefined, preserving 0.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-result-of-evaluating-5-3-and-5-3-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the result of evaluating '5' + 3 and '5' - 3 in JavaScript?",
+    "options": [
+      "'53' and 2",
+      "NaN and 2",
+      "'53' and '5-3'",
+      "8 and 2"
+    ],
+    "correct": 0,
+    "why": "The addition operator performs string concatenation when one operand is a string, while subtraction coerces numeric strings to numbers.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-the-strict-equality-comparison-nan-nan-evaluate-to",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does the strict equality comparison NaN === NaN evaluate to?",
+    "options": [
+      "true",
+      "TypeError",
+      "false",
+      "undefined"
+    ],
+    "correct": 2,
+    "why": "According to the IEEE 754 standard and JavaScript specifications, NaN is unique in that it is never equal to any value, including itself.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-the-loose-equality-expression-false-evaluate-to-in",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does the loose equality expression [] == false evaluate to in JavaScript?",
+    "options": [
+      "true",
+      "TypeError",
+      "false",
+      "undefined"
+    ],
+    "correct": 0,
+    "why": "Both operands are coerced to numbers: false becomes 0, and [] coerces to an empty string which then converts to 0, resulting in 0 == 0.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-operator-checks-both-value-and-data-type-without-perfo",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which operator checks both value and data type without performing implicit type coercion?",
+    "options": [
+      "==",
+      "===",
+      "??",
+      "="
+    ],
+    "correct": 1,
+    "why": "The strict equality operator (===) checks that both operands have matching types and equal values without implicit coercion.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-array-prototype-map-return-if-the-callback-functio",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does Array.prototype.map() return if the callback function does not return an explicit value for an element?",
+    "options": [
+      "0",
+      "null",
+      "false",
+      "undefined"
+    ],
+    "correct": 3,
+    "why": "If a callback function inside map() lacks a return statement, JavaScript implicitly returns undefined for that array position.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-array-method-creates-a-new-array-containing-only-eleme",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which array method creates a new array containing only elements that satisfy a specified boolean condition?",
+    "options": [
+      "filter()",
+      "forEach()",
+      "some()",
+      "find()"
+    ],
+    "correct": 0,
+    "why": "The filter() method tests each element and returns a new array with all elements that evaluated to true.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-value-is-used-as-the-initial-accumulator-in-array-proto",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What value is used as the initial accumulator in Array.prototype.reduce() if no initial value parameter is provided?",
+    "options": [
+      "undefined",
+      "null",
+      "The first element of the array",
+      "0"
+    ],
+    "correct": 2,
+    "why": "When initialValue is omitted, reduce uses the first array element as the initial accumulator and starts iteration from the second element.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-return-value-of-calling-array-prototype-foreach-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the return value of calling Array.prototype.forEach() on an array?",
+    "options": [
+      "The length of the array",
+      "A new transformed array",
+      "The original array",
+      "undefined"
+    ],
+    "correct": 3,
+    "why": "The forEach method performs side effects for each element and always returns undefined.",
+    "origin": "gemini"
+  },
+  {
+    "id": "does-calling-array-prototype-filter-mutate-change-the-origin",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Does calling Array.prototype.filter() mutate (change) the original array?",
+    "options": [
+      "No, it returns a new array",
+      "Only if elements are removed",
+      "Yes, if the array contains numbers",
+      "Yes, always"
+    ],
+    "correct": 0,
+    "why": "filter() is a non-mutating array method that creates and returns a new shallow copy of matching items.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-you-invoke-reduce-on-an-empty-array-without-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What happens if you invoke reduce() on an empty array without supplying an initial value?",
+    "options": [
+      "It returns an empty array",
+      "It throws a TypeError",
+      "It returns undefined",
+      "It returns 0"
+    ],
+    "correct": 1,
+    "why": "Calling reduce() on an empty array without an initial value throws a TypeError because there are no elements to serve as the initial accumulator.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-syntax-allows-expanding-an-array-into-individual-eleme",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which syntax allows expanding an array into individual elements within a new array or function call?",
+    "options": [
+      "Destructuring assignment",
+      "Object freeze",
+      "Rest parameter",
+      "Spread operator"
+    ],
+    "correct": 3,
+    "why": "The spread operator (...) expands iterable structures like arrays into individual elements.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-during-object-destructuring-if-you-try-to-extra",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What happens during object destructuring if you try to extract a property key that does not exist on the object?",
+    "options": [
+      "It evaluates to null",
+      "It evaluates to undefined",
+      "It evaluates to NaN",
+      "It throws a ReferenceError"
+    ],
+    "correct": 1,
+    "why": "Accessing or destructuring a non-existent property on a valid object returns undefined.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-you-rename-a-variable-during-object-destructuring-as",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How can you rename a variable during object destructuring assignment?",
+    "options": [
+      "const { oldName: newName } = obj;",
+      "const { oldName = newName } = obj;",
+      "const { newName(oldName) } = obj;",
+      "const { oldName as newName } = obj;"
+    ],
+    "correct": 0,
+    "why": "The colon syntax { propertyName: localVariableName } renames the property during destructuring.",
+    "origin": "gemini"
+  },
+  {
+    "id": "where-must-the-rest-parameter-args-be-positioned-in-a-functi",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Where must the rest parameter (...args) be positioned in a function parameter list?",
+    "options": [
+      "As the first parameter only",
+      "It can be placed at any index position",
+      "As the final parameter in the parameter list",
+      "Anywhere before default parameters"
+    ],
+    "correct": 2,
+    "why": "Rest parameters must be the last parameter in a function definition because they collect all remaining arguments.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-result-of-using-array-destructuring-syntax-const",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the result of using array destructuring syntax const [a, , b] = [1, 2, 3];?",
+    "options": [
+      "a = 1, b = undefined",
+      "a = 1, b = 2",
+      "a = 1, b = 3",
+      "SyntaxError"
+    ],
+    "correct": 2,
+    "why": "An empty slot created by extra commas skips the corresponding index element during array destructuring.",
+    "origin": "gemini"
+  },
+  {
+    "id": "given-const-obj-a-1-const-copy-obj-what-is-true-about-obj-an",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Given const obj = { a: 1 }; const copy = { ...obj };, what is true about obj and copy?",
+    "options": [
+      "obj === copy evaluates to true",
+      "copy is a deep copy of all nested structures",
+      "copy is a shallow copy with a distinct object reference",
+      "copy becomes a read-only alias to obj"
+    ],
+    "correct": 2,
+    "why": "Object spread creates a new object instance, so obj and copy have different object references.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-string-method-returns-the-character-at-a-specified-ind",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which string method returns the character at a specified index in a string?",
+    "options": [
+      "charAt()",
+      "concat()",
+      "indexOf()",
+      "slice()"
+    ],
+    "correct": 0,
+    "why": "The charAt() method takes an integer index and returns the single-character string present at that position.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-delimiter-character-is-used-to-define-template-literals",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What delimiter character is used to define template literals in JavaScript?",
+    "options": [
+      "Single quotes (')",
+      "Backticks (`)",
+      "Double quotes (\")",
+      "Forward slashes (/)"
+    ],
+    "correct": 1,
+    "why": "Template literals are enclosed by backticks (`) rather than standard single or double quotes.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-number-represents-the-month-of-january-when-passing-arg",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What number represents the month of January when passing arguments to new Date(year, month, day)?",
+    "options": [
+      "1",
+      "-1",
+      "12",
+      "0"
+    ],
+    "correct": 3,
+    "why": "JavaScript Date objects use zero-based indexing for months, where 0 corresponds to January and 11 to December.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-returned-by-date-now-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is returned by Date.now() in JavaScript?",
+    "options": [
+      "Milliseconds elapsed since January 1, 1970 UTC",
+      "A Date object instance",
+      "Seconds elapsed since midnight today",
+      "A string representing current date"
+    ],
+    "correct": 0,
+    "why": "Date.now() returns the timestamp as the total number of milliseconds that have elapsed since the Unix epoch.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-you-call-string-replace-a-b-on-a-string-cont",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What happens if you call string.replace('a', 'b') on a string containing multiple 'a' characters without using a global regex?",
+    "options": [
+      "No replacement occurs",
+      "All occurrences of 'a' are replaced",
+      "An error is thrown",
+      "Only the first occurrence of 'a' is replaced"
+    ],
+    "correct": 3,
+    "why": "When passed a string pattern, string.replace() replaces only the first matching occurrence.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-string-trim-do",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does string.trim() do?",
+    "options": [
+      "Removes whitespace from both ends of a string",
+      "Shortens string length to 10 characters",
+      "Converts string to lowercase",
+      "Removes all spaces inside a string"
+    ],
+    "correct": 0,
+    "why": "The trim() method strips whitespace characters from both the beginning and end of the string.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-standard-dom-method-is-used-to-attach-an-event-handler",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which standard DOM method is used to attach an event handler to an element?",
+    "options": [
+      "element.setEventListener()",
+      "element.bindEvent()",
+      "element.attachEvent()",
+      "element.addEventListener()"
+    ],
+    "correct": 3,
+    "why": "addEventListener() is the standard W3C DOM method for binding event handlers to DOM elements.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-method-stops-an-event-from-bubbling-further-up-the-dom",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which method stops an event from bubbling further up the DOM tree?",
+    "options": [
+      "event.destroy()",
+      "event.preventDefault()",
+      "event.cancelBubble()",
+      "event.stopPropagation()"
+    ],
+    "correct": 3,
+    "why": "event.stopPropagation() prevents the event from propagating further up or down the DOM hierarchy.",
+    "origin": "gemini"
+  },
+  {
+    "id": "by-default-during-which-phase-do-event-listeners-created-wit",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "By default, during which phase do event listeners created with addEventListener execute?",
+    "options": [
+      "Target phase only",
+      "Bubbling phase",
+      "Capturing phase",
+      "Async render phase"
+    ],
+    "correct": 1,
+    "why": "Unless the third parameter is set to true, addEventListener attaches listeners to the bubbling phase.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-property-of-the-event-object-refers-to-the-exact-eleme",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which property of the event object refers to the exact element that originally triggered the event?",
+    "options": [
+      "event.ownerElement",
+      "event.target",
+      "event.srcElement",
+      "event.currentTarget"
+    ],
+    "correct": 1,
+    "why": "event.target points directly to the element where the event originated.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-effect-of-calling-event-preventdefault-i",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the primary effect of calling event.preventDefault() inside a form submit handler?",
+    "options": [
+      "It clears all input field values in the form.",
+      "It removes the form element from the DOM.",
+      "It stops the browser from performing its default page reload or form submission.",
+      "It prevents the event from bubbling up to parent nodes."
+    ],
+    "correct": 2,
+    "why": "event.preventDefault() prevents the default browser action associated with the event from firing.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-event-delegation-considered-an-architectural-best-pra",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Why is event delegation considered an architectural best practice for long lists of dynamic elements?",
+    "options": [
+      "It automatically validates form inputs.",
+      "It turns DOM events into asynchronous background threads.",
+      "It bypasses the JavaScript event loop completely.",
+      "It uses a single parent listener instead of binding dozens of memory-consuming listeners to child elements."
+    ],
+    "correct": 3,
+    "why": "Attaching a single event listener to a container element improves memory efficiency and automatically handles dynamic child additions.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-import-a-named-export-square-from-a-module-named-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How do you import a named export 'square' from a module named 'math.js'?",
+    "options": [
+      "import { square } from './math.js';",
+      "import square from './math.js';",
+      "require('./math.js').square;",
+      "import * as square from './math.js';"
+    ],
+    "correct": 0,
+    "why": "Named exports require curly braces around the export name when importing them.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-behavior-of-the-logical-or-assignment-opera",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the main behavior of the logical OR assignment operator (a ||= b)?",
+    "options": [
+      "Assigns b to a only if a is a falsy value",
+      "Assigns b to a only if a is equal to zero",
+      "Assigns b to a only if a is a truthy value",
+      "Assigns b to a only if a is strictly null or undefined"
+    ],
+    "correct": 0,
+    "why": "The ||= operator assigns the right-hand value to the left variable if the left variable evaluates to any falsy value.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-feature-prevents-top-level-variables-declared-in-an-es",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which feature prevents top-level variables declared in an ES module from leaking into global scope?",
+    "options": [
+      "Strict mode hoisting",
+      "Block scoping",
+      "Function binding",
+      "Module scope"
+    ],
+    "correct": 3,
+    "why": "ES6 modules have their own module-level scope, which isolates top-level declarations from the global window scope.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-a-function-argument-receives-null-when-a-def",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What happens if a function argument receives null when a default parameter value is defined?",
+    "options": [
+      "The parameter evaluates to null",
+      "The parameter evaluates to undefined",
+      "The default parameter value is used",
+      "JavaScript throws a TypeError"
+    ],
+    "correct": 0,
+    "why": "Default parameter values are only triggered when an argument is omitted or explicitly passed as undefined, not null.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-evaluating-an-optional-chain-expression-like-obj-p",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does evaluating an optional chain expression like obj?.prop evaluate to if obj is null?",
+    "options": [
+      "undefined",
+      "Throws a TypeError",
+      "nullpointer",
+      "null"
+    ],
+    "correct": 0,
+    "why": "Optional chaining short-circuits and evaluates directly to undefined when encountering null or undefined.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-you-import-all-named-exports-from-a-module-as-a-sing",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How can you import all named exports from a module as a single object named 'Utils'?",
+    "options": [
+      "import { * as Utils } from './utils.js';",
+      "import default as Utils from './utils.js';",
+      "import * as Utils from './utils.js';",
+      "import Utils from './utils.js';"
+    ],
+    "correct": 2,
+    "why": "The import * as Alias syntax imports all named exports and gathers them under a single namespace object.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-error-type-is-thrown-when-accessing-a-let-variable-befo",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What error type is thrown when accessing a 'let' variable before its declaration line?",
+    "options": [
+      "TypeError",
+      "RangeError",
+      "ReferenceError",
+      "SyntaxError"
+    ],
+    "correct": 2,
+    "why": "Accessing a variable in its Temporal Dead Zone triggers an uninitialized variable read, which produces a ReferenceError.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-initial-value-assigned-to-a-variable-declared-wi",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the initial value assigned to a variable declared with 'var' during the hoisting creation phase?",
+    "options": [
+      "Uninitialized (TDZ)",
+      "undefined",
+      "0",
+      "null"
+    ],
+    "correct": 1,
+    "why": "Variables declared with 'var' are automatically initialized to 'undefined' when the scope execution context is created.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-does-the-temporal-dead-zone-for-a-const-variable-end",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "When does the Temporal Dead Zone for a 'const' variable end?",
+    "options": [
+      "When the file finishes parsing",
+      "When the enclosing scope is entered",
+      "When the function finishes executing",
+      "When execution reaches the variable's declaration and initialization line"
+    ],
+    "correct": 3,
+    "why": "The TDZ ends immediately after the execution flow completes evaluating the variable's declaration statement.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-a-function-declaration-and-a-var-declaration",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What happens if a function declaration and a 'var' declaration share the exact same name in a scope?",
+    "options": [
+      "The code throws a SyntaxError during parsing",
+      "The variable becomes an array containing both references",
+      "The var declaration overrides the function declaration and sets it to undefined",
+      "The function declaration takes precedence over the var declaration during hoisting"
+    ],
+    "correct": 3,
+    "why": "Function declarations take precedence during context creation, so the identifier initially points to the function.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-parameter-default-values-handle-variables-in-their-ow",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How do parameter default values handle variables in their own parameter list scope?",
+    "options": [
+      "Referencing a later parameter in a default value causes a TDZ ReferenceError",
+      "Subsequent parameters automatically evaluate to null",
+      "Parameters can freely reference subsequent parameters without issues",
+      "Default values are evaluated only after all parameters are assigned"
+    ],
+    "correct": 0,
+    "why": "Parameters evaluate sequentially from left to right; referencing a parameter declared later accesses it while in its TDZ.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-statement-correctly-describes-hoisting-behavior-for-es",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which statement correctly describes hoisting behavior for ES6 class declarations?",
+    "options": [
+      "Classes are not hoisted at all",
+      "Classes are hoisted and fully usable before declaration",
+      "Classes are hoisted and initialized to null",
+      "Classes are hoisted into a Temporal Dead Zone and remain uninitialized until evaluated"
+    ],
+    "correct": 3,
+    "why": "Class declarations are hoisted to the top of the block scope but remain in the TDZ until execution hits the class statement.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-defining-characteristic-of-a-higher-order-functi",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the defining characteristic of a Higher-Order Function in JavaScript?",
+    "options": [
+      "It must be declared using function statement syntax.",
+      "It accepts a function as an argument or returns a function.",
+      "It executes asynchronously using native Promises.",
+      "It only operates on primitive values."
+    ],
+    "correct": 1,
+    "why": "Higher-order functions are defined as functions that take other functions as input arguments, return functions, or both.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-what-order-does-a-standard-pipe-implementation-execute-it",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "In what order does a standard pipe implementation execute its chained functions?",
+    "options": [
+      "Right to left",
+      "Left to right",
+      "Asynchronously in parallel",
+      "In arbitrary order based on runtime efficiency"
+    ],
+    "correct": 1,
+    "why": "Piping executes functions from left to right, passing the output of each function to the next in natural reading order.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-currying-fundamentally-differ-from-partial-applicat",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does currying fundamentally differ from partial application?",
+    "options": [
+      "They are completely identical concepts with no operational difference.",
+      "Currying works only with arrow functions; partial application requires standard functions.",
+      "Partial application always returns a boolean value.",
+      "Currying transforms a function into a sequence of unary functions; partial application binds a subset of arguments."
+    ],
+    "correct": 3,
+    "why": "Currying turns a multi-argument function into a series of single-argument functions, whereas partial application fixes some arguments regardless of remaining count.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-property-of-a-function-object-does-auto-currying-rely-",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which property of a function object does auto-currying rely on to check expected argument count?",
+    "options": [
+      "fn.arguments",
+      "fn.arity",
+      "fn.size",
+      "fn.length"
+    ],
+    "correct": 3,
+    "why": "The length property on a JavaScript function indicates its expected number of declared formal parameters.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-javascript-feature-enables-curried-functions-to-rememb",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which JavaScript feature enables curried functions to remember arguments passed in previous calls?",
+    "options": [
+      "Closures",
+      "Prototypes",
+      "Event Loop",
+      "Hoisting"
+    ],
+    "correct": 0,
+    "why": "Closures allow inner functions to retain access to variables in their lexical parent scope even after the outer function finishes executing.",
+    "origin": "gemini"
+  },
+  {
+    "id": "given-mathematical-composition-compose-f-g-x-which-function-",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Given mathematical composition compose(f, g)(x), which function is evaluated first?",
+    "options": [
+      "Function g",
+      "Both functions execute simultaneously",
+      "Neither; this syntax throws a reference error",
+      "Function f"
+    ],
+    "correct": 0,
+    "why": "In standard mathematical composition f(g(x)), the inner function g(x) evaluates first and its return value is passed to f.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-attempting-to-concatenate-a-symbol-with-a-",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What happens when attempting to concatenate a Symbol with a string using implicit coercion (`Symbol('id') + ''`)?",
+    "options": [
+      "undefined",
+      "TypeError",
+      "'Symbol(id)'",
+      "'id'"
+    ],
+    "correct": 1,
+    "why": "Implicit string coercion of Symbols is prohibited to prevent accidental key transformation and throws a TypeError.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-well-known-symbol-allows-customized-behavior-when-usin",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which well-known Symbol allows customized behavior when using the `instanceof` operator?",
+    "options": [
+      "Symbol.species",
+      "Symbol.isConcatSpreadable",
+      "Symbol.hasInstance",
+      "Symbol.toPrimitive"
+    ],
+    "correct": 2,
+    "why": "Symbol.hasInstance is a method used by constructors to customize how instanceof checks an object's instance type.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-are-symbol-keyed-object-properties-handled-during-a-stan",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How are Symbol-keyed object properties handled during a standard `for...in` loop?",
+    "options": [
+      "They are completely skipped",
+      "They are iterated first",
+      "They are iterated last",
+      "They cause a syntax error"
+    ],
+    "correct": 0,
+    "why": "Standard for...in loops only iterate over enumerable string keys and ignore all Symbol keys.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-method-on-an-iterator-is-automatically-invoked-if-a-for",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What method on an iterator is automatically invoked if a `for...of` loop is exited early via a `break` statement?",
+    "options": [
+      "exit()",
+      "return()",
+      "stop()",
+      "close()"
+    ],
+    "correct": 1,
+    "why": "The optional return() method of an iterator handles cleanup when iteration is aborted prematurely.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-static-method-returns-an-array-of-all-symbol-propertie",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which static method returns an array of all Symbol properties defined directly on an object?",
+    "options": [
+      "Object.keys()",
+      "Object.getOwnPropertySymbols()",
+      "Object.getOwnPropertyNames()",
+      "Reflect.ownKeysOnly()"
+    ],
+    "correct": 1,
+    "why": "Object.getOwnPropertySymbols() returns an array containing only the Symbol keys owned by an object.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-value-is-returned-by-yield-when-delegating-to-another-g",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What value is returned by `yield*` when delegating to another generator that explicitly returns a value?",
+    "options": [
+      "null",
+      "An IteratorResult object",
+      "The explicit return value of the target generator",
+      "undefined"
+    ],
+    "correct": 2,
+    "why": "The yield* expression evaluates directly to the value returned by the delegated generator's completion statement.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-to-pending-executions-when-a-debounced-function",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What happens to pending executions when a debounced function is invoked multiple times in rapid succession before the delay period elapses?",
+    "options": [
+      "An error is thrown due to timer overflow.",
+      "They are queued and executed sequentially after the delay.",
+      "All invocations execute immediately without waiting.",
+      "Previous pending timers are canceled and the delay timer resets."
+    ],
+    "correct": 3,
+    "why": "Debouncing resets the timer on each call, ensuring the wrapped function only fires once continuous calls cease for the specified delay.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-behavior-best-characterizes-a-throttle-function-compar",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which behavior best characterizes a throttle function compared to a debounce function?",
+    "options": [
+      "Throttle creates a deep copy of all function parameters.",
+      "Throttle executes the function on every microtask turn.",
+      "Throttle prevents a function from executing more than once within a specified time window.",
+      "Throttle delays execution until user activity stops completely."
+    ],
+    "correct": 2,
+    "why": "Throttling rate-limits execution by ensuring the wrapped function is called at most once per defined time interval.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-function-prototype-apply-or-function-prototype-call-c",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Why is Function.prototype.apply or Function.prototype.call commonly used inside debounce and throttle wrappers?",
+    "options": [
+      "To optimize memory garbage collection.",
+      "To force synchronous function execution.",
+      "To automatically convert arrow functions into regular functions.",
+      "To preserve the original execution context ('this') and pass arguments correctly."
+    ],
+    "correct": 3,
+    "why": "Using .apply() or .call() ensures that delayed or throttled invocations maintain their intended runtime context and parameters.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-purpose-of-writing-a-javascript-polyfill",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the primary purpose of writing a JavaScript polyfill?",
+    "options": [
+      "To minify JavaScript code for faster bundle downloads.",
+      "To encrypt sensitive client-side script variables.",
+      "To implement modern standard features or APIs in older runtime environments.",
+      "To inject CSS styles into DOM nodes dynamically."
+    ],
+    "correct": 2,
+    "why": "Polyfills recreate missing standard APIs in legacy JavaScript environments so modern code functions seamlessly.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-writing-a-polyfill-for-array-prototype-reduce-what-shou",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "When writing a polyfill for Array.prototype.reduce, what should happen if no initial value is provided and the array is empty?",
+    "options": [
+      "It should throw a TypeError.",
+      "It should return null.",
+      "It should return undefined.",
+      "It should return an empty array."
+    ],
+    "correct": 0,
+    "why": "The ECMAScript specification dictates that calling reduce on an empty array without an initial value must throw a TypeError.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-correctly-check-if-a-feature-needs-to-be-polyfill",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How do you correctly check if a feature needs to be polyfilled before assigning a fallback implementation?",
+    "options": [
+      "if (typeof Object.assign !== 'function')",
+      "if ('assign' in Prototype)",
+      "if (Object.assign.isPolyfilled)",
+      "if (Object.prototype.hasOwn('assign'))"
+    ],
+    "correct": 0,
+    "why": "Checking if typeof the property is not 'function' verifies if the native API is absent or invalid before applying the polyfill.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-a-proxy-trap-for-getownpropertydescriptor-re",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "What happens if a Proxy trap for getOwnPropertyDescriptor returns a descriptor marked as configurable for a non-configurable target property?",
+    "options": [
+      "The proxy target property is silently deleted",
+      "A TypeError is thrown because Proxy invariants are violated",
+      "The returned descriptor is ignored and default behavior takes over",
+      "The target property becomes configurable automatically"
+    ],
+    "correct": 1,
+    "why": "Proxy invariants enforce that traps cannot report a non-configurable property as configurable, throwing a TypeError if violated.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-proxy-trap-handler-is-triggered-when-calling-object-pr",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "Which Proxy trap handler is triggered when calling Object.preventExtensions() on a proxy instance?",
+    "options": [
+      "preventExtensions",
+      "defineProperty",
+      "isExtensible",
+      "setPrototypeOf"
+    ],
+    "correct": 0,
+    "why": "The preventExtensions trap intercepts operations that attempt to make target objects non-extensible.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-data-types-are-valid-as-keys-in-a-weakmap-under-ecmasc",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "Which data types are valid as keys in a WeakMap under ECMAScript 2023 specifications?",
+    "options": [
+      "Objects and non-registered Symbols",
+      "Objects only",
+      "Objects and any Symbol including Symbol.for",
+      "Objects, Strings, and Numbers"
+    ],
+    "correct": 0,
+    "why": "ES2023 updated WeakMap to support non-registered unique Symbols in addition to object references as valid keys.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-method-on-a-weakref-instance-retrieves-its-underlying-",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "Which method on a WeakRef instance retrieves its underlying target object if it has not been garbage collected?",
+    "options": [
+      "deref()",
+      "get()",
+      "value()",
+      "getTarget()"
+    ],
+    "correct": 0,
+    "why": "The deref() method returns the target object of a WeakRef or undefined if the target object was garbage collected.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-does-weakmap-omit-iteration-methods-such-as-keys-values-",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "Why does WeakMap omit iteration methods such as .keys(), .values(), and the .size property?",
+    "options": [
+      "To reduce runtime memory overhead in modern JS engines",
+      "Garbage collection is non-deterministic, which would make iteration state non-deterministic",
+      "JavaScript symbols cannot be indexed inside internal hash maps",
+      "WeakMap was designed to strictly align with JSON serialization standards"
+    ],
+    "correct": 1,
+    "why": "Because garbage collection occurs non-deterministically, exposing key iteration or collection size would leak engine GC state.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-will-reflect-set-target-prop-value-return-if-property-a",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "What will Reflect.set(target, prop, value) return if property assignment fails on a frozen target object in non-strict mode?",
+    "options": [
+      "null",
+      "It throws a TypeError",
+      "undefined",
+      "false"
+    ],
+    "correct": 3,
+    "why": "Unlike property assignment syntax which fails silently in non-strict mode, Reflect.set returns a boolean indicating success or failure.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-jsx-transpile-into-before-execution-in-the-browser",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What does JSX transpile into before execution in the browser?",
+    "options": [
+      "Standard CSS stylesheets",
+      "Direct WebAssembly calls",
+      "Raw HTML strings",
+      "React.createElement() function calls"
+    ],
+    "correct": 3,
+    "why": "JSX is a syntax extension that build tools like Babel transpile into nested React.createElement() JavaScript calls.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-purpose-of-react-s-virtual-dom",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is the main purpose of React's Virtual DOM?",
+    "options": [
+      "To minimize direct real DOM updates for optimal rendering performance",
+      "To translate JavaScript code into CSS keyframe animations",
+      "To store component data permanently in browser storage",
+      "To replace standard browser HTML elements completely"
+    ],
+    "correct": 0,
+    "why": "The Virtual DOM computes minimal structural updates in memory to prevent slow, direct real DOM manipulation.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-classname-used-in-jsx-instead-of-class",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "Why is className used in JSX instead of class?",
+    "options": [
+      "It is required to define inline CSS styles",
+      "class is a reserved keyword in JavaScript",
+      "React does not support CSS styling attributes",
+      "className renders significantly faster in all browsers"
+    ],
+    "correct": 1,
+    "why": "Because JSX is valid JavaScript code under the hood, reserved keywords like class map to className.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-occurs-during-react-s-reconciliation-process",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What occurs during React's reconciliation process?",
+    "options": [
+      "Components are converted into native desktop software applications",
+      "React compares the new Virtual DOM with the previous Virtual DOM to compute changes",
+      "State data is automatically pushed to a back-end database",
+      "The browser performs a full refresh of the webpage"
+    ],
+    "correct": 1,
+    "why": "Reconciliation is React's diffing process that computes minimal updates between Virtual DOM trees.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-key-benefit-of-using-react-fragment-or-in-jsx",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is a key benefit of using <React.Fragment> (or <>...</>) in JSX?",
+    "options": [
+      "It automatically caches HTTP network requests",
+      "It allows components to group multiple child nodes without adding extra DOM nodes",
+      "It converts plain text strings into image nodes",
+      "It adds an extra centering <div> wrapper element"
+    ],
+    "correct": 1,
+    "why": "React Fragments allow multiple elements to be returned from a component without adding superfluous markup to the DOM tree.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-embed-a-dynamic-javascript-expression-inside-jsx-",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How do you embed a dynamic JavaScript expression inside JSX markup?",
+    "options": [
+      "Enclosing it in curly braces like {expression}",
+      "Enclosing it in parens like (expression)",
+      "Enclosing it in double quotes like \"expression\"",
+      "Enclosing it in angle brackets like <expression>"
+    ],
+    "correct": 0,
+    "why": "Curly braces {} signal to the JSX compiler that the enclosed content should be evaluated as a JavaScript expression.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-reason-to-lift-state-up-in-a-react-appli",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is the primary reason to 'lift state up' in a React application?",
+    "options": [
+      "To share state between components that don't have a direct parent-child relationship",
+      "To make state persistent across browser refreshes",
+      "To prevent React components from re-rendering when state changes",
+      "To allow multiple sibling components to share and stay synchronized with the same state"
+    ],
+    "correct": 3,
+    "why": "Lifting state up to the closest common parent enables sibling components to access and synchronize shared state via props.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-a-child-component-send-data-back-up-to-its-parent-c",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How does a child component send data back up to its parent component in React?",
+    "options": [
+      "By directly modifying the parent's state object reference",
+      "By emitting a custom DOM event using document.dispatchEvent",
+      "By calling a callback function passed to it as a prop from the parent",
+      "By importing the parent's useState hook directly"
+    ],
+    "correct": 2,
+    "why": "Data flows up in React by passing function callbacks down as props, which the child component calls with arguments.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-you-write-onclick-handleclick-instead-of-onc",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What happens if you write onClick={handleClick()} instead of onClick={handleClick} on a React element?",
+    "options": [
+      "The event listener fails to attach and throws a syntax error",
+      "The handleClick function is called immediately during rendering rather than when clicked",
+      "The click event bubbles up to the window object immediately",
+      "React automatically converts it to an arrow function under the hood"
+    ],
+    "correct": 1,
+    "why": "Parentheses cause the function to execute immediately while rendering JSX, instead of passing the function reference to be executed on click.",
+    "origin": "gemini"
+  },
+  {
+    "id": "where-should-state-be-placed-when-two-sibling-components-nee",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "Where should state be placed when two sibling components need to read and update the same value?",
+    "options": [
+      "In the child component that renders first",
+      "In both child components independently",
+      "In their closest common parent component",
+      "In the global window object"
+    ],
+    "correct": 2,
+    "why": "Placing state in the closest common parent maintains a single source of truth for both sibling components.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-you-pass-an-argument-to-an-event-handler-function-in",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How can you pass an argument to an event handler function inside a JSX element without running it on render?",
+    "options": [
+      "onClick={() => handleClick(id)}",
+      "onClick={handleClick.call(id)}",
+      "onClick=handleClick(id)",
+      "onClick={run(handleClick, id)}"
+    ],
+    "correct": 0,
+    "why": "Wrapping the function call in an inline arrow function delays execution until the click event occurs.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-argument-is-automatically-passed-to-a-react-event-handl",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What argument is automatically passed to a React event handler if no explicit arguments are given?",
+    "options": [
+      "The current state of the parent component",
+      "A JSON copy of the target DOM node",
+      "A SyntheticEvent object wrapping the native browser event",
+      "The parent component instance"
+    ],
+    "correct": 2,
+    "why": "React passes a cross-browser SyntheticEvent object as the first parameter to event handlers.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-benefit-of-using-css-modules-in-a-react-",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is the primary benefit of using CSS Modules in a React project?",
+    "options": [
+      "It automatically scopes CSS class names to prevent global scope collisions",
+      "It compiles React code into WebAssembly for faster rendering",
+      "It forces components to use inline React style objects",
+      "It eliminates the need for writing CSS code entirely"
+    ],
+    "correct": 0,
+    "why": "CSS Modules append unique identifiers to class names at build time to prevent styling collisions across components.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-are-css-classes-accessed-when-using-css-modules-in-jsx",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How are CSS classes accessed when using CSS Modules in JSX?",
+    "options": [
+      "As property keys on an imported styles object, like styles.btnPrimary",
+      "Via global string names such as className='btn-primary'",
+      "By passing raw CSS rules into a special <css> HTML tag",
+      "By using the style prop with raw CSS strings"
+    ],
+    "correct": 0,
+    "why": "CSS Modules import styles as an object where original CSS class names act as keys mapping to scoped class names.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-tailwind-css-how-do-you-apply-styles-to-a-component-eleme",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "In Tailwind CSS, how do you apply styles to a component element?",
+    "options": [
+      "By writing CSS rules inside styled template literals",
+      "By passing low-level utility class names into the className attribute",
+      "By using the tailwind-style prop on React elements",
+      "By linking an external CSS stylesheet into every React file"
+    ],
+    "correct": 1,
+    "why": "Tailwind CSS relies on composing utility classes directly within element className attributes.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-js-feature-enables-styled-components-to-accept-dynamic-",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What JS feature enables styled-components to accept dynamic styling based on component props?",
+    "options": [
+      "Tagged template literals with embedded JS expressions",
+      "HTML data attributes parsed by JavaScript",
+      "React context hooks automatically injected into CSS files",
+      "Global CSS variables registered in window scope"
+    ],
+    "correct": 0,
+    "why": "styled-components uses ES6 tagged template literals, allowing functions inside the string template to read component props.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-two-separate-components-use-the-class-name",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What happens when two separate components use the class name '.title' inside their respective CSS Modules files?",
+    "options": [
+      "Both components render with unique, isolated class names generated at build time",
+      "A build error is thrown due to duplicate class names",
+      "The second component overrides the styling of the first component",
+      "React merges both class styles into a single global style rule"
+    ],
+    "correct": 0,
+    "why": "CSS Modules automatically namespace class names per module file so identical class names remain completely isolated.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-approach-is-standard-for-conditional-class-naming-in-t",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "Which approach is standard for conditional class naming in Tailwind CSS?",
+    "options": [
+      "Writing duplicate styled-components with different prop values",
+      "Constructing dynamic template strings or using helper libraries like clsx",
+      "Overriding Tailwind utilities with inline style object props",
+      "Creating new CSS files for every possible state combination"
+    ],
+    "correct": 1,
+    "why": "In Tailwind CSS, developers conditionally append utility class names using JavaScript template strings or class concatenation helpers.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-you-update-ref-current-returned-by-useref",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What happens when you update ref.current returned by useRef?",
+    "options": [
+      "React schedules a low-priority background render transition.",
+      "It throws a runtime error if mutated outside of useEffect.",
+      "React triggers an immediate asynchronous re-render.",
+      "The value updates synchronously without causing a component re-render."
+    ],
+    "correct": 3,
+    "why": "Mutating ref.current updates a plain JavaScript reference container synchronously without requesting React to schedule a re-render.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-usecallback-fn-deps-return-when-invoked",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What does useCallback(fn, deps) return when invoked?",
+    "options": [
+      "A memoized function reference.",
+      "The calculated return value of fn.",
+      "A mutable ref object holding fn.",
+      "A Promise resolving to the value of fn."
+    ],
+    "correct": 0,
+    "why": "useCallback returns a cached reference to the callback function itself, whereas useMemo returns the evaluated result of a function.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-correct-standard-signature-for-a-reducer-functio",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the correct standard signature for a reducer function used in useReducer?",
+    "options": [
+      "(action, state) => newState",
+      "(prevState, nextState) => action",
+      "(dispatch, state) => void",
+      "(state, action) => newState"
+    ],
+    "correct": 3,
+    "why": "Reducers in React follow the signature (state, action) => newState, accepting current state and action object to calculate the next state.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-occurs-if-you-omit-the-dependency-array-entirely-from-a",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What occurs if you omit the dependency array entirely from a useMemo call, like useMemo(() => compute())?",
+    "options": [
+      "React throws a missing dependency compiler error.",
+      "The computation is re-evaluated on every component render.",
+      "The calculated value is stored permanently.",
+      "The computation runs only once during component mount."
+    ],
+    "correct": 1,
+    "why": "Without a dependency array argument, useMemo executes the calculation function on every render, invalidating its performance optimization.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-benefit-of-passing-an-initializer-function-",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the main benefit of passing an initializer function as the third argument to useReducer(reducer, initialArg, init)?",
+    "options": [
+      "It automatically binds dispatch to external stores.",
+      "It persists component state inside localStorage.",
+      "It calculates initial state lazily only during the initial mount.",
+      "It enables asynchronous state updates."
+    ],
+    "correct": 2,
+    "why": "The init function allows computing initial state lazily on initial render rather than running expensive calculations on every render.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-potential-issue-arises-when-omitting-a-state-variable-f",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What potential issue arises when omitting a state variable from a useCallback dependency list while referencing that variable inside the function?",
+    "options": [
+      "React will trigger a browser stack overflow exception.",
+      "The state variable will automatically reset to initial state.",
+      "The memoized function will access a stale closure value of that state.",
+      "The component will enter an infinite re-render loop."
+    ],
+    "correct": 2,
+    "why": "Omitted state dependencies prevent useCallback from capturing updated variables, causing the handler to operate on outdated state values from prior renders.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-during-react-reconciliation-when-an-element-s-t",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What happens during React reconciliation when an element's type changes from <div> to <span>?",
+    "options": [
+      "React unmounts the old tree, destroys its state, and mounts a new element tree.",
+      "React updates the tag name in place without unmounting children.",
+      "React throws a render warning and retains the old <div> element.",
+      "React merges the DOM attributes of both tags during the commit phase."
+    ],
+    "correct": 0,
+    "why": "When an element type changes, React tears down the old subtree completely, destroying state and re-creating new DOM nodes.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-phase-of-react-s-reconciliation-pipeline-is-synchronou",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Which phase of React's reconciliation pipeline is synchronous and cannot be interrupted?",
+    "options": [
+      "The Reconciliation diff phase",
+      "The Commit phase",
+      "The Render phase",
+      "The Fiber priority scheduling phase"
+    ],
+    "correct": 1,
+    "why": "The Commit phase mutates the actual DOM and triggers layout effects, so it must execute synchronously to ensure visual consistency.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-using-list-indices-as-keys-problematic-when-rendering",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why is using list indices as keys problematic when rendering dynamic lists that can be reordered or filtered?",
+    "options": [
+      "Index keys prevent React from running the Render phase completely.",
+      "React matches elements by position rather than item identity, leading to state corruption and incorrect DOM reuse.",
+      "Index keys force React to bypass the Fiber architecture.",
+      "React will throw a runtime syntax error if index keys are numbers."
+    ],
+    "correct": 1,
+    "why": "Index keys link component state to array positions, which causes component state to stay attached to wrong items when order changes.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-passing-a-unique-key-prop-directly-to-a-component-i",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does passing a unique key prop directly to a component instance force React to reset its state?",
+    "options": [
+      "React invokes useImperativeHandle to purge the state cache.",
+      "The key prop disables shallow comparison during the Fiber render phase.",
+      "React treats a changed key as a signal that the node identity changed, unmounting and remounting it.",
+      "Changing the key prop modifies the component internal state directly via props."
+    ],
+    "correct": 2,
+    "why": "A changing key indicates to React that the element is logically a new instance, triggering a full remount and resetting local state.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-role-of-the-react-fiber-node-data-struct",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the primary role of the React Fiber node data structure during reconciliation?",
+    "options": [
+      "It represents a unit of work that keeps track of component state, props, and dynamic render priorities.",
+      "It replaces the browser native JavaScript execution engine for JSX parsing.",
+      "It automatically converts functional components into ES6 class components.",
+      "It acts as a direct wrapper around standard HTML DOM nodes to attach synthetic events."
+    ],
+    "correct": 0,
+    "why": "Fiber nodes are lightweight JavaScript objects representing tree nodes and their work status, allowing incremental render scheduling.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-problem-occurs-when-a-child-component-is-declared-insid",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What problem occurs when a child component is declared inside the body of a parent component render function?",
+    "options": [
+      "The child component will render twice synchronously on every mount.",
+      "React automatically converts the nested function into a pure JavaScript object.",
+      "Props passed to the child component will be permanently frozen.",
+      "A new function reference for the child component type is created every render, causing full unmounts and remounts."
+    ],
+    "correct": 3,
+    "why": "Referential mismatch on the component function type forces React to unmount and remount the child DOM nodes on every parent render.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-html-form-element-in-react-can-only-be-used-as-an-unco",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Which HTML form element in React can ONLY be used as an uncontrolled component?",
+    "options": [
+      "<select>",
+      "<textarea>",
+      "<input type=\"checkbox\">",
+      "<input type=\"file\">"
+    ],
+    "correct": 3,
+    "why": "File inputs in the DOM API are read-only for security reasons, meaning their value cannot be set programmatically via React state.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-you-pass-a-value-prop-to-an-input-without-pr",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What happens if you pass a 'value' prop to an input without providing an 'onChange' handler or readOnly prop?",
+    "options": [
+      "The input resets to an empty string on every keystroke.",
+      "The input becomes read-only and React emits a console warning.",
+      "React throws a critical runtime crash.",
+      "The input functions normally as an uncontrolled component."
+    ],
+    "correct": 1,
+    "why": "React locks the input value to state, preventing user edits while raising a warning unless readOnly is explicitly passed.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-prop-should-be-used-to-set-the-initial-value-of-an-unc",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Which prop should be used to set the initial value of an uncontrolled input in React?",
+    "options": [
+      "value",
+      "default",
+      "defaultValue",
+      "initialValue"
+    ],
+    "correct": 2,
+    "why": "The defaultValue prop sets the initial value in the DOM when mounted, allowing the user to type freely without React state.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-major-operational-advantage-of-controlled-componen",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is a major operational advantage of controlled components over uncontrolled components?",
+    "options": [
+      "They work without needing JavaScript state hooks.",
+      "They automatically persist form data across page reloads.",
+      "They enable instant field validation and conditional button disabling on every keystroke.",
+      "They improve rendering performance by eliminating re-renders."
+    ],
+    "correct": 2,
+    "why": "Because React state updates on every keystroke, controlled components allow instant UI feedback like live formatting or character counts.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-might-a-component-trigger-the-warning-a-component-is-cha",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why might a component trigger the warning 'A component is changing an uncontrolled input to be controlled'?",
+    "options": [
+      " The input prop value changed from undefined to a defined string.",
+      "The onChange handler was passed an async arrow function.",
+      "The component converted from a class component to a functional component.",
+      "The input was given both value and defaultValue props simultaneously."
+    ],
+    "correct": 0,
+    "why": "Initializing state to undefined causes React to treat the input as uncontrolled initially; updating it to a string later triggers the warning.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-retrieve-the-value-of-an-uncontrolled-input-upon-",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How do you retrieve the value of an uncontrolled input upon form submission without state?",
+    "options": [
+      "By inspecting the props object of the component",
+      "By accessing window.inputValue globally",
+      "By calling the useValue() hook",
+      "By using a ref object attached to the input element"
+    ],
+    "correct": 3,
+    "why": "A useRef hook holds a direct reference to the input DOM node, allowing you to read ref.current.value when the form is submitted.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-lifecycle-method-in-a-react-error-boundary-is-called-d",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Which lifecycle method in a React Error Boundary is called during the commit phase and is recommended for logging error reports?",
+    "options": [
+      "componentDidCatch",
+      "componentDidMount",
+      "static getDerivedStateFromError",
+      "getSnapshotBeforeUpdate"
+    ],
+    "correct": 0,
+    "why": "componentDidCatch runs during the commit phase, making it the proper place to perform side effects like sending crash logs to an external service.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-of-the-following-errors-cannot-be-caught-by-a-react-er",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Which of the following errors CANNOT be caught by a React Error Boundary?",
+    "options": [
+      "Errors thrown inside an asynchronous event handler function",
+      "Errors thrown in a child component's useEffect hook",
+      "Errors thrown inside a child component's render method",
+      "Errors thrown inside a child component's constructor"
+    ],
+    "correct": 0,
+    "why": "Error Boundaries only catch errors during render, lifecycle methods, and constructors; event handlers run asynchronously outside render.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-a-custom-data-fetching-component-signal-to-react-su",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does a custom data-fetching component signal to React Suspense that data is still loading?",
+    "options": [
+      "It calls a built-in setSuspense(true) hook",
+      "It returns a rejected promise",
+      "It returns null from render",
+      "It throws a Promise object during render"
+    ],
+    "correct": 3,
+    "why": "React Suspense detects pending asynchronous work when a child component throws a Promise during rendering.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-must-error-boundaries-currently-be-implemented-using-rea",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why must Error Boundaries currently be implemented using React Class Components rather than Functional Components?",
+    "options": [
+      "Functional components cannot render fallback JSX",
+      "Class components compile to faster JavaScript code",
+      "Hooks are disabled inside error boundary subtrees",
+      "React has no functional hook equivalent for getDerivedStateFromError or componentDidCatch"
+    ],
+    "correct": 3,
+    "why": "React does not currently provide hook equivalents for the error boundary lifecycle methods static getDerivedStateFromError or componentDidCatch.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-an-error-is-thrown-during-rendering-and-no",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What happens when an error is thrown during rendering and NO Error Boundary exists in the component tree?",
+    "options": [
+      "React automatically retries rendering three times",
+      "The entire React component tree unmounts",
+      "React silently ignores the error and renders blank elements",
+      "Only the component that threw the error is unmounted"
+    ],
+    "correct": 1,
+    "why": "As of React 16, unhandled errors during render result in the entire React component tree being unmounted to avoid displaying corrupt UI.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-function-of-the-fallback-prop-passed-to-",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the primary function of the fallback prop passed to a <React.Suspense> component?",
+    "options": [
+      "To serve as default props when children components receive undefined",
+      "To render UI while children are waiting for dynamic imports or data to resolve",
+      "To catch and display JavaScript errors thrown during component rendering",
+      "To render alternative UI when the user is offline"
+    ],
+    "correct": 1,
+    "why": "The fallback prop specifies the temporary UI element (such as a spinner or skeleton) to display while child suspended components resolve.",
+    "origin": "gemini"
   }
 ]

@@ -1,0 +1,2033 @@
+{
+  "researchedOn": "2026-12-16",
+  "items": [
+    {
+      "id": "asked-js-var-let-const",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: let",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What is the difference between var, let and const?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "`var` is function-scoped, hoisted and initialised as `undefined`, and can be redeclared. `let` and `const` are block-scoped and sit in the temporal dead zone until their declaration runs, so using them early throws a `ReferenceError`. `const` stops re-assignment of the binding, not changes to the value it holds (`const a = []; a.push(1)` works). Default to `const`, use `let` when you must reassign, and avoid `var`.\n\n```js\nfor (var i = 0; i < 3; i++) setTimeout(() => console.log(i)) // 3 3 3\nfor (let j = 0; j < 3; j++) setTimeout(() => console.log(j)) // 0 1 2\n```"
+    },
+    {
+      "id": "asked-js-equality",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Equality comparisons and sameness",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What is the difference between == and ===?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "`===` compares value and type with no conversion. `==` converts types first using the coercion rules, which gives surprises such as `0 == ''` (true) and `null == undefined` (true), but `null == 0` (false). Use `===` by default. The one common deliberate use of `==` is `x == null`, which checks for both `null` and `undefined`. `NaN` is not equal to anything, even itself, so use `Number.isNaN(x)` or `Object.is`."
+    },
+    {
+      "id": "asked-js-hoisting-tdz",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Hoisting",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What is hoisting and the temporal dead zone?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "Declarations are processed before the code runs, so names exist from the top of their scope. Function declarations are hoisted with their body, so you can call them before they appear. `var` is hoisted and set to `undefined`. `let`, `const` and `class` are hoisted too, but stay uninitialised in the **temporal dead zone** until the line that declares them, so reading them earlier throws a `ReferenceError`.\n\n```js\nconsole.log(a) // undefined\nvar a = 1\n\nconsole.log(b) // ReferenceError\nlet b = 2\n```"
+    },
+    {
+      "id": "asked-js-closures",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Closures",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What is a closure? Give a use case.",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "A closure is a function together with the variables from the scope where it was created. The function keeps access to those variables even after the outer function has returned. Common uses: private state, factory functions, callbacks that remember values, memoisation and partial application. Two things to watch: loops that use `var`, and closures that keep large objects alive (a memory leak).\n\n```js\nfunction counter() {\n  let count = 0\n  return () => ++count\n}\nconst next = counter()\nnext() // 1\nnext() // 2\n```"
+    },
+    {
+      "id": "asked-js-this",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: this",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Mid",
+      "checked": 3,
+      "question": "How does the `this` keyword work?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "`this` is decided by **how a function is called**, not where it is written. In order of priority: `new Foo()` gives the new object; `fn.call/apply/bind(obj)` gives `obj`; `obj.method()` gives `obj`; a plain call gives `undefined` in strict mode (the global object otherwise). Arrow functions have no `this` of their own, they use the one from the surrounding scope. That makes them good for callbacks inside methods, but wrong for object methods and constructors. A method passed around as a callback loses its object: `const f = obj.method; f()`."
+    },
+    {
+      "id": "asked-js-call-apply-bind",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Function.prototype.bind",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What is the difference between call, apply and bind?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "All three set `this`. `call(thisArg, a, b)` runs the function now, with arguments listed one by one. `apply(thisArg, [a, b])` runs it now, with arguments in an array. `bind(thisArg, a)` does not run it: it returns a new function with `this` (and any leading arguments) fixed, to be called later. Typical use: `const log = obj.method.bind(obj)` for callbacks. The `this` of a bound function can't be changed again by a later `call`."
+    },
+    {
+      "id": "asked-js-event-loop",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: The event loop",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Mid",
+      "checked": 3,
+      "question": "How does the event loop work? What is the order of microtasks and macrotasks?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "JavaScript runs on a single call stack. Asynchronous work (timers, network, DOM events) is handled by the host (the browser or Node), which later queues the callbacks. When the stack is empty, the loop runs **all microtasks** first (promise callbacks, `queueMicrotask`), then takes **one macrotask** (a timer, I/O or UI event), then runs microtasks again, and repeats. That is why a resolved promise's `.then` runs before `setTimeout(fn, 0)`.\n\n```js\nconsole.log('1')\nsetTimeout(() => console.log('2'), 0)\nPromise.resolve().then(() => console.log('3'))\nconsole.log('4')\n// 1 4 3 2\n```"
+    },
+    {
+      "id": "asked-js-promises-async-await",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Promise",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What are Promises, and how does async/await relate to them?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "A promise represents a value that arrives later. It starts pending, then becomes fulfilled or rejected, and once settled it never changes. `.then`, `.catch` and `.finally` return new promises, so they chain, and an error travels down the chain to the nearest `.catch`. `async/await` is syntax over promises: an `async` function always returns a promise, `await` pauses that function (not the thread) until the promise settles, and `try/catch` handles rejections. Common mistakes are forgetting `await`, and awaiting calls one by one in a loop when they could run in parallel with `Promise.all`."
+    },
+    {
+      "id": "asked-js-promise-combinators",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Promise",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What is the difference between Promise.all, allSettled, race and any?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "`Promise.all` fulfils with every result, in order, or rejects as soon as one rejects. `Promise.allSettled` waits for all of them and gives `{ status, value | reason }` for each, and never rejects. `Promise.race` settles with the first promise to settle, whether it succeeds or fails. `Promise.any` fulfils with the first success and only rejects (with an `AggregateError`) if all of them reject. Use `all` when you need every result, `allSettled` for independent jobs where partial failure is fine, `race` for timeouts, and `any` for \"first working mirror\"."
+    },
+    {
+      "id": "asked-js-prototypes",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Inheritance and the prototype chain",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What are prototypes and the prototype chain?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "Every object has an internal link (`[[Prototype]]`) to another object. When you read a property that is not on the object, JavaScript follows that chain until it finds it or reaches `null`. `Object.getPrototypeOf(obj)` reads the link. `__proto__` is the old accessor for the same link, while `Foo.prototype` is the object that instances made with `new Foo()` get linked to. `class` syntax is a cleaner way of writing the same mechanism. Methods on the prototype are shared by all instances instead of copied.\n\n```js\nfunction Dog(name) { this.name = name }\nDog.prototype.bark = function () { return this.name + ' barks' }\nnew Dog('Rex').bark() // 'Rex barks'\n```"
+    },
+    {
+      "id": "asked-js-event-bubbling-delegation",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "javascript.info: Bubbling and capturing",
+          "url": "https://javascript.info/bubbling-and-capturing"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What are event bubbling, capturing and event delegation?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "A DOM event first travels down to the target (capturing), then back up through its ancestors (bubbling). Listeners run in the bubbling phase by default, so a click on a button also triggers listeners on its parents. `stopPropagation()` stops that travel, while `preventDefault()` stops the browser's default action, and they are different things. **Delegation** means putting one listener on a parent and checking `event.target`. It handles many children, including ones added later, with a single listener.\n\n```js\nlist.addEventListener('click', (e) => {\n  const item = e.target.closest('li')\n  if (item && list.contains(item)) select(item)\n})\n```"
+    },
+    {
+      "id": "asked-js-debounce-throttle",
+      "links": [],
+      "topic": "javascript",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What is the difference between debouncing and throttling? Write both.",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "Debounce waits until calls have stopped for N ms and then runs once (search-as-you-type). Throttle runs at most once every N ms while calls keep coming (scroll and resize handlers).\n\n```js\nfunction debounce(fn, ms) {\n  let id\n  return (...args) => {\n    clearTimeout(id)\n    id = setTimeout(() => fn(...args), ms)\n  }\n}\n\nfunction throttle(fn, ms) {\n  let last = 0\n  return (...args) => {\n    const now = Date.now()\n    if (now - last >= ms) {\n      last = now\n      fn(...args)\n    }\n  }\n}\n```"
+    },
+    {
+      "id": "asked-js-map-filter-reduce",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Array.prototype.reduce",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What do map, filter and reduce do, and how is map different from forEach?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "`map` returns a new array with every item transformed. `filter` returns a new array with the items for which the callback is truthy. `reduce` folds the array into a single value using an accumulator (always give it an initial value). None of them change the original array. `forEach` returns nothing and is for side effects only, so you can't chain it.\n\n```js\nconst nums = [1, 2, 3, 4]\nnums.map((n) => n * 2)              // [2, 4, 6, 8]\nnums.filter((n) => n % 2 === 0)     // [2, 4]\nnums.reduce((sum, n) => sum + n, 0) // 10\n```"
+    },
+    {
+      "id": "asked-js-shallow-deep-copy",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: structuredClone",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What is the difference between a shallow copy and a deep copy?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "A shallow copy (`{ ...obj }`, `Object.assign`, `arr.slice()`) copies only the top level, so nested objects are still shared by reference. A deep copy duplicates everything nested. Use the built-in `structuredClone(value)`: it handles Dates, Maps, Sets and circular references, but not functions. The trick `JSON.parse(JSON.stringify(x))` drops functions and `undefined`, turns Dates into strings and fails on circular references.\n\n```js\nconst a = { n: { x: 1 } }\nconst shallow = { ...a }\nshallow.n.x = 9\na.n.x // 9, the nested object is shared\n```"
+    },
+    {
+      "id": "asked-js-destructuring-spread-rest",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Destructuring assignment",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What are destructuring, the spread operator and rest parameters?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "Destructuring unpacks values into variables: `const { name, age = 18 } = user` and `const [first, ...others] = list`. Spread (`...`) expands an iterable or object into separate items: `[...a, ...b]`, `{ ...obj, extra: 1 }`. It makes shallow copies. Rest (`...`) in a parameter list or a destructuring pattern collects the remaining items into an array or object: `function sum(...nums) {}`. It is the same symbol in opposite directions: spread expands, rest gathers."
+    },
+    {
+      "id": "asked-js-null-undefined",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: null",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/null"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What is the difference between null and undefined?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "`undefined` means no value was assigned: an uninitialised variable, a missing property, a function that returns nothing. `null` is an explicit \"no value\" that you assign on purpose. `typeof undefined` is `'undefined'`, while `typeof null` is `'object'` (a historic bug). `null == undefined` is true and `null === undefined` is false. To default only for these two use `??`; `||` also replaces `0` and `''`."
+    },
+    {
+      "id": "asked-js-arrow-vs-regular",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Arrow function expressions",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "How are arrow functions different from regular functions?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "Arrow functions have shorter syntax, no `this`, `arguments` or `super` of their own, no `prototype`, and cannot be used with `new`. Regular functions get their own `this` from the way they are called, have `arguments`, and can be constructors. Use arrows for callbacks and wherever you want the outer `this`. Use regular functions or method syntax for object methods and constructors."
+    },
+    {
+      "id": "asked-js-storage",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MDN: Web Storage API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API"
+        }
+      ],
+      "topic": "javascript",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What is the difference between localStorage, sessionStorage and cookies?",
+      "seenIn": [
+        {
+          "title": "120+ JavaScript Interview Questions and Answers [2026 UPDATED]",
+          "site": "foundit",
+          "url": "https://foundit.in/career-advice/javascript-interview-questions-and-answers/"
+        },
+        {
+          "title": "30 JavaScript Interview Questions for Developers (Explained Simply)",
+          "site": "DEV Community",
+          "url": "https://dev.to/akshaykurve/30-javascript-interview-questions-for-developers-explained-simply-26mi"
+        },
+        {
+          "title": "JavaScript Interview Questions and Answers (2026)",
+          "site": "lets-code",
+          "url": "https://www.lets-code.co.in/articles/javascriptinterview"
+        }
+      ],
+      "answer": "`localStorage` keeps strings per origin with no expiry (about 5 MB) and is shared by all tabs. `sessionStorage` has the same API but lasts for one tab session. Cookies are small (about 4 KB), can expire, and are **sent to the server with every matching request**. They can also be `HttpOnly` (hidden from JavaScript), `Secure` and `SameSite`. Don't keep session tokens in `localStorage` if XSS is a concern, because any script on the page can read it. Use an `HttpOnly` cookie for those."
+    },
+    {
+      "id": "asked-react-virtual-dom",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: Reconciliation",
+          "url": "https://legacy.reactjs.org/docs/reconciliation.html"
+        }
+      ],
+      "topic": "react",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What is the virtual DOM, and what is reconciliation?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        },
+        {
+          "title": "React Interview Questions and Answers (2026)",
+          "site": "DEV Community",
+          "url": "https://dev.to/nostrobeai/react-interview-questions-and-answers-2026-gol"
+        }
+      ],
+      "answer": "The virtual DOM is a lightweight JavaScript description of the UI (a tree of React elements). When state changes, React renders a new tree, compares it with the previous one (**reconciliation**) and applies only the differences to the real DOM. It is not magically faster than hand-written DOM updates. The benefit is that you describe the UI declaratively and React works out and batches the minimal updates. Reconciliation assumes that elements of a different type produce different trees, and it uses `key`s to match children in lists."
+    },
+    {
+      "id": "asked-react-state-vs-props",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: Passing props to a component",
+          "url": "https://react.dev/learn/passing-props-to-a-component"
+        }
+      ],
+      "topic": "react",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What is the difference between state and props?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        },
+        {
+          "title": "React Interview Questions and Answers (2026)",
+          "site": "DEV Community",
+          "url": "https://dev.to/nostrobeai/react-interview-questions-and-answers-2026-gol"
+        }
+      ],
+      "answer": "Props are inputs passed from a parent to a child, and the child must treat them as read-only. State is data that a component owns and changes over time, and changing it triggers a re-render. Data flows one way, down through props, and children tell parents about events through callback props. If two components need the same data, lift the state up to their closest common parent."
+    },
+    {
+      "id": "asked-react-keys",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: Rendering lists",
+          "url": "https://react.dev/learn/rendering-lists"
+        }
+      ],
+      "topic": "react",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "Why do list items need keys, and why is using the array index a problem?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        },
+        {
+          "title": "React Interview Questions and Answers (2026)",
+          "site": "DEV Community",
+          "url": "https://dev.to/nostrobeai/react-interview-questions-and-answers-2026-gol"
+        }
+      ],
+      "answer": "A `key` tells React which item is which between renders, so it can add, remove and reorder list items correctly and keep their state. Keys must be stable and unique among siblings, such as a database id. Index keys break when items are inserted, removed or reordered: state such as the text in an input can stay attached to the wrong row. Index keys are fine only for static lists that never change. A changed key makes React treat the element as new, which resets its state, and that can be used on purpose."
+    },
+    {
+      "id": "asked-react-controlled-uncontrolled",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: input",
+          "url": "https://react.dev/reference/react-dom/components/input"
+        }
+      ],
+      "topic": "react",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What is the difference between controlled and uncontrolled components?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "React Interview Questions and Answers (2026)",
+          "site": "DEV Community",
+          "url": "https://dev.to/nostrobeai/react-interview-questions-and-answers-2026-gol"
+        }
+      ],
+      "answer": "In a controlled component, React state is the single source of truth: `<input value={text} onChange={(e) => setText(e.target.value)} />`. In an uncontrolled one, the DOM keeps the value and you read it when needed with a `ref` (or `FormData` on submit). Controlled inputs give you live validation, formatting and conditional UI. Uncontrolled inputs are simpler and avoid re-rendering on every keystroke, and they are the only option for file inputs. Don't switch the same input between the two modes."
+    },
+    {
+      "id": "asked-react-rules-of-hooks",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: Rules of Hooks",
+          "url": "https://react.dev/reference/rules/rules-of-hooks"
+        }
+      ],
+      "topic": "react",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "What are the rules of hooks, and why do they exist?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "React Interview Questions and Answers (2026)",
+          "site": "DEV Community",
+          "url": "https://dev.to/nostrobeai/react-interview-questions-and-answers-2026-gol"
+        }
+      ],
+      "answer": "Call hooks only at the top level of a component or custom hook, never inside conditions, loops or nested functions. Call them only from React function components or from custom hooks (whose names start with `use`). React identifies each hook by its call order, so that order has to be the same on every render. The `eslint-plugin-react-hooks` rules enforce this."
+    },
+    {
+      "id": "asked-react-useeffect",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: useEffect",
+          "url": "https://react.dev/reference/react/useEffect"
+        }
+      ],
+      "topic": "react",
+      "level": "Mid",
+      "checked": 3,
+      "question": "How does useEffect work? What does the dependency array do, and what is cleanup?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        },
+        {
+          "title": "React Interview Questions and Answers (2026)",
+          "site": "DEV Community",
+          "url": "https://dev.to/nostrobeai/react-interview-questions-and-answers-2026-gol"
+        }
+      ],
+      "answer": "`useEffect` runs after render to synchronise with something outside React: fetching, subscriptions, timers, browser APIs. The dependency array controls when it runs again. No array means after every render. `[]` means once after mounting. `[a, b]` means when `a` or `b` changes. Return a cleanup function to undo the effect (unsubscribe, clear a timer, abort a fetch). It runs before the next run of the effect and when the component unmounts. Don't use an effect for something you can calculate during rendering. In development, Strict Mode runs effects twice to expose missing cleanup.\n\n```jsx\nuseEffect(() => {\n  const ctrl = new AbortController()\n  fetch(`/api/users/${id}`, { signal: ctrl.signal })\n    .then((r) => r.json())\n    .then(setUser)\n    .catch(() => {})\n  return () => ctrl.abort()\n}, [id])\n```"
+    },
+    {
+      "id": "asked-react-usememo-usecallback",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: useMemo",
+          "url": "https://react.dev/reference/react/useMemo"
+        },
+        {
+          "label": "Docs",
+          "title": "React docs: useCallback",
+          "url": "https://react.dev/reference/react/useCallback"
+        }
+      ],
+      "topic": "react",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What is the difference between useMemo and useCallback?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        },
+        {
+          "title": "React Interview Questions and Answers (2026)",
+          "site": "DEV Community",
+          "url": "https://dev.to/nostrobeai/react-interview-questions-and-answers-2026-gol"
+        }
+      ],
+      "answer": "`useMemo(fn, deps)` caches the **result** of a calculation between renders. `useCallback(fn, deps)` caches the **function itself**, and is equal to `useMemo(() => fn, deps)`. Both are performance tools: skip an expensive calculation, or keep a function reference stable so that a `React.memo` child or an effect dependency does not change on every render. Don't wrap everything in them. Measure first, and treat them as hints rather than guarantees."
+    },
+    {
+      "id": "asked-react-useref",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: useRef",
+          "url": "https://react.dev/reference/react/useRef"
+        }
+      ],
+      "topic": "react",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What is useRef used for?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "React Interview Questions and Answers (2026)",
+          "site": "DEV Community",
+          "url": "https://dev.to/nostrobeai/react-interview-questions-and-answers-2026-gol"
+        }
+      ],
+      "answer": "`useRef(initial)` returns an object `{ current }` that stays the same between renders, and changing it does **not** cause a re-render. It has two main uses. First, holding a DOM node: `<input ref={inputRef} />`, then `inputRef.current.focus()`. Second, storing a mutable value that is not part of what you display, such as a timer id, a previous value or a flag. Don't read or write `ref.current` while rendering."
+    },
+    {
+      "id": "asked-react-usereducer",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: useReducer",
+          "url": "https://react.dev/reference/react/useReducer"
+        }
+      ],
+      "topic": "react",
+      "level": "Mid",
+      "checked": 3,
+      "question": "When would you use useReducer instead of useState?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        }
+      ],
+      "answer": "`useState` suits simple, independent values. `useReducer(reducer, initial)` suits state with several related fields or many kinds of updates. Every change goes through a pure `reducer(state, action)`, which makes the transitions explicit and easy to test, and `dispatch` keeps the same identity between renders, so it is easy to pass down. A rule of thumb: when several `useState` values change together, or the next state depends on the previous one in complicated ways, switch to `useReducer`."
+    },
+    {
+      "id": "asked-react-prevent-rerenders",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: memo",
+          "url": "https://react.dev/reference/react/memo"
+        }
+      ],
+      "topic": "react",
+      "level": "Mid",
+      "checked": 3,
+      "question": "How do you prevent unnecessary re-renders?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        },
+        {
+          "title": "React Interview Questions and Answers (2026)",
+          "site": "DEV Community",
+          "url": "https://dev.to/nostrobeai/react-interview-questions-and-answers-2026-gol"
+        }
+      ],
+      "answer": "A component re-renders when its state changes, when its parent re-renders, or when a context it reads changes. To cut needless work: keep state close to where it is used; split components so only the part that changes re-renders; wrap pure children in `React.memo` (it skips the re-render when props are shallow-equal) and give them stable props with `useCallback` and `useMemo`; avoid creating new object or array literals in props of memoised children; virtualise long lists. Measure with the React DevTools Profiler before optimising. The React Compiler can add much of this memoisation automatically."
+    },
+    {
+      "id": "asked-react-context",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: Passing data deeply with context",
+          "url": "https://react.dev/learn/passing-data-deeply-with-context"
+        }
+      ],
+      "topic": "react",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What is the Context API, and how does it compare with prop drilling?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        }
+      ],
+      "answer": "Prop drilling means passing props through many components that do not use them. Context lets a provider make a value available to any descendant through `useContext`. It suits rarely changing, app-wide values such as theme, current user and locale. The pitfall: every consumer re-renders whenever the context value changes, so don't put fast-changing state in one big context. Memoise the value or split the context. For complex shared state or server data, use a state library or a data-fetching library. Often plain composition (passing `children` or elements down) removes the need for context."
+    },
+    {
+      "id": "asked-react-error-boundaries",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: Component (error boundaries)",
+          "url": "https://react.dev/reference/react/Component"
+        }
+      ],
+      "topic": "react",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What is an error boundary, and what does it not catch?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        }
+      ],
+      "answer": "An error boundary is a class component with `static getDerivedStateFromError` (to show a fallback UI) and/or `componentDidCatch` (to log the error). It catches errors thrown while rendering its children, in lifecycle methods and in constructors. It does **not** catch errors in event handlers, in asynchronous code (promises, `setTimeout`), in server rendering, or errors thrown by the boundary itself. Wrap sections of the UI so that one crash doesn't blank the whole page. The `react-error-boundary` package gives you a ready-made version for function components."
+    },
+    {
+      "id": "asked-react-hoc-render-props",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: Reusing logic with custom Hooks",
+          "url": "https://react.dev/learn/reusing-logic-with-custom-hooks"
+        }
+      ],
+      "topic": "react",
+      "level": "Mid",
+      "checked": 3,
+      "question": "What are higher-order components and render props? What replaced them?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        }
+      ],
+      "answer": "A **higher-order component** is a function that takes a component and returns a new one with extra behaviour, like `withAuth(Page)`. A **render prop** is a prop whose value is a function the component calls to decide what to render. Both reuse logic, but they add wrapper nesting. **Custom hooks** replaced most of them: you reuse stateful logic with something like `useAuth()`. **Composition** (passing `children` or elements as props) is React's preferred way to share UI structure, instead of inheritance."
+    },
+    {
+      "id": "asked-react-immutable-state-updates",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: Updating objects in state",
+          "url": "https://react.dev/learn/updating-objects-in-state"
+        }
+      ],
+      "topic": "react",
+      "level": "Mid",
+      "checked": 3,
+      "question": "Why must you not mutate state directly, and why use the updater form of setState?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        }
+      ],
+      "answer": "React compares state by reference. If you mutate it (`state.items.push(x)`), the reference is the same, so React may not re-render, and bugs follow. Create new values instead: `setItems([...items, x])`, `setUser({ ...user, name })`. State updates are also **batched** and applied on the next render, so reading state right after calling the setter gives the old value. When the new value depends on the previous one, pass an updater function: `setCount((c) => c + 1)`. It stays correct even if you call it several times in a row."
+    },
+    {
+      "id": "asked-react-ssr-server-components",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "React docs: Server Components",
+          "url": "https://react.dev/reference/rsc/server-components"
+        }
+      ],
+      "topic": "react",
+      "level": "Senior",
+      "checked": 3,
+      "question": "What is the difference between client-side rendering, server-side rendering and React Server Components?",
+      "seenIn": [
+        {
+          "title": "Top React.js Interview Questions (Updated for 2026)",
+          "site": "GreatFrontEnd",
+          "url": "https://github.com/greatfrontend/top-reactjs-interview-questions"
+        },
+        {
+          "title": "45 React Interview Questions and Answers",
+          "site": "roadmap.sh",
+          "url": "https://roadmap.sh/questions/react"
+        }
+      ],
+      "answer": "Client-side rendering ships an almost empty page and builds the UI in the browser. Server-side rendering renders HTML on the server for each request (faster first paint, better SEO), and then **hydration** attaches the event handlers in the browser. Static generation builds the pages ahead of time. **React Server Components** run only on the server: they can read a database or files directly and add no JavaScript to the bundle, but they cannot use state, effects or browser APIs. Interactive parts are marked with `'use client'`. In the Next.js App Router, components are Server Components by default."
+    },
+    {
+      "id": "asked-node-event-loop",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "Node.js: Event loop, timers and nextTick",
+          "url": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "Node.js",
+      "checked": 4,
+      "question": "How does the Node.js event loop work, and what does non-blocking I/O mean?",
+      "seenIn": [
+        {
+          "title": "Node.js Developer Interview Questions in 2026: What's Actually Being Asked",
+          "site": "DEV Community",
+          "url": "https://dev.to/deepakjaiswal/nodejs-developer-interview-questions-in-2026-whats-actually-being-asked-3o89"
+        },
+        {
+          "title": "MERN Stack Interview Questions and Answers You Must Prepare in 2026",
+          "site": "InterviewBit",
+          "url": "https://www.interviewbit.com/mern-stack-interview-questions/"
+        },
+        {
+          "title": "25+ Node.js Interview Questions",
+          "site": "CoderPad",
+          "url": "https://coderpad.io/interview-questions/nodejs-interview-questions/"
+        },
+        {
+          "title": "Node.js Interview Questions and Answers 2026",
+          "site": "lets-code",
+          "url": "https://lets-code.co.in/interview/node-js-interview-questions/"
+        }
+      ],
+      "answer": "Node runs your JavaScript on one thread. Slow work such as network, file and DNS I/O is handed to the operating system or to libuv's thread pool, and its callback is queued when the work finishes. The event loop cycles through phases: timers, pending callbacks, poll (I/O), check (`setImmediate`) and close callbacks. `process.nextTick` callbacks and promise microtasks are drained between operations. \"Non-blocking\" means the thread keeps serving other requests while it waits for I/O. CPU-heavy synchronous code blocks the loop and stalls every request."
+    },
+    {
+      "id": "asked-node-nexttick-setimmediate",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "Node.js: Event loop, timers and nextTick",
+          "url": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "Node.js",
+      "checked": 4,
+      "question": "What is the difference between process.nextTick, setImmediate and setTimeout(fn, 0)?",
+      "seenIn": [
+        {
+          "title": "Node.js Developer Interview Questions in 2026: What's Actually Being Asked",
+          "site": "DEV Community",
+          "url": "https://dev.to/deepakjaiswal/nodejs-developer-interview-questions-in-2026-whats-actually-being-asked-3o89"
+        },
+        {
+          "title": "Node.js Interview Questions and Answers 2026",
+          "site": "lets-code",
+          "url": "https://lets-code.co.in/interview/node-js-interview-questions/"
+        }
+      ],
+      "answer": "`process.nextTick(cb)` runs right after the current operation, before the event loop moves on and before promise microtasks. Overusing it can starve I/O. Promise callbacks (microtasks) run next. `setImmediate(cb)` runs in the loop's *check* phase, after the I/O callbacks. `setTimeout(cb, 0)` runs in the timers phase after at least about 1 ms. From the main module, the order of `setTimeout(0)` and `setImmediate` is not guaranteed. Inside an I/O callback, `setImmediate` always runs first."
+    },
+    {
+      "id": "asked-node-blocking-cpu-work",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "Node.js: Blocking vs non-blocking",
+          "url": "https://nodejs.org/en/learn/asynchronous-work/overview-of-blocking-vs-non-blocking"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "Node.js",
+      "checked": 4,
+      "question": "What is the difference between blocking and non-blocking code, and how do you handle CPU-heavy work?",
+      "seenIn": [
+        {
+          "title": "Node.js Developer Interview Questions in 2026: What's Actually Being Asked",
+          "site": "DEV Community",
+          "url": "https://dev.to/deepakjaiswal/nodejs-developer-interview-questions-in-2026-whats-actually-being-asked-3o89"
+        },
+        {
+          "title": "MERN Stack Interview Questions and Answers You Must Prepare in 2026",
+          "site": "InterviewBit",
+          "url": "https://www.interviewbit.com/mern-stack-interview-questions/"
+        },
+        {
+          "title": "25+ Node.js Interview Questions",
+          "site": "CoderPad",
+          "url": "https://coderpad.io/interview-questions/nodejs-interview-questions/"
+        },
+        {
+          "title": "Node.js Interview Questions and Answers 2026",
+          "site": "lets-code",
+          "url": "https://lets-code.co.in/interview/node-js-interview-questions/"
+        }
+      ],
+      "answer": "Blocking code (`fs.readFileSync`, a huge loop, `JSON.parse` of a giant payload) stops the event loop until it finishes, so every other request waits. Non-blocking code starts the work and carries on. For CPU-heavy tasks: move them to `worker_threads`, a child process or a job queue; split the work into chunks; or use asynchronous or native APIs. To detect a blocked loop in production, measure event loop delay, for example with `perf_hooks.monitorEventLoopDelay`."
+    },
+    {
+      "id": "asked-node-express-middleware",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "Express: Using middleware",
+          "url": "https://expressjs.com/en/guide/using-middleware.html"
+        }
+      ],
+      "topic": "node",
+      "level": "Beginner",
+      "tag": "Express",
+      "checked": 4,
+      "question": "What is middleware in Express, and what does next() do?",
+      "seenIn": [
+        {
+          "title": "MERN Stack Interview Questions and Answers You Must Prepare in 2026",
+          "site": "InterviewBit",
+          "url": "https://www.interviewbit.com/mern-stack-interview-questions/"
+        },
+        {
+          "title": "25+ Node.js Interview Questions",
+          "site": "CoderPad",
+          "url": "https://coderpad.io/interview-questions/nodejs-interview-questions/"
+        },
+        {
+          "title": "Node.js Interview Questions and Answers 2026",
+          "site": "lets-code",
+          "url": "https://lets-code.co.in/interview/node-js-interview-questions/"
+        }
+      ],
+      "answer": "Middleware are functions `(req, res, next)` that run in order for a request. They can read or change `req` and `res`, end the response, or call `next()` to pass control on (call `next(err)` to jump to error handling). Kinds: application-level (`app.use`), router-level, built-in (`express.json()`), third-party (`cors`, `helmet`), and error-handling middleware, which has four arguments `(err, req, res, next)`. Order matters: register body parsers and authentication before the routes that need them, and error handlers last.\n\n```js\napp.use(express.json())\napp.use((req, res, next) => {\n  console.log(req.method, req.url)\n  next()\n})\napp.use((err, req, res, next) => {\n  res.status(500).json({ error: 'Server error' })\n})\n```"
+    },
+    {
+      "id": "asked-node-error-handling",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "Express: Error handling",
+          "url": "https://expressjs.com/en/guide/error-handling.html"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "Express",
+      "checked": 4,
+      "question": "How do you handle errors in Node.js and Express, including async code?",
+      "seenIn": [
+        {
+          "title": "MERN Stack Interview Questions and Answers You Must Prepare in 2026",
+          "site": "InterviewBit",
+          "url": "https://www.interviewbit.com/mern-stack-interview-questions/"
+        },
+        {
+          "title": "25+ Node.js Interview Questions",
+          "site": "CoderPad",
+          "url": "https://coderpad.io/interview-questions/nodejs-interview-questions/"
+        },
+        {
+          "title": "Node.js Interview Questions and Answers 2026",
+          "site": "lets-code",
+          "url": "https://lets-code.co.in/interview/node-js-interview-questions/"
+        }
+      ],
+      "answer": "Separate **operational errors** (bad input, network down, database timeout: expected, so handle them and respond) from **programmer errors** (bugs: log them and restart). A `try/catch` cannot catch an error thrown inside a plain callback, so use promises and async/await. In Express, put one error-handling middleware (four arguments) at the end and pass errors to it with `next(err)`. Express 5 forwards rejected promises from async handlers to it automatically. In Express 4 you have to wrap async handlers yourself (for example with the `express-async-errors` package). Listen for `unhandledRejection` and `uncaughtException` to log, then exit and let a process manager restart the app. Carrying on after an `uncaughtException` is unsafe."
+    },
+    {
+      "id": "asked-node-streams",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "Node.js: Stream",
+          "url": "https://nodejs.org/api/stream.html"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "Node.js",
+      "checked": 4,
+      "question": "What are streams in Node.js, and what is backpressure?",
+      "seenIn": [
+        {
+          "title": "MERN Stack Interview Questions and Answers You Must Prepare in 2026",
+          "site": "InterviewBit",
+          "url": "https://www.interviewbit.com/mern-stack-interview-questions/"
+        },
+        {
+          "title": "25+ Node.js Interview Questions",
+          "site": "CoderPad",
+          "url": "https://coderpad.io/interview-questions/nodejs-interview-questions/"
+        },
+        {
+          "title": "Node.js Interview Questions and Answers 2026",
+          "site": "lets-code",
+          "url": "https://lets-code.co.in/interview/node-js-interview-questions/"
+        }
+      ],
+      "answer": "A stream processes data in chunks instead of loading everything into memory. There are four kinds: Readable, Writable, Duplex and Transform. Use them for large files, uploads and downloads, and for piping data through several steps. **Backpressure** slows a fast source down when the destination can't keep up. `pipe()` and `stream.pipeline()` handle it, and `pipeline` also cleans up when something fails. A `Buffer` holds raw binary data.\n\n```js\nconst { pipeline } = require('node:stream/promises')\nconst fs = require('node:fs')\nconst zlib = require('node:zlib')\n\nasync function compress() {\n  await pipeline(\n    fs.createReadStream('big.log'),\n    zlib.createGzip(),\n    fs.createWriteStream('big.log.gz'),\n  )\n}\n```"
+    },
+    {
+      "id": "asked-node-cluster-workers-scaling",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "Node.js: Cluster",
+          "url": "https://nodejs.org/api/cluster.html"
+        },
+        {
+          "label": "Docs",
+          "title": "Node.js: Worker threads",
+          "url": "https://nodejs.org/api/worker_threads.html"
+        }
+      ],
+      "topic": "node",
+      "level": "Senior",
+      "tag": "Node.js",
+      "checked": 4,
+      "question": "How do you scale a Node.js app across CPU cores? Compare cluster, worker threads and child processes.",
+      "seenIn": [
+        {
+          "title": "Node.js Developer Interview Questions in 2026: What's Actually Being Asked",
+          "site": "DEV Community",
+          "url": "https://dev.to/deepakjaiswal/nodejs-developer-interview-questions-in-2026-whats-actually-being-asked-3o89"
+        },
+        {
+          "title": "25+ Node.js Interview Questions",
+          "site": "CoderPad",
+          "url": "https://coderpad.io/interview-questions/nodejs-interview-questions/"
+        },
+        {
+          "title": "Node.js Interview Questions and Answers 2026",
+          "site": "lets-code",
+          "url": "https://lets-code.co.in/interview/node-js-interview-questions/"
+        }
+      ],
+      "answer": "A Node process runs your JavaScript on one core. **`cluster`** forks several processes that share one server port, so all cores can handle requests, and each process has its own memory. **`worker_threads`** run JavaScript in threads inside one process and can share memory (`SharedArrayBuffer`), which suits CPU-heavy jobs. **`child_process`** (`spawn`, `fork`) starts separate programs or Node scripts. In production people usually run several instances behind a load balancer, or use PM2 or containers, and keep the app stateless (sessions in Redis, or JWTs) so that any instance can serve any request."
+    },
+    {
+      "id": "asked-node-security",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "Express: Security best practices",
+          "url": "https://expressjs.com/en/advanced/best-practice-security.html"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "Express",
+      "checked": 4,
+      "question": "How do you secure an Express API and manage secrets?",
+      "seenIn": [
+        {
+          "title": "Node.js Developer Interview Questions in 2026: What's Actually Being Asked",
+          "site": "DEV Community",
+          "url": "https://dev.to/deepakjaiswal/nodejs-developer-interview-questions-in-2026-whats-actually-being-asked-3o89"
+        },
+        {
+          "title": "MERN Stack Interview Questions and Answers You Must Prepare in 2026",
+          "site": "InterviewBit",
+          "url": "https://www.interviewbit.com/mern-stack-interview-questions/"
+        },
+        {
+          "title": "Node.js Interview Questions and Answers 2026",
+          "site": "lets-code",
+          "url": "https://lets-code.co.in/interview/node-js-interview-questions/"
+        }
+      ],
+      "answer": "The basics: set security headers with `helmet`. Configure **CORS** to allow only trusted origins (CORS is enforced by browsers and is not authentication). Validate and sanitise input (zod, joi) and use parameterised queries to stop injection. Prevent XSS by escaping output and setting a Content-Security-Policy. Protect cookies with `HttpOnly`, `Secure` and `SameSite`, and add CSRF protection when authentication is cookie-based. Rate-limit login endpoints. Hash passwords with bcrypt or argon2 and never store them in plain text. Keep secrets in environment variables or a secrets manager, never in the repository. Run `npm audit` and keep dependencies updated."
+    },
+    {
+      "id": "asked-node-jwt-vs-sessions",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "jwt.io: Introduction to JSON Web Tokens",
+          "url": "https://jwt.io/introduction"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "Express",
+      "checked": 4,
+      "question": "What is the difference between session-based and JWT authentication?",
+      "seenIn": [
+        {
+          "title": "25+ Node.js Interview Questions",
+          "site": "CoderPad",
+          "url": "https://coderpad.io/interview-questions/nodejs-interview-questions/"
+        },
+        {
+          "title": "Node.js Interview Questions and Answers 2026",
+          "site": "lets-code",
+          "url": "https://lets-code.co.in/interview/node-js-interview-questions/"
+        }
+      ],
+      "answer": "**Sessions:** the server stores the session data (in memory, Redis or a database) and gives the browser an id in a cookie. Sessions are easy to revoke, but need shared storage once you run several servers. **JWT:** a signed token that carries claims (user id, role, expiry). The server only verifies the signature and needs no lookup, so it scales easily, but a token is hard to revoke before it expires. Good practice: short-lived access tokens plus a refresh token that you rotate and keep in an `HttpOnly` cookie, and always verify `exp`, the issuer and the allowed algorithm. Don't put sensitive data in the payload, because a JWT is encoded, not encrypted."
+    },
+    {
+      "id": "asked-node-commonjs-vs-esm",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "Node.js: ECMAScript modules",
+          "url": "https://nodejs.org/api/esm.html"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "Node.js",
+      "checked": 4,
+      "question": "What is the difference between CommonJS (require) and ES modules (import)?",
+      "seenIn": [
+        {
+          "title": "25+ Node.js Interview Questions",
+          "site": "CoderPad",
+          "url": "https://coderpad.io/interview-questions/nodejs-interview-questions/"
+        },
+        {
+          "title": "Node.js Interview Questions and Answers 2026",
+          "site": "lets-code",
+          "url": "https://lets-code.co.in/interview/node-js-interview-questions/"
+        }
+      ],
+      "answer": "CommonJS uses `require()` and `module.exports`: it loads synchronously at runtime, and it is the default for `.js` files unless `package.json` has `\"type\": \"module\"`. ES modules use `import` and `export`: they are static (tools can analyse and tree-shake them), load asynchronously, support top-level `await`, and are the standard in browsers. In ESM there are no `__dirname` or `__filename` (use `import.meta.dirname` in current Node versions, or `fileURLToPath(import.meta.url)`), and relative imports need the file extension. `exports` is only a reference to `module.exports`, so assigning `exports = ...` exports nothing."
+    },
+    {
+      "id": "asked-mongo-embed-vs-reference",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MongoDB: Data modeling",
+          "url": "https://www.mongodb.com/docs/manual/data-modeling/"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "MongoDB",
+      "checked": 4,
+      "question": "When should you embed documents and when should you reference them in MongoDB?",
+      "seenIn": [
+        {
+          "title": "MERN Stack Interview Questions and Answers You Must Prepare in 2026",
+          "site": "InterviewBit",
+          "url": "https://www.interviewbit.com/mern-stack-interview-questions/"
+        },
+        {
+          "title": "Top 25 MongoDB Interview Questions and Answers for 2026",
+          "site": "DataCamp",
+          "url": "https://www.datacamp.com/blog/mongodb-interview-questions"
+        },
+        {
+          "title": "Top MongoDB Interview Questions For Beginners in 2026",
+          "site": "DEV Community",
+          "url": "https://dev.to/visualeaf/top-mongodb-interview-questions-for-beginners-in-2026-428b"
+        },
+        {
+          "title": "40+ MongoDB Interview Questions and Answers for Developers 2026",
+          "site": "GoLinuxCloud",
+          "url": "https://www.golinuxcloud.com/mongodb-interview-questions/"
+        }
+      ],
+      "answer": "Embed when the data is read together, belongs to one parent and has a bounded size (an order's line items, an address). Reference (store ids, then use `$lookup` or a second query) when the related data is large or unbounded, is shared by many documents, or changes independently (users, products). Embedding gives you one read and atomic single-document updates. Watch the 16 MB document limit and arrays that grow without bound. Many-to-many relationships usually use references. Design the schema around your queries, not around normal forms."
+    },
+    {
+      "id": "asked-mongo-indexes",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MongoDB: Indexes",
+          "url": "https://www.mongodb.com/docs/manual/indexes/"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "MongoDB",
+      "checked": 4,
+      "question": "What are indexes in MongoDB, and how do you decide what to index?",
+      "seenIn": [
+        {
+          "title": "MERN Stack Interview Questions and Answers You Must Prepare in 2026",
+          "site": "InterviewBit",
+          "url": "https://www.interviewbit.com/mern-stack-interview-questions/"
+        },
+        {
+          "title": "Top 25 MongoDB Interview Questions and Answers for 2026",
+          "site": "DataCamp",
+          "url": "https://www.datacamp.com/blog/mongodb-interview-questions"
+        },
+        {
+          "title": "Top MongoDB Interview Questions For Beginners in 2026",
+          "site": "DEV Community",
+          "url": "https://dev.to/visualeaf/top-mongodb-interview-questions-for-beginners-in-2026-428b"
+        },
+        {
+          "title": "40+ MongoDB Interview Questions and Answers for Developers 2026",
+          "site": "GoLinuxCloud",
+          "url": "https://www.golinuxcloud.com/mongodb-interview-questions/"
+        }
+      ],
+      "answer": "An index is a sorted structure (a B-tree) that lets MongoDB find documents without scanning the whole collection. Without a usable index a query does a collection scan (`COLLSCAN`). Types include single-field, compound, multikey (arrays), text, geospatial, TTL, unique, partial and hashed. For compound indexes follow **ESR**: Equality fields first, then Sort, then Range. Indexes speed up reads but cost write time and memory. Check with `explain('executionStats')`: you want `IXSCAN` and few documents examined compared with the number returned. A covered query is answered from the index alone.\n\n```js\ndb.orders.createIndex({ userId: 1, createdAt: -1 })\ndb.orders.find({ userId: 42 }).sort({ createdAt: -1 }).explain('executionStats')\n```"
+    },
+    {
+      "id": "asked-mongo-aggregation",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MongoDB: Aggregation pipeline",
+          "url": "https://www.mongodb.com/docs/manual/core/aggregation-pipeline/"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "MongoDB",
+      "checked": 4,
+      "question": "What is the aggregation pipeline, and what are the common stages?",
+      "seenIn": [
+        {
+          "title": "MERN Stack Interview Questions and Answers You Must Prepare in 2026",
+          "site": "InterviewBit",
+          "url": "https://www.interviewbit.com/mern-stack-interview-questions/"
+        },
+        {
+          "title": "Top 25 MongoDB Interview Questions and Answers for 2026",
+          "site": "DataCamp",
+          "url": "https://www.datacamp.com/blog/mongodb-interview-questions"
+        },
+        {
+          "title": "Top MongoDB Interview Questions For Beginners in 2026",
+          "site": "DEV Community",
+          "url": "https://dev.to/visualeaf/top-mongodb-interview-questions-for-beginners-in-2026-428b"
+        },
+        {
+          "title": "40+ MongoDB Interview Questions and Answers for Developers 2026",
+          "site": "GoLinuxCloud",
+          "url": "https://www.golinuxcloud.com/mongodb-interview-questions/"
+        }
+      ],
+      "answer": "The aggregation pipeline passes documents through stages, and each stage transforms the stream: `$match` (filter), `$group` (group and accumulate), `$project` and `$addFields`, `$sort`, `$limit`, `$lookup` (join), `$unwind` (split arrays), `$facet` and `$bucket`. Put `$match` and `$limit` as early as you can so they can use indexes and shrink the data that later stages handle.\n\n```js\ndb.orders.aggregate([\n  { $match: { status: 'paid' } },\n  { $group: { _id: '$userId', total: { $sum: '$amount' } } },\n  { $sort: { total: -1 } },\n  { $limit: 5 },\n])\n```"
+    },
+    {
+      "id": "asked-mongo-replication-sharding",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MongoDB: Replication",
+          "url": "https://www.mongodb.com/docs/manual/replication/"
+        },
+        {
+          "label": "Docs",
+          "title": "MongoDB: Sharding",
+          "url": "https://www.mongodb.com/docs/manual/sharding/"
+        }
+      ],
+      "topic": "node",
+      "level": "Senior",
+      "tag": "MongoDB",
+      "checked": 4,
+      "question": "What are replica sets and sharding in MongoDB, and how do you choose a shard key?",
+      "seenIn": [
+        {
+          "title": "Top 25 MongoDB Interview Questions and Answers for 2026",
+          "site": "DataCamp",
+          "url": "https://www.datacamp.com/blog/mongodb-interview-questions"
+        },
+        {
+          "title": "40+ MongoDB Interview Questions and Answers for Developers 2026",
+          "site": "GoLinuxCloud",
+          "url": "https://www.golinuxcloud.com/mongodb-interview-questions/"
+        }
+      ],
+      "answer": "A **replica set** is a group of `mongod` nodes that hold the same data. One primary takes the writes, secondaries copy from its oplog, and if the primary fails an election picks a new one, which gives high availability. **Sharding** splits a collection across shards to scale horizontally, and a `mongos` router uses the **shard key** to send each query to the right shard. A good shard key has high cardinality, spreads writes evenly and matches your common queries. A key that only increases (like a timestamp or default `_id`) sends all new writes to one hot shard. Use replication for availability, and add sharding only when one replica set can't hold the data or the throughput."
+    },
+    {
+      "id": "asked-mongo-transactions",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MongoDB: Transactions",
+          "url": "https://www.mongodb.com/docs/manual/core/transactions/"
+        }
+      ],
+      "topic": "node",
+      "level": "Senior",
+      "tag": "MongoDB",
+      "checked": 4,
+      "question": "Does MongoDB support transactions? What is atomic by default?",
+      "seenIn": [
+        {
+          "title": "Top 25 MongoDB Interview Questions and Answers for 2026",
+          "site": "DataCamp",
+          "url": "https://www.datacamp.com/blog/mongodb-interview-questions"
+        },
+        {
+          "title": "Top MongoDB Interview Questions For Beginners in 2026",
+          "site": "DEV Community",
+          "url": "https://dev.to/visualeaf/top-mongodb-interview-questions-for-beginners-in-2026-428b"
+        },
+        {
+          "title": "40+ MongoDB Interview Questions and Answers for Developers 2026",
+          "site": "GoLinuxCloud",
+          "url": "https://www.golinuxcloud.com/mongodb-interview-questions/"
+        }
+      ],
+      "answer": "A write to a **single document** (including everything embedded in it) is atomic. Since version 4.0 (replica sets) and 4.2 (sharded clusters), MongoDB also supports multi-document ACID transactions through sessions. They cost performance and have time and size limits, so a good schema (embedding related data) should mean you rarely need them. Write concern (`w: 'majority'`) controls how many nodes must acknowledge a write, and read concern controls which data a read can see.\n\n```js\nconst session = client.startSession()\nawait session.withTransaction(async () => {\n  await accounts.updateOne({ _id: a }, { $inc: { balance: -50 } }, { session })\n  await accounts.updateOne({ _id: b }, { $inc: { balance: 50 } }, { session })\n})\n```"
+    },
+    {
+      "id": "asked-mongo-slow-queries-pagination",
+      "links": [
+        {
+          "label": "Docs",
+          "title": "MongoDB: cursor.explain()",
+          "url": "https://www.mongodb.com/docs/manual/reference/method/cursor.explain/"
+        }
+      ],
+      "topic": "node",
+      "level": "Mid",
+      "tag": "MongoDB",
+      "checked": 4,
+      "question": "How do you debug a slow MongoDB query, and how do you paginate efficiently?",
+      "seenIn": [
+        {
+          "title": "Top 25 MongoDB Interview Questions and Answers for 2026",
+          "site": "DataCamp",
+          "url": "https://www.datacamp.com/blog/mongodb-interview-questions"
+        },
+        {
+          "title": "Top MongoDB Interview Questions For Beginners in 2026",
+          "site": "DEV Community",
+          "url": "https://dev.to/visualeaf/top-mongodb-interview-questions-for-beginners-in-2026-428b"
+        },
+        {
+          "title": "40+ MongoDB Interview Questions and Answers for Developers 2026",
+          "site": "GoLinuxCloud",
+          "url": "https://www.golinuxcloud.com/mongodb-interview-questions/"
+        }
+      ],
+      "answer": "Run `explain('executionStats')` and look for `COLLSCAN`, a big gap between `totalDocsExamined` and `nReturned`, and in-memory sorts. Then add or fix an index (equality, sort, range order), return only the fields you need with a projection, and avoid large `$lookup`s. `skip(n)` still walks past n documents, so deep pages get slower. Use **range-based pagination** instead: sort by an indexed field and ask for the items after the last one you saw.\n\n```js\ndb.posts.find({ _id: { $lt: lastId } }).sort({ _id: -1 }).limit(20)\n```"
+    },
+    {
+      "id": "asked-dsa-two-sum",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Two Sum",
+          "url": "https://leetcode.com/problems/two-sum/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "Two Sum: find two numbers in an array that add up to a target.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "Brute force checks every pair and takes O(n²). Better: one pass with a hash map from value to index. For each number, check whether `target - num` has been seen already. Time O(n), space O(n).\n\n```js\nfunction twoSum(nums, target) {\n  const seen = new Map()\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i]\n    if (seen.has(need)) return [seen.get(need), i]\n    seen.set(nums[i], i)\n  }\n  return []\n}\n```"
+    },
+    {
+      "id": "asked-dsa-max-subarray",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Maximum Subarray",
+          "url": "https://leetcode.com/problems/maximum-subarray/"
+        },
+        {
+          "label": "Docs",
+          "title": "Wikipedia: Maximum subarray problem",
+          "url": "https://en.wikipedia.org/wiki/Maximum_subarray_problem"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "Maximum Subarray (Kadane's algorithm).",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "Keep the best sum of a subarray that ends at the current element. At each step you either extend the previous subarray or start a new one at this element. Time O(n), space O(1).\n\n```js\nfunction maxSubArray(nums) {\n  let current = nums[0]\n  let best = nums[0]\n  for (let i = 1; i < nums.length; i++) {\n    current = Math.max(nums[i], current + nums[i])\n    best = Math.max(best, current)\n  }\n  return best\n}\n```"
+    },
+    {
+      "id": "asked-dsa-valid-parentheses",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Valid Parentheses",
+          "url": "https://leetcode.com/problems/valid-parentheses/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "Valid Parentheses: check that brackets are balanced and correctly nested.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "Use a stack. Push every opening bracket. For a closing bracket, the top of the stack must be its matching opener. The string is valid if every closing bracket matched and the stack ends up empty. Time O(n), space O(n).\n\n```js\nfunction isValid(s) {\n  const pairs = { ')': '(', ']': '[', '}': '{' }\n  const stack = []\n  for (const ch of s) {\n    if (ch in pairs) {\n      if (stack.pop() !== pairs[ch]) return false\n    } else {\n      stack.push(ch)\n    }\n  }\n  return stack.length === 0\n}\n```"
+    },
+    {
+      "id": "asked-dsa-reverse-linked-list",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Reverse Linked List",
+          "url": "https://leetcode.com/problems/reverse-linked-list/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "Reverse a linked list.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "Walk the list and flip each `next` pointer, keeping track of `prev`, `curr` and the saved next node. Time O(n), space O(1). The recursive version is shorter but uses O(n) stack space.\n\n```js\nfunction reverseList(head) {\n  let prev = null\n  let curr = head\n  while (curr) {\n    const next = curr.next\n    curr.next = prev\n    prev = curr\n    curr = next\n  }\n  return prev\n}\n```"
+    },
+    {
+      "id": "asked-dsa-merge-sorted-lists",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Merge Two Sorted Lists",
+          "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "Merge two sorted linked lists.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "Use a dummy head and a `tail` pointer. At each step attach the smaller of the two current nodes and move forward in that list. When one list runs out, attach the rest of the other one. Time O(n + m), extra space O(1).\n\n```js\nfunction mergeTwoLists(a, b) {\n  const dummy = { next: null }\n  let tail = dummy\n  while (a && b) {\n    if (a.val <= b.val) {\n      tail.next = a\n      a = a.next\n    } else {\n      tail.next = b\n      b = b.next\n    }\n    tail = tail.next\n  }\n  tail.next = a || b\n  return dummy.next\n}\n```"
+    },
+    {
+      "id": "asked-dsa-binary-search-rotated",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Search in Rotated Sorted Array",
+          "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+        },
+        {
+          "label": "Docs",
+          "title": "Wikipedia: Binary search",
+          "url": "https://en.wikipedia.org/wiki/Binary_search_algorithm"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Mid",
+      "checked": 3,
+      "question": "Binary search, and searching in a rotated sorted array.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "On a sorted array, compare the middle element with the target and throw away half of the range each step: O(log n). Be careful with the loop condition (`lo <= hi`) and with updating `mid ± 1`. In a **rotated** sorted array, at least one half around `mid` is always sorted. Find which half is sorted, then decide whether the target lies inside it. Time O(log n) for distinct values.\n\n```js\nfunction search(nums, target) {\n  let lo = 0\n  let hi = nums.length - 1\n  while (lo <= hi) {\n    const mid = Math.floor((lo + hi) / 2)\n    if (nums[mid] === target) return mid\n    if (nums[lo] <= nums[mid]) {\n      // left half is sorted\n      if (nums[lo] <= target && target < nums[mid]) hi = mid - 1\n      else lo = mid + 1\n    } else {\n      // right half is sorted\n      if (nums[mid] < target && target <= nums[hi]) lo = mid + 1\n      else hi = mid - 1\n    }\n  }\n  return -1\n}\n```"
+    },
+    {
+      "id": "asked-dsa-longest-substring",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Longest Substring Without Repeating Characters",
+          "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Mid",
+      "checked": 3,
+      "question": "Longest substring without repeating characters.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "Sliding window with a map from character to its last index. When the current character was already seen inside the window, move the left edge just past that earlier position. Track the best window length. Time O(n), space O(k) for k distinct characters.\n\n```js\nfunction lengthOfLongestSubstring(s) {\n  const last = new Map()\n  let left = 0\n  let best = 0\n  for (let right = 0; right < s.length; right++) {\n    const ch = s[right]\n    if (last.has(ch) && last.get(ch) >= left) left = last.get(ch) + 1\n    last.set(ch, right)\n    best = Math.max(best, right - left + 1)\n  }\n  return best\n}\n```"
+    },
+    {
+      "id": "asked-dsa-group-anagrams",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Group Anagrams",
+          "url": "https://leetcode.com/problems/group-anagrams/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Mid",
+      "checked": 3,
+      "question": "Group anagrams together.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "Anagrams have the same letters, so give them the same key: sort the letters of each word (O(k log k) per word of length k), or use a count of the 26 letters (O(k)). Then group the words in a map by that key. Total time with sorting: O(n · k log k).\n\n```js\nfunction groupAnagrams(words) {\n  const map = new Map()\n  for (const w of words) {\n    const key = [...w].sort().join('')\n    if (!map.has(key)) map.set(key, [])\n    map.get(key).push(w)\n  }\n  return [...map.values()]\n}\n```"
+    },
+    {
+      "id": "asked-dsa-top-k-frequent",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Top K Frequent Elements",
+          "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Mid",
+      "checked": 3,
+      "question": "Top K frequent elements.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "Count the frequency of each number with a map, then pick the k largest counts. Options: sort the entries, O(n log n); keep a min-heap of size k, O(n log k); or **bucket sort**, putting each number into `buckets[count]` and reading from the highest bucket downwards, O(n).\n\n```js\nfunction topKFrequent(nums, k) {\n  const count = new Map()\n  for (const n of nums) count.set(n, (count.get(n) || 0) + 1)\n\n  const buckets = Array.from({ length: nums.length + 1 }, () => [])\n  for (const [n, c] of count) buckets[c].push(n)\n\n  const result = []\n  for (let c = buckets.length - 1; c > 0 && result.length < k; c--) {\n    result.push(...buckets[c])\n  }\n  return result.slice(0, k)\n}\n```"
+    },
+    {
+      "id": "asked-dsa-climbing-stairs",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Climbing Stairs",
+          "url": "https://leetcode.com/problems/climbing-stairs/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Beginner",
+      "checked": 3,
+      "question": "Climbing Stairs: how many ways can you climb n steps taking 1 or 2 at a time?",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "The number of ways to reach step n is `ways(n - 1) + ways(n - 2)`, because the last move was either 1 or 2 steps. That is the Fibonacci sequence. Plain recursion takes O(2ⁿ) because it recomputes the same values. **Memoisation** or a bottom-up loop makes it O(n), and keeping only the last two values makes the space O(1). This is the classic first example of dynamic programming: overlapping subproblems plus optimal substructure.\n\n```js\nfunction climbStairs(n) {\n  let a = 1 // ways(0)\n  let b = 1 // ways(1)\n  for (let i = 2; i <= n; i++) [a, b] = [b, a + b]\n  return b\n}\n```"
+    },
+    {
+      "id": "asked-dsa-lis",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Longest Increasing Subsequence",
+          "url": "https://leetcode.com/problems/longest-increasing-subsequence/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Senior",
+      "checked": 3,
+      "question": "Longest Increasing Subsequence.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "The DP version: `dp[i]` is the length of the longest increasing subsequence that ends at index i, and `dp[i] = 1 + max(dp[j])` over `j < i` with `nums[j] < nums[i]`. That is O(n²). A faster way keeps a `tails` array, where `tails[k]` is the smallest possible last value of an increasing subsequence of length k + 1, and binary-searches the place for each new number. That is O(n log n). The final length of `tails` is the answer (note that `tails` itself is not necessarily a valid subsequence).\n\n```js\nfunction lengthOfLIS(nums) {\n  const tails = []\n  for (const x of nums) {\n    let lo = 0\n    let hi = tails.length\n    while (lo < hi) {\n      const mid = (lo + hi) >> 1\n      if (tails[mid] < x) lo = mid + 1\n      else hi = mid\n    }\n    tails[lo] = x\n  }\n  return tails.length\n}\n```"
+    },
+    {
+      "id": "asked-dsa-validate-bst",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Validate Binary Search Tree",
+          "url": "https://leetcode.com/problems/validate-binary-search-tree/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Mid",
+      "checked": 3,
+      "question": "Validate a binary search tree.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "Checking only that each node's left child is smaller and its right child is larger is wrong, because a node deeper down can break an ancestor's rule. Instead, pass down an allowed range `(min, max)`: going left tightens `max`, going right tightens `min`. Another way: an in-order traversal of a valid BST is strictly increasing. Time O(n), space O(h) for the recursion, where h is the tree height.\n\n```js\nfunction isValidBST(node, min = -Infinity, max = Infinity) {\n  if (!node) return true\n  if (node.val <= min || node.val >= max) return false\n  return isValidBST(node.left, min, node.val) && isValidBST(node.right, node.val, max)\n}\n```"
+    },
+    {
+      "id": "asked-dsa-course-schedule",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Course Schedule",
+          "url": "https://leetcode.com/problems/course-schedule/"
+        },
+        {
+          "label": "Docs",
+          "title": "Wikipedia: Topological sorting",
+          "url": "https://en.wikipedia.org/wiki/Topological_sorting"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Senior",
+      "checked": 3,
+      "question": "Course Schedule: can all courses be finished given their prerequisites (cycle detection)?",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "Courses and prerequisites form a directed graph, and you can finish every course only if the graph has no cycle. Use **Kahn's algorithm** (topological sort with BFS): count the in-degree of each node, start with the nodes whose in-degree is 0, remove them and lower the in-degree of their neighbours. If you manage to process all nodes, there is no cycle. Time O(V + E). (`queue.shift()` is O(n) in JavaScript. For large inputs use an index pointer instead.)\n\n```js\nfunction canFinish(n, prerequisites) {\n  const graph = Array.from({ length: n }, () => [])\n  const indegree = new Array(n).fill(0)\n  for (const [course, pre] of prerequisites) {\n    graph[pre].push(course)\n    indegree[course]++\n  }\n\n  const queue = []\n  for (let i = 0; i < n; i++) if (indegree[i] === 0) queue.push(i)\n\n  let done = 0\n  while (queue.length) {\n    const node = queue.shift()\n    done++\n    for (const next of graph[node]) {\n      if (--indegree[next] === 0) queue.push(next)\n    }\n  }\n  return done === n\n}\n```"
+    },
+    {
+      "id": "asked-dsa-trapping-rain-water",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: Trapping Rain Water",
+          "url": "https://leetcode.com/problems/trapping-rain-water/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Senior",
+      "checked": 3,
+      "question": "Trapping Rain Water.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Most Asked Problems in Data Structures and Algorithms",
+          "site": "TutorialsPoint",
+          "url": "https://www.tutorialspoint.com/most-asked-problems-in-data-structures-and-algorithms"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "The water above a bar equals `min(maxLeft, maxRight) - height`. A two-pointer solution does this in one pass: move the pointer that sits at the shorter bar, because the water level on that side is limited by its own running maximum (the other side has a taller bar). Time O(n), space O(1).\n\n```js\nfunction trap(height) {\n  let l = 0\n  let r = height.length - 1\n  let leftMax = 0\n  let rightMax = 0\n  let water = 0\n  while (l < r) {\n    if (height[l] < height[r]) {\n      leftMax = Math.max(leftMax, height[l])\n      water += leftMax - height[l]\n      l++\n    } else {\n      rightMax = Math.max(rightMax, height[r])\n      water += rightMax - height[r]\n      r--\n    }\n  }\n  return water\n}\n```"
+    },
+    {
+      "id": "asked-dsa-lru-cache",
+      "links": [
+        {
+          "label": "Practice",
+          "title": "LeetCode: LRU Cache",
+          "url": "https://leetcode.com/problems/lru-cache/"
+        }
+      ],
+      "topic": "dsa",
+      "level": "Mid",
+      "checked": 3,
+      "question": "Design an LRU cache with O(1) get and put.",
+      "seenIn": [
+        {
+          "title": "Top DSA questions asked in product based companies",
+          "site": "DEV Community",
+          "url": "https://dev.to/devcorner/top-dsa-questions-asked-in-product-based-companies-2c2a"
+        },
+        {
+          "title": "Data Structures and Algorithms (DSA)",
+          "site": "Interview-Questions by Kuldeep Singh Sidhu",
+          "url": "https://singhsidhukuldeep.github.io/Interview-Questions/data-structures-algorithms"
+        }
+      ],
+      "answer": "You need O(1) `get` and `put`, and eviction of the least recently used item. The classic answer is a hash map plus a doubly linked list. In JavaScript a `Map` keeps insertion order, so a shorter solution is to delete and re-insert a key on every access (which marks it as most recent) and to evict the first key when the cache is full. Interviewers may still ask for the explicit linked-list version.\n\n```js\nclass LRUCache {\n  constructor(capacity) {\n    this.cap = capacity\n    this.map = new Map()\n  }\n\n  get(key) {\n    if (!this.map.has(key)) return -1\n    const value = this.map.get(key)\n    this.map.delete(key)\n    this.map.set(key, value)\n    return value\n  }\n\n  put(key, value) {\n    this.map.delete(key)\n    this.map.set(key, value)\n    if (this.map.size > this.cap) {\n      this.map.delete(this.map.keys().next().value)\n    }\n  }\n}\n```"
+    }
+  ]
+}
