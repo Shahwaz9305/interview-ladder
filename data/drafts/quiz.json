@@ -1,1 +1,437 @@
-[]
+[
+  {
+    "id": "what-will-the-expression-0-default-evaluate-to-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What will the expression 0 ?? \"default\" evaluate to in JavaScript?",
+    "options": [
+      "0",
+      "undefined",
+      "\"default\"",
+      "false"
+    ],
+    "correct": 0,
+    "why": "The nullish coalescing operator (??) returns its right operand only when its left operand is null or undefined, preserving 0.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-result-of-evaluating-5-3-and-5-3-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the result of evaluating '5' + 3 and '5' - 3 in JavaScript?",
+    "options": [
+      "'53' and 2",
+      "NaN and 2",
+      "'53' and '5-3'",
+      "8 and 2"
+    ],
+    "correct": 0,
+    "why": "The addition operator performs string concatenation when one operand is a string, while subtraction coerces numeric strings to numbers.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-the-strict-equality-comparison-nan-nan-evaluate-to",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does the strict equality comparison NaN === NaN evaluate to?",
+    "options": [
+      "true",
+      "TypeError",
+      "false",
+      "undefined"
+    ],
+    "correct": 2,
+    "why": "According to the IEEE 754 standard and JavaScript specifications, NaN is unique in that it is never equal to any value, including itself.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-the-loose-equality-expression-false-evaluate-to-in",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does the loose equality expression [] == false evaluate to in JavaScript?",
+    "options": [
+      "true",
+      "TypeError",
+      "false",
+      "undefined"
+    ],
+    "correct": 0,
+    "why": "Both operands are coerced to numbers: false becomes 0, and [] coerces to an empty string which then converts to 0, resulting in 0 == 0.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-operator-checks-both-value-and-data-type-without-perfo",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which operator checks both value and data type without performing implicit type coercion?",
+    "options": [
+      "==",
+      "===",
+      "??",
+      "="
+    ],
+    "correct": 1,
+    "why": "The strict equality operator (===) checks that both operands have matching types and equal values without implicit coercion.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-array-prototype-map-return-if-the-callback-functio",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does Array.prototype.map() return if the callback function does not return an explicit value for an element?",
+    "options": [
+      "0",
+      "null",
+      "false",
+      "undefined"
+    ],
+    "correct": 3,
+    "why": "If a callback function inside map() lacks a return statement, JavaScript implicitly returns undefined for that array position.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-array-method-creates-a-new-array-containing-only-eleme",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which array method creates a new array containing only elements that satisfy a specified boolean condition?",
+    "options": [
+      "filter()",
+      "forEach()",
+      "some()",
+      "find()"
+    ],
+    "correct": 0,
+    "why": "The filter() method tests each element and returns a new array with all elements that evaluated to true.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-value-is-used-as-the-initial-accumulator-in-array-proto",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What value is used as the initial accumulator in Array.prototype.reduce() if no initial value parameter is provided?",
+    "options": [
+      "undefined",
+      "null",
+      "The first element of the array",
+      "0"
+    ],
+    "correct": 2,
+    "why": "When initialValue is omitted, reduce uses the first array element as the initial accumulator and starts iteration from the second element.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-return-value-of-calling-array-prototype-foreach-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the return value of calling Array.prototype.forEach() on an array?",
+    "options": [
+      "The length of the array",
+      "A new transformed array",
+      "The original array",
+      "undefined"
+    ],
+    "correct": 3,
+    "why": "The forEach method performs side effects for each element and always returns undefined.",
+    "origin": "gemini"
+  },
+  {
+    "id": "does-calling-array-prototype-filter-mutate-change-the-origin",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Does calling Array.prototype.filter() mutate (change) the original array?",
+    "options": [
+      "No, it returns a new array",
+      "Only if elements are removed",
+      "Yes, if the array contains numbers",
+      "Yes, always"
+    ],
+    "correct": 0,
+    "why": "filter() is a non-mutating array method that creates and returns a new shallow copy of matching items.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-you-invoke-reduce-on-an-empty-array-without-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What happens if you invoke reduce() on an empty array without supplying an initial value?",
+    "options": [
+      "It returns an empty array",
+      "It throws a TypeError",
+      "It returns undefined",
+      "It returns 0"
+    ],
+    "correct": 1,
+    "why": "Calling reduce() on an empty array without an initial value throws a TypeError because there are no elements to serve as the initial accumulator.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-syntax-allows-expanding-an-array-into-individual-eleme",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which syntax allows expanding an array into individual elements within a new array or function call?",
+    "options": [
+      "Destructuring assignment",
+      "Object freeze",
+      "Rest parameter",
+      "Spread operator"
+    ],
+    "correct": 3,
+    "why": "The spread operator (...) expands iterable structures like arrays into individual elements.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-during-object-destructuring-if-you-try-to-extra",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What happens during object destructuring if you try to extract a property key that does not exist on the object?",
+    "options": [
+      "It evaluates to null",
+      "It evaluates to undefined",
+      "It evaluates to NaN",
+      "It throws a ReferenceError"
+    ],
+    "correct": 1,
+    "why": "Accessing or destructuring a non-existent property on a valid object returns undefined.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-you-rename-a-variable-during-object-destructuring-as",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How can you rename a variable during object destructuring assignment?",
+    "options": [
+      "const { oldName: newName } = obj;",
+      "const { oldName = newName } = obj;",
+      "const { newName(oldName) } = obj;",
+      "const { oldName as newName } = obj;"
+    ],
+    "correct": 0,
+    "why": "The colon syntax { propertyName: localVariableName } renames the property during destructuring.",
+    "origin": "gemini"
+  },
+  {
+    "id": "where-must-the-rest-parameter-args-be-positioned-in-a-functi",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Where must the rest parameter (...args) be positioned in a function parameter list?",
+    "options": [
+      "As the first parameter only",
+      "It can be placed at any index position",
+      "As the final parameter in the parameter list",
+      "Anywhere before default parameters"
+    ],
+    "correct": 2,
+    "why": "Rest parameters must be the last parameter in a function definition because they collect all remaining arguments.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-result-of-using-array-destructuring-syntax-const",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the result of using array destructuring syntax const [a, , b] = [1, 2, 3];?",
+    "options": [
+      "a = 1, b = undefined",
+      "a = 1, b = 2",
+      "a = 1, b = 3",
+      "SyntaxError"
+    ],
+    "correct": 2,
+    "why": "An empty slot created by extra commas skips the corresponding index element during array destructuring.",
+    "origin": "gemini"
+  },
+  {
+    "id": "given-const-obj-a-1-const-copy-obj-what-is-true-about-obj-an",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Given const obj = { a: 1 }; const copy = { ...obj };, what is true about obj and copy?",
+    "options": [
+      "obj === copy evaluates to true",
+      "copy is a deep copy of all nested structures",
+      "copy is a shallow copy with a distinct object reference",
+      "copy becomes a read-only alias to obj"
+    ],
+    "correct": 2,
+    "why": "Object spread creates a new object instance, so obj and copy have different object references.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-string-method-returns-the-character-at-a-specified-ind",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which string method returns the character at a specified index in a string?",
+    "options": [
+      "charAt()",
+      "concat()",
+      "indexOf()",
+      "slice()"
+    ],
+    "correct": 0,
+    "why": "The charAt() method takes an integer index and returns the single-character string present at that position.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-delimiter-character-is-used-to-define-template-literals",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What delimiter character is used to define template literals in JavaScript?",
+    "options": [
+      "Single quotes (')",
+      "Backticks (`)",
+      "Double quotes (\")",
+      "Forward slashes (/)"
+    ],
+    "correct": 1,
+    "why": "Template literals are enclosed by backticks (`) rather than standard single or double quotes.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-number-represents-the-month-of-january-when-passing-arg",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What number represents the month of January when passing arguments to new Date(year, month, day)?",
+    "options": [
+      "1",
+      "-1",
+      "12",
+      "0"
+    ],
+    "correct": 3,
+    "why": "JavaScript Date objects use zero-based indexing for months, where 0 corresponds to January and 11 to December.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-returned-by-date-now-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is returned by Date.now() in JavaScript?",
+    "options": [
+      "Milliseconds elapsed since January 1, 1970 UTC",
+      "A Date object instance",
+      "Seconds elapsed since midnight today",
+      "A string representing current date"
+    ],
+    "correct": 0,
+    "why": "Date.now() returns the timestamp as the total number of milliseconds that have elapsed since the Unix epoch.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-you-call-string-replace-a-b-on-a-string-cont",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What happens if you call string.replace('a', 'b') on a string containing multiple 'a' characters without using a global regex?",
+    "options": [
+      "No replacement occurs",
+      "All occurrences of 'a' are replaced",
+      "An error is thrown",
+      "Only the first occurrence of 'a' is replaced"
+    ],
+    "correct": 3,
+    "why": "When passed a string pattern, string.replace() replaces only the first matching occurrence.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-string-trim-do",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does string.trim() do?",
+    "options": [
+      "Removes whitespace from both ends of a string",
+      "Shortens string length to 10 characters",
+      "Converts string to lowercase",
+      "Removes all spaces inside a string"
+    ],
+    "correct": 0,
+    "why": "The trim() method strips whitespace characters from both the beginning and end of the string.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-standard-dom-method-is-used-to-attach-an-event-handler",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which standard DOM method is used to attach an event handler to an element?",
+    "options": [
+      "element.setEventListener()",
+      "element.bindEvent()",
+      "element.attachEvent()",
+      "element.addEventListener()"
+    ],
+    "correct": 3,
+    "why": "addEventListener() is the standard W3C DOM method for binding event handlers to DOM elements.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-method-stops-an-event-from-bubbling-further-up-the-dom",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which method stops an event from bubbling further up the DOM tree?",
+    "options": [
+      "event.destroy()",
+      "event.preventDefault()",
+      "event.cancelBubble()",
+      "event.stopPropagation()"
+    ],
+    "correct": 3,
+    "why": "event.stopPropagation() prevents the event from propagating further up or down the DOM hierarchy.",
+    "origin": "gemini"
+  },
+  {
+    "id": "by-default-during-which-phase-do-event-listeners-created-wit",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "By default, during which phase do event listeners created with addEventListener execute?",
+    "options": [
+      "Target phase only",
+      "Bubbling phase",
+      "Capturing phase",
+      "Async render phase"
+    ],
+    "correct": 1,
+    "why": "Unless the third parameter is set to true, addEventListener attaches listeners to the bubbling phase.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-property-of-the-event-object-refers-to-the-exact-eleme",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Which property of the event object refers to the exact element that originally triggered the event?",
+    "options": [
+      "event.ownerElement",
+      "event.target",
+      "event.srcElement",
+      "event.currentTarget"
+    ],
+    "correct": 1,
+    "why": "event.target points directly to the element where the event originated.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-effect-of-calling-event-preventdefault-i",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the primary effect of calling event.preventDefault() inside a form submit handler?",
+    "options": [
+      "It clears all input field values in the form.",
+      "It removes the form element from the DOM.",
+      "It stops the browser from performing its default page reload or form submission.",
+      "It prevents the event from bubbling up to parent nodes."
+    ],
+    "correct": 2,
+    "why": "event.preventDefault() prevents the default browser action associated with the event from firing.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-event-delegation-considered-an-architectural-best-pra",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Why is event delegation considered an architectural best practice for long lists of dynamic elements?",
+    "options": [
+      "It automatically validates form inputs.",
+      "It turns DOM events into asynchronous background threads.",
+      "It bypasses the JavaScript event loop completely.",
+      "It uses a single parent listener instead of binding dozens of memory-consuming listeners to child elements."
+    ],
+    "correct": 3,
+    "why": "Attaching a single event listener to a container element improves memory efficiency and automatically handles dynamic child additions.",
+    "origin": "gemini"
+  }
+]

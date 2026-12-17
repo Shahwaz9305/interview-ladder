@@ -1,1 +1,202 @@
-[]
+[
+  {
+    "id": "console-log-null-undefined-22a71b42",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(null == undefined);\nconsole.log(null === undefined);\nconsole.log(0 == false);\nconsole.log(\"\" == 0);",
+    "answer": "true\nfalse\ntrue\ntrue",
+    "why": "Loose equality (==) treats null and undefined as equal to each other, and coerces booleans and empty strings to 0. Strict equality (===) evaluates to false because null and undefined are different types.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "console-log-hello-0-e85553cd",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(\"hello\" && 0);\nconsole.log(0 || \"fallback\");\nconsole.log(\"\" ?? \"default\");\nconsole.log(null ?? \"default\");",
+    "answer": "0\nfallback\n\ndefault",
+    "why": "Logical AND returns the first falsy operand (0), logical OR skips falsy 0 to return 'fallback', and nullish coalescing (??) preserves the empty string while replacing null with 'default'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "console-log-20-3-1a79ef96",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(\"20\" > \"3\");\nconsole.log(\"20\" > 3);\nconsole.log(true + false);\nconsole.log(\"5\" - 2);",
+    "answer": "false\ntrue\n1\n3",
+    "why": "Comparing two strings performs a character-by-character Unicode comparison where '2' is smaller than '3'. When comparing strings with numbers or executing arithmetic, operands are coerced to numbers.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "console-log-ee3de8f0",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "console.log(![]);\nconsole.log(!![]);\nconsole.log(!\"\");\nconsole.log(!!0);",
+    "answer": "false\ntrue\ntrue\nfalse",
+    "why": "Arrays are truthy objects, so negating an empty array produces false and double negation produces true. Empty strings and 0 are falsy values, so negating an empty string gives true and double negating 0 gives false.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-nums-1-2-3-0785b5e4",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const nums = [1, 2, 3];\nconst doubled = nums.map(x => x * 2);\nconsole.log(nums.length);\nconsole.log(doubled[0]);\nconsole.log(doubled[2]);",
+    "answer": "3\n2\n6",
+    "why": "The map method creates a new array without modifying the original nums array. The doubled array contains each element multiplied by 2 ([2, 4, 6]).",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-numbers-10-20-30-a176170d",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const numbers = [10, 20, 30];\nconst total = numbers.reduce((acc, current) => {\n  return acc + current;\n}, 5);\nconsole.log(total);",
+    "answer": "65",
+    "why": "The reduce method starts with an initial accumulator value of 5 and adds each element of the numbers array (10, 20, 30) sequentially to reach 65.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-words-apple-banana-kiwi-2455b1f3",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const words = [\"apple\", \"banana\", \"kiwi\"];\nconst longWords = words.filter(word => word.length > 10);\nconsole.log(longWords.length);\nconsole.log(Array.isArray(longWords));",
+    "answer": "0\ntrue",
+    "why": "No string in words has a length greater than 10, so filter returns an empty array. An empty array has a length of 0 and is confirmed as an array by Array.isArray.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-original-1-2-3-4d5027ba",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const original = [1, 2, 3];\nconst result = original.map(x => {\n  if (x > 1) return x;\n});\nconsole.log(result[0]);\nconsole.log(result[1]);",
+    "answer": "undefined\n2",
+    "why": "The map callback does not explicitly return a value for 1, which evaluates to undefined. For index 1 (value 2), it explicitly returns 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-colors-red-green-59ec925c",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const colors = [\"red\", \"green\"];\nconst [primary, secondary, tertiary = \"blue\", ...others] = colors;\nconsole.log(primary);\nconsole.log(tertiary);\nconsole.log(others.length);",
+    "answer": "red\nblue\n0",
+    "why": "primary receives red and secondary receives green. Since tertiary is missing in colors, it takes default value blue, while rest parameter others gathers remaining elements into an empty array.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-base-a-1-b-2-3f6f23fd",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const base = { a: 1, b: 2 };\nconst merged = { b: 10, ...base, c: 30 };\nconsole.log(merged.a);\nconsole.log(merged.b);\nconsole.log(merged.c);",
+    "answer": "1\n2\n30",
+    "why": "Spreading base after b: 10 overrides the property b with value 2. Property a comes from base and c is assigned directly.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-user-id-42-profile-username-alex-fa1ea197",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const user = { id: 42, profile: { username: \"alex\" } };\nconst { profile: { username: handle } } = user;\nconsole.log(handle);\nconsole.log(typeof profile);",
+    "answer": "alex\nundefined",
+    "why": "Nested destructuring renames profile.username to variable handle. No local variable named profile is declared in scope, evaluating typeof profile to undefined.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-sum-first-second-rest-e12f66dc",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "function sum(first, second, ...rest) {\n  console.log(first + second);\n  console.log(rest.length);\n}\nconst numbers = [5, 10, 15, 20];\nsum(...numbers);",
+    "answer": "15\n2",
+    "why": "Spreading numbers passes 5 as first, 10 as second, and 15, 20 into rest. Calculating first + second yields 15, and rest holds two remaining elements.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-text-javascript-6d0016b3",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const text = \"JavaScript\";\nconsole.log(text.slice(0, 4));\nconsole.log(text.slice(-6));",
+    "answer": "Java\nScript",
+    "why": "slice(0, 4) extracts characters from index 0 up to 4 ('Java'), while negative index -6 extracts the last 6 characters ('Script').",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-word-hello-e3d916df",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const word = \"hello\";\nconst result = word.padStart(8, \"*\").padEnd(10, \"!\");\nconsole.log(result);\nconsole.log(word.length);",
+    "answer": "***hello!!\n5",
+    "why": "padStart(8, '*') adds 3 asterisks before 'hello' making length 8, then padEnd(10, '!') appends 2 exclamation marks to reach length 10; the original string length remains 5.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-name-alice-df94833d",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const name = \"Alice\";\nconst score = 40;\nconst msg = `${name} scored ${score + 10} points`;\nconsole.log(msg);\nconsole.log(typeof msg);",
+    "answer": "Alice scored 50 points\nstring",
+    "why": "Template literals evaluate expressions inside `${}` so score + 10 becomes 50, resulting in a single string of type 'string'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-str-apple-banana-cherry-c38b2ce9",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const str = \"apple,banana,cherry\";\nconst parts = str.split(\",\");\nconsole.log(parts.length);\nconsole.log(parts[1].toUpperCase());",
+    "answer": "3\nBANANA",
+    "why": "split(',') turns the string into an array of 3 elements, and index 1 retrieves 'banana' which is converted to uppercase.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-parentnode-name-parent-parent-null-ec8e01be",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const parentNode = { name: \"parent\", parent: null };\nconst childNode = { name: \"child\", parent: parentNode };\nfunction dispatchEvent(node) {\n  console.log(node.name);\n  if (node.parent) {\n    dispatchEvent(node.parent);\n  }\n}\ndispatchEvent(childNode);",
+    "answer": "child\nparent",
+    "why": "The dispatchEvent function recursively logs the current node name first and then bubbles up to log the parent node's name.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-listitems-item-a-item-b-item-c-aeab4f58",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const listItems = [\"Item A\", \"Item B\", \"Item C\"];\nfunction simulateClick(index) {\n  if (index >= 0 && index < listItems.length) {\n    console.log(\"Clicked: \" + listItems[index]);\n  }\n}\nsimulateClick(1);",
+    "answer": "Clicked: Item B",
+    "why": "The index 1 corresponds to the second item in the listItems array, outputting 'Clicked: Item B'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "let-ispropagationstopped-false-b6a9f295",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "let isPropagationStopped = false;\nfunction childHandler() {\n  console.log(\"Child Handler\");\n  isPropagationStopped = true;\n}\nfunction parentHandler() {\n  if (!isPropagationStopped) {\n    console.log(\"Parent Handler\");\n  }\n}\nchildHandler();\nparentHandler();",
+    "answer": "Child Handler",
+    "why": "The child handler executes first and sets isPropagationStopped to true, which prevents the parent handler from logging its text.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-classes-new-set-btn-6d0f2a15",
+    "topic": "javascript",
+    "level": "Beginner",
+    "code": "const classes = new Set([\"btn\"]);\nclasses.add(\"active\");\nclasses.delete(\"active\");\nconsole.log(classes.has(\"active\"));\nconsole.log(classes.has(\"btn\"));",
+    "answer": "false\ntrue",
+    "why": "Adding 'active' and immediately deleting it leaves only 'btn' in the Set, resulting in false and then true.",
+    "verified": true,
+    "origin": "gemini"
+  }
+]

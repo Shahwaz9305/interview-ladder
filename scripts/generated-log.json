@@ -42,5 +42,10 @@
   "react|Beginner|Forms, controlled inputs and validation": true,
   "react|Mid|Custom hooks and component patterns": true,
   "react|Mid|Routing, code splitting and lazy loading": true,
-  "react|Senior|Server components and rendering strategies": true
+  "react|Senior|Server components and rendering strategies": true,
+  "javascript|Beginner|Operators, equality and truthy/falsy values": true,
+  "javascript|Beginner|Arrays and array methods (map, filter, reduce)": true,
+  "javascript|Beginner|Objects, destructuring, spread and rest": true,
+  "javascript|Beginner|Strings, template literals and dates": true,
+  "javascript|Beginner|DOM manipulation, event bubbling and delegation": true
 }

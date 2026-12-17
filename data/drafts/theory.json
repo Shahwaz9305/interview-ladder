@@ -1,1 +1,252 @@
-[]
+[
+  {
+    "id": "what-are-truthy-and-falsy-values-in-javascript-and-which-val",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What are truthy and falsy values in JavaScript, and which values are explicitly falsy?",
+    "answer": "In JavaScript, a value is considered falsy if it evaluates to false when converted into a boolean context. There are exactly eight falsy values: false, 0, -0, 0n, empty string, null, undefined, and NaN. Every other value in JavaScript, including empty arrays and empty objects, is considered truthy.",
+    "example": "In a web form, leaving a text input completely blank yields an empty string, which acts as a falsy value when checking if input was provided.",
+    "code": "console.log(Boolean(\"\"));\nconsole.log(Boolean(0));\nconsole.log(Boolean([]));\nconsole.log(Boolean({}));",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-short-circuit-evaluation-work-with-logical-and-and-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does short-circuit evaluation work with logical AND (&&) and logical OR (||) operators?",
+    "answer": "Short-circuit evaluation means logical expressions evaluate from left to right and stop as soon as the result is determined. The logical OR operator returns the first truthy operand it encounters or the last operand if all are falsy. Conversely, the logical AND operator returns the first falsy operand or the last operand if all are truthy.",
+    "example": "When a user logs into an app, the system verifies their credentials first and stops evaluation immediately if authentication fails.",
+    "code": "const user = { name: \"Alice\" };\nconst displayName = user.name || \"Anonymous\";\nconst userRole = user.isAdmin && \"Admin Access\";\nconsole.log(displayName);\nconsole.log(userRole);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-nullish-coalescing-operator-and-how-does-it-diff",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the Nullish Coalescing Operator (??) and how does it differ from the logical OR (||) operator?",
+    "answer": "The nullish coalescing operator (??) returns its right-hand operand only when its left-hand operand is null or undefined. In contrast, the logical OR operator returns its right-hand operand for any falsy value, such as 0, false, or an empty string. This distinction allows developer code to safely preserve valid falsy values like 0 or false while assigning default fallbacks.",
+    "example": "When setting audio volume, a user preference of 0 is valid and should not fall back to a default volume level of 50.",
+    "code": "const config = { volume: 0, text: \"\" };\nconsole.log(config.volume || 50);\nconsole.log(config.volume ?? 50);\nconsole.log(config.text || \"Default\");\nconsole.log(config.text ?? \"Default\");",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-relational-operators-evaluate-non-numeric-operands-li",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How do relational operators (<, >, <=, >=) evaluate non-numeric operands like strings or booleans?",
+    "answer": "When relational operators compare non-numeric operands, JavaScript coerces them into comparable types before evaluating. If both operands are strings, JavaScript compares them lexicographically using Unicode code point values. If at least one operand is a number or boolean, JavaScript attempts to convert both operands to numbers before comparing.",
+    "example": "Sorting customer names alphabetically compares characters based on their Unicode values sequentially.",
+    "code": "console.log(\"10\" < \"2\");\nconsole.log(\"10\" < 20);\nconsole.log(true > false);\nconsole.log(\"apple\" < \"banana\");",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-unary-plus-operator-perform-type-coercion-in-ja",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does the unary plus (+) operator perform type coercion in JavaScript?",
+    "answer": "The unary plus operator precedes its operand and attempts to convert that operand directly into a number. Numbers remain unchanged, booleans convert to 1 or 0, null converts to 0, and undefined converts to NaN. Attempting to convert a non-numeric string results in NaN, making unary plus a concise shorthand for numeric conversion.",
+    "example": "Converting user input captured as text from an HTML input element into an actual number for calculations.",
+    "code": "console.log(+\"42\");\nconsole.log(+true);\nconsole.log(+null);\nconsole.log(+\"hello\");",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-an-array-in-javascript-and-how-are-its-elements-inde",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is an array in JavaScript, and how are its elements indexed?",
+    "answer": "An array in JavaScript is an ordered list of values used to store multiple items under a single variable name. Elements within an array are zero-indexed, meaning the first element is located at index 0 and the last element is at index length minus one. Arrays can store elements of any data type, including numbers, strings, objects, or even other arrays.",
+    "example": "A shopping list organizing items in a specific sequence from first to last is like an array.",
+    "code": "const fruits = [\"apple\", \"banana\", \"cherry\"];\nconsole.log(fruits[0]);\nconsole.log(fruits.length);\nconsole.log(fruits[fruits.length - 1]);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-array-prototype-map-method-work-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does the Array.prototype.map() method work in JavaScript?",
+    "answer": "The map() method creates a new array populated with the results of calling a provided callback function on every element in the calling array. It does not mutate the original array and always returns a new array of the exact same length. If the callback function does not return a value for an iteration, that position in the new array will be undefined.",
+    "example": "Applying a 10 percent discount tag onto every item on a clothing rack creates a transformed list of prices.",
+    "code": "const prices = [10, 20, 30];\nconst discounted = prices.map(function(price) {\n  return price * 0.9;\n});\nconsole.log(discounted);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-array-prototype-filter-and-what-does-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the purpose of Array.prototype.filter() and what does it return?",
+    "answer": "The filter() method creates a shallow copy of a portion of a given array, filtered down to just the elements that pass the test implemented by the provided callback function. It evaluates each element against a boolean condition and includes only those elements for which the callback returns a truthy value. If no elements pass the test, filter() returns an empty array.",
+    "example": "Sorting through a fruit basket to pick out only the fresh apples while leaving the rest behind is like filtering.",
+    "code": "const ages = [12, 18, 25, 8, 30];\nconst adults = ages.filter(function(age) {\n  return age >= 18;\n});\nconsole.log(adults);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-array-prototype-reduce-transform-an-array-into-a-si",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does Array.prototype.reduce() transform an array into a single value?",
+    "answer": "The reduce() method executes a user-supplied reducer callback function on each element of the array in order, passing in the return value from the calculation on the preceding element. It accepts an initial value as its second argument, which becomes the starting accumulator for the first iteration. The final result of running the reducer across all elements is a single aggregated output value.",
+    "example": "Adding up all receipt items one by one into a grand total bill is like performing a reduce operation.",
+    "code": "const numbers = [1, 2, 3, 4];\nconst sum = numbers.reduce(function(total, num) {\n  return total + num;\n}, 0);\nconsole.log(sum);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-difference-between-array-prototype-map-a",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the primary difference between Array.prototype.map() and Array.prototype.forEach()?",
+    "answer": "The main difference is that map() returns a brand new array containing transformed elements, whereas forEach() returns undefined and does not construct a new array. map() is designed for functional transformations, while forEach() is intended for executing side effects on each element. Neither method mutates the original array by default, but forEach cannot be directly chained with other array methods.",
+    "example": "Giving each student a modified test report is like map, whereas simply calling out student names aloud is like forEach.",
+    "code": "const nums = [1, 2, 3];\nconst mapped = nums.map(x => x * 2);\nconst eachResult = nums.forEach(x => x * 2);\nconsole.log(mapped, eachResult);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-difference-between-dot-notation-and-bracket",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the main difference between dot notation and bracket notation when accessing properties on a JavaScript object?",
+    "answer": "Dot notation requires standard variable-style property names and cannot evaluate dynamic keys directly. Bracket notation accepts expressions and strings, allowing property names with spaces, special characters, or dynamic variables. Therefore, bracket notation is necessary when property names are stored inside runtime variables.",
+    "example": "Think of looking up an item in a dynamic filing cabinet where the label name is written on a removable sticky note rather than permanently engraved on the drawer.",
+    "code": "const key = \"user role\";\nconst user = { \"user role\": \"Admin\", name: \"Alice\" };\n\nconsole.log(user.name);\nconsole.log(user[key]);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-object-destructuring-work-when-providing-default-va",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does object destructuring work when providing default values for missing properties?",
+    "answer": "Object destructuring allows unpacking values from an object directly into named variables. You can specify a default value using the equals sign inside the destructuring pattern. If the property is undefined or missing from the object, the default value is assigned instead.",
+    "example": "Ordering a standard coffee at a cafe where milk is automatically included by default unless you explicitly specify a different preference.",
+    "code": "const config = { theme: \"dark\" };\nconst { theme, fontSize = 16 } = config;\n\nconsole.log(theme);\nconsole.log(fontSize);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-position-matching-in-array-destructuring-differ-fro",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does position matching in array destructuring differ from property matching in object destructuring?",
+    "answer": "Array destructuring extracts elements based strictly on their index order in the array. In contrast, object destructuring extracts values matching property names regardless of key order. This means variable names in array destructuring can be arbitrary, while object destructuring key patterns must match existing property names.",
+    "example": "Assigning race medals based on physical finish order versus assigning reserved seats based on specific ticket name tags.",
+    "code": "const colors = [\"red\", \"green\", \"blue\"];\nconst [firstColor, secondColor] = colors;\n\nconst point = { x: 10, y: 20 };\nconst { y, x } = point;",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-it-mean-that-the-spread-operator-creates-a-shallow",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does it mean that the spread operator creates a shallow copy of an object or array?",
+    "answer": "The spread operator copies top-level properties or elements from a source object or array into a new target container. However, nested objects or inner arrays are copied by reference rather than by value. As a result, modifying nested structures in the copied instance will affect the original source structure.",
+    "example": "Making a photocopied list of folder labels while the actual physical folders referenced by the list remain in one shared filing cabinet.",
+    "code": "const original = { name: \"Sam\", details: { age: 25 } };\nconst clone = { ...original };\n\nclone.name = \"Alex\";\nclone.details.age = 30;\nconsole.log(original.name);\nconsole.log(original.details.age);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-rest-parameters-differ-from-the-legacy-arguments-obje",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How do rest parameters differ from the legacy arguments object inside functions?",
+    "answer": "Rest parameters gather remaining arguments into a real JavaScript array using the three-dot syntax. The legacy arguments object is an array-like structure that lacks built-in array methods such as map or filter. Additionally, rest parameters can target a specific subset of parameters, whereas arguments captures every argument passed.",
+    "example": "Collecting remaining loose items into an organized pouch rather than dumping all item types into a single unsorted container.",
+    "code": "function collectItems(first, ...rest) {\n  console.log(first);\n  console.log(rest.join(\", \"));\n}\n\ncollectItems(\"apple\", \"banana\", \"cherry\");",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-are-strings-considered-immutable-in-javascript-and-what-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Why are strings considered immutable in JavaScript, and what happens when you modify a string variable?",
+    "answer": "Strings in JavaScript are primitive values, meaning their individual character values cannot be altered once created. Any string method or operation that appears to modify a string actually creates and returns a brand-new string. Assigning a new string value to a variable simply updates the variable's reference rather than mutating the original string in memory.",
+    "example": "Think of a printed book page where editing a word requires reprinting the whole page instead of erasing the ink.",
+    "code": "let str = \"hello\";\nstr[0] = \"H\";\nconsole.log(str);\nlet updated = str.toUpperCase();\nconsole.log(updated);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-template-literals-differ-from-standard-string-literal",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How do template literals differ from standard string literals in JavaScript?",
+    "answer": "Template literals use backticks instead of single or double quotes and allow embedded expressions using dollar-sign curly-brace syntax. They automatically preserve multi-line formatting without requiring explicit newline escape characters like backslash n. Additionally, expressions inside template literals are evaluated at runtime and converted to strings automatically.",
+    "example": "It is like filling out a pre-formatted form letter where customer names and dates are dynamically placed into fixed text slots.",
+    "code": "const user = \"Alex\";\nconst items = 3;\nconst message = `Hello ${user},\nYou have ${items} item(s) in your cart.\nTotal: $${items * 10}`;\nconsole.log(message);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-javascript-date-object-handle-month-indexing-wh",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does the JavaScript Date object handle month indexing when creating or reading dates?",
+    "answer": "In JavaScript, month components in the Date object are zero-indexed, meaning January is represented by 0 and December by 11. In contrast, days of the month start at 1, which frequently leads to off-by-one errors for beginners. When converting dates to string representations, methods like toISOString format the month using standard 1-indexed representations.",
+    "example": "It is similar to standard elevator numbering where the ground floor is labeled floor 0 instead of floor 1.",
+    "code": "const date = new Date(2025, 0, 15);\nconsole.log(date.getFullYear());\nconsole.log(date.getMonth());\nconsole.log(date.getDate());",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-string-prototype-slice-and-st",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the difference between String.prototype.slice() and String.prototype.includes() in JavaScript?",
+    "answer": "The slice method extracts a section of a string and returns it as a new string without modifying the original. On the other hand, includes checks whether a substring exists anywhere within the target string and returns a boolean value. While slice accepts index numbers to define boundaries, includes accepts search strings and an optional starting position.",
+    "example": "Slice is like cutting out a clipping from a newspaper, while includes is like checking if a specific keyword appears in an article.",
+    "code": "const text = \"JavaScript Programming\";\nconst part = text.slice(0, 10);\nconst hasScript = text.includes(\"Script\");\nconsole.log(part);\nconsole.log(hasScript);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-you-compare-two-dates-or-calculate-time-differences-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How can you compare two dates or calculate time differences using JavaScript Date objects?",
+    "answer": "Date objects store time internally as a timestamp representing milliseconds elapsed since January 1, 1970 UTC. Calling .getTime() or using numeric coercion returns this millisecond value, enabling direct relational comparisons like greater than or subtraction for duration calculations. Subtracting one Date object from another yields the difference in milliseconds.",
+    "example": "Comparing dates using timestamps is like comparing stopwatch readings taken from the start of a race.",
+    "code": "const start = new Date(2025, 0, 1);\nconst end = new Date(2025, 0, 10);\nconst diffInMs = end - start;\nconst diffInDays = diffInMs / (1000 * 60 * 60 * 24);\nconsole.log(diffInDays);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-document-object-model-dom-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the Document Object Model (DOM) in JavaScript?",
+    "answer": "The Document Object Model (DOM) is a programming interface for web documents that represents the structure of an HTML document as a node tree. It allows JavaScript to inspect, modify, add, or delete HTML elements and styles dynamically. Through DOM APIs, web pages can respond interactively to user interactions.",
+    "example": "Think of the DOM as an editable blueprint of a building that allows you to repaint walls or add new doors while people are actively using the building.",
+    "code": "const heading = document.createElement(\"h1\");\nheading.textContent = \"Welcome to My Website\";\nheading.className = \"main-title\";\ndocument.body.appendChild(heading);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-event-bubbling-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is event bubbling in JavaScript?",
+    "answer": "Event bubbling is the process in DOM event propagation where an event triggers on the deepest target element first and then sequentially travels upward through its parent elements up to the document root. This hierarchy allows parent elements to listen for and handle events triggered by their descendants. Developers can halt this propagation at any point using the event.stopPropagation() method.",
+    "example": "Bubbling is like dropping a pebble into a small bucket of water, where the splash originates at the bottom impact point and ripples outward to the water surface.",
+    "code": "const parent = document.getElementById(\"parent-box\");\nparent.addEventListener(\"click\", (event) => {\n  console.log(\"Parent container clicked\");\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-event-delegation-and-why-is-it-useful",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is event delegation and why is it useful?",
+    "answer": "Event delegation is a design pattern in DOM manipulation where a single event listener is placed on a parent container rather than attaching individual listeners to multiple child elements. It relies on event bubbling to catch events originating from child elements as they propagate upward. This pattern reduces memory consumption and eliminates the need to re-bind listeners when dynamic child elements are added or removed.",
+    "example": "Imagine a single front-desk receptionist answering incoming calls for an entire office building instead of placing an operator at every single desk.",
+    "code": "const list = document.getElementById(\"items-list\");\nlist.addEventListener(\"click\", (event) => {\n  if (event.target.tagName === \"LI\") {\n    console.log(\"Clicked item:\", event.target.textContent);\n  }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-textcontent-and-innerhtml",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the difference between textContent and innerHTML?",
+    "answer": "The textContent property gets or sets the raw text content of a node and all of its descendants, treating any inserted text as plain literal characters. In contrast, innerHTML parses input strings as HTML markup, creating live DOM nodes for valid HTML tags. Using textContent is generally safer because it avoids potential Cross-Site Scripting (XSS) vulnerabilities when inserting user input.",
+    "example": "Using textContent is like sticking a printed note onto a wall, whereas using innerHTML is like building an actual frame and door directly into the wall.",
+    "code": "const card = document.getElementById(\"card\");\ncard.textContent = \"<span>Plain text only</span>\";\nconst container = document.getElementById(\"container\");\ncontainer.innerHTML = \"<span>Parsed HTML element</span>\";",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-event-capturing-differ-from-event-bubbling",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does event capturing differ from event bubbling?",
+    "answer": "Event capturing is the initial phase of DOM event propagation where the event trickles down from the window and root elements to the target element. Event bubbling is the reverse phase where the event travels back up from the target element to the root. By default, addEventListener attaches listeners to the bubbling phase unless the third parameter (useCapture) is set to true.",
+    "example": "Capturing is like taking an elevator down from the penthouse to your specific floor, while bubbling is taking the same elevator back up to the roof.",
+    "code": "const outerDiv = document.getElementById(\"outer\");\nouterDiv.addEventListener(\"click\", () => {\n  console.log(\"Captured event phase\");\n}, true);",
+    "origin": "gemini"
+  }
+]
