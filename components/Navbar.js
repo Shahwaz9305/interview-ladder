@@ -1,4 +1,5 @@
 'use client';
+const VERSION = 'v2' 
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -13,6 +14,7 @@ const PRACTICE = [
   ['/jd', 'Job match', 'jd'],
   ['/weak', 'Weak areas', 'weak'],
   ['/saved', 'Saved questions', 'saved'],
+  ['/coach', 'Answer coach', 'coach'],
 ];
 
 const pillClass = (active) =>

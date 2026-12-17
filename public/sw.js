@@ -6,7 +6,7 @@ const OFFLINE = '/offline'
 // Pages that show personal data, plus the API: never stored, always from the network.
 const PRIVATE = [
   '/api', '/dashboard', '/projects', '/applications', '/saved',
-  '/review', '/mock', '/stories', '/plan', '/weak', '/me',
+  '/review', '/mock', '/stories', '/plan', '/weak', '/me','/coach',
 ]
 const isPrivate = (path) => PRIVATE.some((p) => path === p || path.startsWith(p + '/'))
 
