@@ -15,6 +15,7 @@ const PRACTICE = [
   ['/weak', 'Weak areas', 'weak'],
   ['/saved', 'Saved questions', 'saved'],
   ['/coach', 'Answer coach', 'coach'],
+  ['/playground', 'JS playground', 'playground'],
 ];
 
 const pillClass = (active) =>
