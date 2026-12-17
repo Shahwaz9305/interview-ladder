@@ -47,5 +47,19 @@
   "javascript|Beginner|Arrays and array methods (map, filter, reduce)": true,
   "javascript|Beginner|Objects, destructuring, spread and rest": true,
   "javascript|Beginner|Strings, template literals and dates": true,
-  "javascript|Beginner|DOM manipulation, event bubbling and delegation": true
+  "javascript|Beginner|DOM manipulation, event bubbling and delegation": true,
+  "javascript|Beginner|ES6 modules and modern syntax": true,
+  "javascript|Mid|Hoisting and the temporal dead zone": true,
+  "javascript|Mid|Higher-order functions, currying and composition": true,
+  "javascript|Mid|Iterators, generators and Symbols": true,
+  "javascript|Mid|Debounce, throttle and writing polyfills": true,
+  "javascript|Senior|Proxy, Reflect, WeakMap and WeakRef": true,
+  "react|Beginner|JSX and the Virtual DOM": true,
+  "react|Beginner|Events and lifting state up": true,
+  "react|Beginner|Styling: CSS modules, Tailwind and styled-components": true,
+  "react|Mid|useRef, useMemo, useCallback and useReducer": true,
+  "react|Mid|Reconciliation and how React updates the DOM": true,
+  "react|Mid|Controlled vs uncontrolled components": true,
+  "react|Mid|Error boundaries and Suspense": true
+
 }

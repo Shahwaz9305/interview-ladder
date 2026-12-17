@@ -8150,5 +8150,865 @@
     "example": "A static terms-of-service documentation layout rendered with a heavy markdown parser avoids hydration checks completely on the user browser.",
     "code": "export function TermsOfService({ markdownText }) {\n  const htmlContent = parseHeavyMarkdown(markdownText);\n  return <div dangerouslySetInnerHTML={{ __html: htmlContent }} />;\n}",
     "origin": "gemini"
+  },
+  {
+    "id": "what-are-truthy-and-falsy-values-in-javascript-and-which-val",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What are truthy and falsy values in JavaScript, and which values are explicitly falsy?",
+    "answer": "In JavaScript, a value is considered falsy if it evaluates to false when converted into a boolean context. There are exactly eight falsy values: false, 0, -0, 0n, empty string, null, undefined, and NaN. Every other value in JavaScript, including empty arrays and empty objects, is considered truthy.",
+    "example": "In a web form, leaving a text input completely blank yields an empty string, which acts as a falsy value when checking if input was provided.",
+    "code": "console.log(Boolean(\"\"));\nconsole.log(Boolean(0));\nconsole.log(Boolean([]));\nconsole.log(Boolean({}));",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-short-circuit-evaluation-work-with-logical-and-and-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does short-circuit evaluation work with logical AND (&&) and logical OR (||) operators?",
+    "answer": "Short-circuit evaluation means logical expressions evaluate from left to right and stop as soon as the result is determined. The logical OR operator returns the first truthy operand it encounters or the last operand if all are falsy. Conversely, the logical AND operator returns the first falsy operand or the last operand if all are truthy.",
+    "example": "When a user logs into an app, the system verifies their credentials first and stops evaluation immediately if authentication fails.",
+    "code": "const user = { name: \"Alice\" };\nconst displayName = user.name || \"Anonymous\";\nconst userRole = user.isAdmin && \"Admin Access\";\nconsole.log(displayName);\nconsole.log(userRole);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-nullish-coalescing-operator-and-how-does-it-diff",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the Nullish Coalescing Operator (??) and how does it differ from the logical OR (||) operator?",
+    "answer": "The nullish coalescing operator (??) returns its right-hand operand only when its left-hand operand is null or undefined. In contrast, the logical OR operator returns its right-hand operand for any falsy value, such as 0, false, or an empty string. This distinction allows developer code to safely preserve valid falsy values like 0 or false while assigning default fallbacks.",
+    "example": "When setting audio volume, a user preference of 0 is valid and should not fall back to a default volume level of 50.",
+    "code": "const config = { volume: 0, text: \"\" };\nconsole.log(config.volume || 50);\nconsole.log(config.volume ?? 50);\nconsole.log(config.text || \"Default\");\nconsole.log(config.text ?? \"Default\");",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-relational-operators-evaluate-non-numeric-operands-li",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How do relational operators (<, >, <=, >=) evaluate non-numeric operands like strings or booleans?",
+    "answer": "When relational operators compare non-numeric operands, JavaScript coerces them into comparable types before evaluating. If both operands are strings, JavaScript compares them lexicographically using Unicode code point values. If at least one operand is a number or boolean, JavaScript attempts to convert both operands to numbers before comparing.",
+    "example": "Sorting customer names alphabetically compares characters based on their Unicode values sequentially.",
+    "code": "console.log(\"10\" < \"2\");\nconsole.log(\"10\" < 20);\nconsole.log(true > false);\nconsole.log(\"apple\" < \"banana\");",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-unary-plus-operator-perform-type-coercion-in-ja",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does the unary plus (+) operator perform type coercion in JavaScript?",
+    "answer": "The unary plus operator precedes its operand and attempts to convert that operand directly into a number. Numbers remain unchanged, booleans convert to 1 or 0, null converts to 0, and undefined converts to NaN. Attempting to convert a non-numeric string results in NaN, making unary plus a concise shorthand for numeric conversion.",
+    "example": "Converting user input captured as text from an HTML input element into an actual number for calculations.",
+    "code": "console.log(+\"42\");\nconsole.log(+true);\nconsole.log(+null);\nconsole.log(+\"hello\");",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-an-array-in-javascript-and-how-are-its-elements-inde",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is an array in JavaScript, and how are its elements indexed?",
+    "answer": "An array in JavaScript is an ordered list of values used to store multiple items under a single variable name. Elements within an array are zero-indexed, meaning the first element is located at index 0 and the last element is at index length minus one. Arrays can store elements of any data type, including numbers, strings, objects, or even other arrays.",
+    "example": "A shopping list organizing items in a specific sequence from first to last is like an array.",
+    "code": "const fruits = [\"apple\", \"banana\", \"cherry\"];\nconsole.log(fruits[0]);\nconsole.log(fruits.length);\nconsole.log(fruits[fruits.length - 1]);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-array-prototype-map-method-work-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does the Array.prototype.map() method work in JavaScript?",
+    "answer": "The map() method creates a new array populated with the results of calling a provided callback function on every element in the calling array. It does not mutate the original array and always returns a new array of the exact same length. If the callback function does not return a value for an iteration, that position in the new array will be undefined.",
+    "example": "Applying a 10 percent discount tag onto every item on a clothing rack creates a transformed list of prices.",
+    "code": "const prices = [10, 20, 30];\nconst discounted = prices.map(function(price) {\n  return price * 0.9;\n});\nconsole.log(discounted);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-array-prototype-filter-and-what-does-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the purpose of Array.prototype.filter() and what does it return?",
+    "answer": "The filter() method creates a shallow copy of a portion of a given array, filtered down to just the elements that pass the test implemented by the provided callback function. It evaluates each element against a boolean condition and includes only those elements for which the callback returns a truthy value. If no elements pass the test, filter() returns an empty array.",
+    "example": "Sorting through a fruit basket to pick out only the fresh apples while leaving the rest behind is like filtering.",
+    "code": "const ages = [12, 18, 25, 8, 30];\nconst adults = ages.filter(function(age) {\n  return age >= 18;\n});\nconsole.log(adults);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-array-prototype-reduce-transform-an-array-into-a-si",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does Array.prototype.reduce() transform an array into a single value?",
+    "answer": "The reduce() method executes a user-supplied reducer callback function on each element of the array in order, passing in the return value from the calculation on the preceding element. It accepts an initial value as its second argument, which becomes the starting accumulator for the first iteration. The final result of running the reducer across all elements is a single aggregated output value.",
+    "example": "Adding up all receipt items one by one into a grand total bill is like performing a reduce operation.",
+    "code": "const numbers = [1, 2, 3, 4];\nconst sum = numbers.reduce(function(total, num) {\n  return total + num;\n}, 0);\nconsole.log(sum);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-difference-between-array-prototype-map-a",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the primary difference between Array.prototype.map() and Array.prototype.forEach()?",
+    "answer": "The main difference is that map() returns a brand new array containing transformed elements, whereas forEach() returns undefined and does not construct a new array. map() is designed for functional transformations, while forEach() is intended for executing side effects on each element. Neither method mutates the original array by default, but forEach cannot be directly chained with other array methods.",
+    "example": "Giving each student a modified test report is like map, whereas simply calling out student names aloud is like forEach.",
+    "code": "const nums = [1, 2, 3];\nconst mapped = nums.map(x => x * 2);\nconst eachResult = nums.forEach(x => x * 2);\nconsole.log(mapped, eachResult);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-difference-between-dot-notation-and-bracket",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the main difference between dot notation and bracket notation when accessing properties on a JavaScript object?",
+    "answer": "Dot notation requires standard variable-style property names and cannot evaluate dynamic keys directly. Bracket notation accepts expressions and strings, allowing property names with spaces, special characters, or dynamic variables. Therefore, bracket notation is necessary when property names are stored inside runtime variables.",
+    "example": "Think of looking up an item in a dynamic filing cabinet where the label name is written on a removable sticky note rather than permanently engraved on the drawer.",
+    "code": "const key = \"user role\";\nconst user = { \"user role\": \"Admin\", name: \"Alice\" };\n\nconsole.log(user.name);\nconsole.log(user[key]);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-object-destructuring-work-when-providing-default-va",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does object destructuring work when providing default values for missing properties?",
+    "answer": "Object destructuring allows unpacking values from an object directly into named variables. You can specify a default value using the equals sign inside the destructuring pattern. If the property is undefined or missing from the object, the default value is assigned instead.",
+    "example": "Ordering a standard coffee at a cafe where milk is automatically included by default unless you explicitly specify a different preference.",
+    "code": "const config = { theme: \"dark\" };\nconst { theme, fontSize = 16 } = config;\n\nconsole.log(theme);\nconsole.log(fontSize);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-position-matching-in-array-destructuring-differ-fro",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does position matching in array destructuring differ from property matching in object destructuring?",
+    "answer": "Array destructuring extracts elements based strictly on their index order in the array. In contrast, object destructuring extracts values matching property names regardless of key order. This means variable names in array destructuring can be arbitrary, while object destructuring key patterns must match existing property names.",
+    "example": "Assigning race medals based on physical finish order versus assigning reserved seats based on specific ticket name tags.",
+    "code": "const colors = [\"red\", \"green\", \"blue\"];\nconst [firstColor, secondColor] = colors;\n\nconst point = { x: 10, y: 20 };\nconst { y, x } = point;",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-it-mean-that-the-spread-operator-creates-a-shallow",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What does it mean that the spread operator creates a shallow copy of an object or array?",
+    "answer": "The spread operator copies top-level properties or elements from a source object or array into a new target container. However, nested objects or inner arrays are copied by reference rather than by value. As a result, modifying nested structures in the copied instance will affect the original source structure.",
+    "example": "Making a photocopied list of folder labels while the actual physical folders referenced by the list remain in one shared filing cabinet.",
+    "code": "const original = { name: \"Sam\", details: { age: 25 } };\nconst clone = { ...original };\n\nclone.name = \"Alex\";\nclone.details.age = 30;\nconsole.log(original.name);\nconsole.log(original.details.age);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-rest-parameters-differ-from-the-legacy-arguments-obje",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How do rest parameters differ from the legacy arguments object inside functions?",
+    "answer": "Rest parameters gather remaining arguments into a real JavaScript array using the three-dot syntax. The legacy arguments object is an array-like structure that lacks built-in array methods such as map or filter. Additionally, rest parameters can target a specific subset of parameters, whereas arguments captures every argument passed.",
+    "example": "Collecting remaining loose items into an organized pouch rather than dumping all item types into a single unsorted container.",
+    "code": "function collectItems(first, ...rest) {\n  console.log(first);\n  console.log(rest.join(\", \"));\n}\n\ncollectItems(\"apple\", \"banana\", \"cherry\");",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-are-strings-considered-immutable-in-javascript-and-what-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "Why are strings considered immutable in JavaScript, and what happens when you modify a string variable?",
+    "answer": "Strings in JavaScript are primitive values, meaning their individual character values cannot be altered once created. Any string method or operation that appears to modify a string actually creates and returns a brand-new string. Assigning a new string value to a variable simply updates the variable's reference rather than mutating the original string in memory.",
+    "example": "Think of a printed book page where editing a word requires reprinting the whole page instead of erasing the ink.",
+    "code": "let str = \"hello\";\nstr[0] = \"H\";\nconsole.log(str);\nlet updated = str.toUpperCase();\nconsole.log(updated);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-template-literals-differ-from-standard-string-literal",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How do template literals differ from standard string literals in JavaScript?",
+    "answer": "Template literals use backticks instead of single or double quotes and allow embedded expressions using dollar-sign curly-brace syntax. They automatically preserve multi-line formatting without requiring explicit newline escape characters like backslash n. Additionally, expressions inside template literals are evaluated at runtime and converted to strings automatically.",
+    "example": "It is like filling out a pre-formatted form letter where customer names and dates are dynamically placed into fixed text slots.",
+    "code": "const user = \"Alex\";\nconst items = 3;\nconst message = `Hello ${user},\nYou have ${items} item(s) in your cart.\nTotal: $${items * 10}`;\nconsole.log(message);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-javascript-date-object-handle-month-indexing-wh",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does the JavaScript Date object handle month indexing when creating or reading dates?",
+    "answer": "In JavaScript, month components in the Date object are zero-indexed, meaning January is represented by 0 and December by 11. In contrast, days of the month start at 1, which frequently leads to off-by-one errors for beginners. When converting dates to string representations, methods like toISOString format the month using standard 1-indexed representations.",
+    "example": "It is similar to standard elevator numbering where the ground floor is labeled floor 0 instead of floor 1.",
+    "code": "const date = new Date(2025, 0, 15);\nconsole.log(date.getFullYear());\nconsole.log(date.getMonth());\nconsole.log(date.getDate());",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-string-prototype-slice-and-st",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the difference between String.prototype.slice() and String.prototype.includes() in JavaScript?",
+    "answer": "The slice method extracts a section of a string and returns it as a new string without modifying the original. On the other hand, includes checks whether a substring exists anywhere within the target string and returns a boolean value. While slice accepts index numbers to define boundaries, includes accepts search strings and an optional starting position.",
+    "example": "Slice is like cutting out a clipping from a newspaper, while includes is like checking if a specific keyword appears in an article.",
+    "code": "const text = \"JavaScript Programming\";\nconst part = text.slice(0, 10);\nconst hasScript = text.includes(\"Script\");\nconsole.log(part);\nconsole.log(hasScript);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-you-compare-two-dates-or-calculate-time-differences-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How can you compare two dates or calculate time differences using JavaScript Date objects?",
+    "answer": "Date objects store time internally as a timestamp representing milliseconds elapsed since January 1, 1970 UTC. Calling .getTime() or using numeric coercion returns this millisecond value, enabling direct relational comparisons like greater than or subtraction for duration calculations. Subtracting one Date object from another yields the difference in milliseconds.",
+    "example": "Comparing dates using timestamps is like comparing stopwatch readings taken from the start of a race.",
+    "code": "const start = new Date(2025, 0, 1);\nconst end = new Date(2025, 0, 10);\nconst diffInMs = end - start;\nconst diffInDays = diffInMs / (1000 * 60 * 60 * 24);\nconsole.log(diffInDays);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-document-object-model-dom-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the Document Object Model (DOM) in JavaScript?",
+    "answer": "The Document Object Model (DOM) is a programming interface for web documents that represents the structure of an HTML document as a node tree. It allows JavaScript to inspect, modify, add, or delete HTML elements and styles dynamically. Through DOM APIs, web pages can respond interactively to user interactions.",
+    "example": "Think of the DOM as an editable blueprint of a building that allows you to repaint walls or add new doors while people are actively using the building.",
+    "code": "const heading = document.createElement(\"h1\");\nheading.textContent = \"Welcome to My Website\";\nheading.className = \"main-title\";\ndocument.body.appendChild(heading);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-event-bubbling-in-javascript",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is event bubbling in JavaScript?",
+    "answer": "Event bubbling is the process in DOM event propagation where an event triggers on the deepest target element first and then sequentially travels upward through its parent elements up to the document root. This hierarchy allows parent elements to listen for and handle events triggered by their descendants. Developers can halt this propagation at any point using the event.stopPropagation() method.",
+    "example": "Bubbling is like dropping a pebble into a small bucket of water, where the splash originates at the bottom impact point and ripples outward to the water surface.",
+    "code": "const parent = document.getElementById(\"parent-box\");\nparent.addEventListener(\"click\", (event) => {\n  console.log(\"Parent container clicked\");\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-event-delegation-and-why-is-it-useful",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is event delegation and why is it useful?",
+    "answer": "Event delegation is a design pattern in DOM manipulation where a single event listener is placed on a parent container rather than attaching individual listeners to multiple child elements. It relies on event bubbling to catch events originating from child elements as they propagate upward. This pattern reduces memory consumption and eliminates the need to re-bind listeners when dynamic child elements are added or removed.",
+    "example": "Imagine a single front-desk receptionist answering incoming calls for an entire office building instead of placing an operator at every single desk.",
+    "code": "const list = document.getElementById(\"items-list\");\nlist.addEventListener(\"click\", (event) => {\n  if (event.target.tagName === \"LI\") {\n    console.log(\"Clicked item:\", event.target.textContent);\n  }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-textcontent-and-innerhtml",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the difference between textContent and innerHTML?",
+    "answer": "The textContent property gets or sets the raw text content of a node and all of its descendants, treating any inserted text as plain literal characters. In contrast, innerHTML parses input strings as HTML markup, creating live DOM nodes for valid HTML tags. Using textContent is generally safer because it avoids potential Cross-Site Scripting (XSS) vulnerabilities when inserting user input.",
+    "example": "Using textContent is like sticking a printed note onto a wall, whereas using innerHTML is like building an actual frame and door directly into the wall.",
+    "code": "const card = document.getElementById(\"card\");\ncard.textContent = \"<span>Plain text only</span>\";\nconst container = document.getElementById(\"container\");\ncontainer.innerHTML = \"<span>Parsed HTML element</span>\";",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-event-capturing-differ-from-event-bubbling",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does event capturing differ from event bubbling?",
+    "answer": "Event capturing is the initial phase of DOM event propagation where the event trickles down from the window and root elements to the target element. Event bubbling is the reverse phase where the event travels back up from the target element to the root. By default, addEventListener attaches listeners to the bubbling phase unless the third parameter (useCapture) is set to true.",
+    "example": "Capturing is like taking an elevator down from the penthouse to your specific floor, while bubbling is taking the same elevator back up to the roof.",
+    "code": "const outerDiv = document.getElementById(\"outer\");\nouterDiv.addEventListener(\"click\", () => {\n  console.log(\"Captured event phase\");\n}, true);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-difference-between-named-exports-and-def",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the primary difference between named exports and default exports in ES6 modules?",
+    "answer": "Named exports allow a module to export multiple values by explicitly specifying their variable or function names. Default exports allow a module to declare a single primary export that can be imported without using curly braces. Furthermore, named imports must match their export names, whereas default imports can be given any name upon import.",
+    "example": "Think of named exports like labeled tools in a multi-tool set, while a default export is the main appliance inside a shipping box.",
+    "code": "export const add = (a, b) => a + b;\nexport const multiply = (a, b) => a * b;\n\nconst calculator = { add, multiply };\nexport default calculator;",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-you-add-the-type-module-attribute-to-a-scr",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What happens when you add the type=\"module\" attribute to a script tag in HTML?",
+    "answer": "Adding type=\"module\" instructs the browser to parse the script as an ES module, enabling import and export statements. It automatically enforces strict mode and defers script execution until the HTML document parsing is complete. Additionally, top-level variables inside the module are scoped to the module itself rather than attached to the global window object.",
+    "example": "It is like placing your work inside a private office room instead of working on a shared public table.",
+    "code": "// In HTML: <script type=\"module\" src=\"./app.js\"></script>\n// app.js\nimport { add } from './mathUtils.js';\n\nconst result = add(5, 3);\nconsole.log(result);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-default-parameter-values-work-in-modern-javascript-fu",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How do default parameter values work in modern JavaScript functions?",
+    "answer": "Default parameter values allow function parameters to be initialized with default values if no argument or undefined is passed during invocation. If explicit non-undefined values are passed, such as null or false, the provided value overrides the default. This eliminates the need to write manual fallback logic inside the function body.",
+    "example": "It is like a default side dish included with a meal unless a customer specifies a different substitution.",
+    "code": "function greet(name = 'Guest', title = 'Friend') {\n  return `Hello, ${title} ${name}`;\n}\n\nconsole.log(greet());\nconsole.log(greet('Alex', 'Dr.'));",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-optional-chaining-operator-simplify-property-ac",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "How does the optional chaining operator (?.) simplify property access in JavaScript objects?",
+    "answer": "Optional chaining allows safe reading of nested property values without having to explicitly check that each reference in the chain is valid. If an evaluated target is null or undefined, evaluation short-circuits and returns undefined instead of throwing a TypeError. It can also be used for invoking optional methods or accessing array indices.",
+    "example": "It is like checking whether a apartment has a mailbox before attempting to open the mailbox door.",
+    "code": "const user = { profile: { name: 'Sam' } };\n\nconst street = user?.address?.street;\nconst nickname = user?.profile?.getNickname?.();\n\nconsole.log(street);\nconsole.log(nickname);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-logical-nullish-assignment-operator-and-when-is-",
+    "topic": "javascript",
+    "level": "Beginner",
+    "question": "What is the logical nullish assignment operator (??=) and when is it executed?",
+    "answer": "The logical nullish assignment operator assigns the right-hand value to a variable only if that variable currently holds null or undefined. Unlike the logical OR assignment operator (||=), it does not assign values for other falsy expressions such as 0, false, or empty strings. This makes it suitable for setting missing configuration defaults without overwriting valid falsy values.",
+    "example": "It is like topping off a beverage glass only if it is completely empty or missing from the table.",
+    "code": "let userSettings = { volume: 0, theme: null };\n\nuserSettings.volume ??= 50;\nuserSettings.theme ??= 'dark';\n\nconsole.log(userSettings.volume);\nconsole.log(userSettings.theme);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-function-hoisting-and-how-does-it-differ-between-fun",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is function hoisting, and how does it differ between function declarations and function expressions?",
+    "answer": "Function declarations are fully hoisted to the top of their containing scope during the compilation phase, allowing them to be called before they appear in the source code. In contrast, function expressions assigned to variables only hoist the variable declaration, leaving the function assignment at its original position. Consequently, calling a function expression before its definition results in a TypeError if declared with var, or a ReferenceError if declared with let or const.",
+    "example": "Think of function declarations as pre-registering emergency contact numbers before a trip begins, whereas function expressions are like writing down a contact number only after arriving at your destination.",
+    "code": "console.log(declared());\ntry {\n  console.log(expressed());\n} catch (err) {\n  console.log('Error thrown');\n}\nfunction declared() {\n  return 'I am fully hoisted';\n}\nvar expressed = function() {\n  return 'I am not hoisted';\n};",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-variable-hoisting-work-with-the-var-keyword-and-why",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does variable hoisting work with the 'var' keyword, and why does it result in 'undefined' prior to assignment?",
+    "answer": "When the JavaScript engine creates an execution context, it scans for 'var' declarations and binds their names to memory, initializing them immediately with the value 'undefined'. The actual assignment statement remains at its original line in the code execution flow. Because the variable memory location exists and holds 'undefined' during this phase, accessing it prior to assignment does not throw an error.",
+    "example": "This is similar to reserving a table at a restaurant under your name; the table exists for you in advance, but remains empty until you actually sit down.",
+    "code": "console.log(item);\nvar item = 'Laptop';\nconsole.log(item);\nfunction checkScope() {\n  console.log(localItem);\n  var localItem = 'Phone';\n}\ncheckScope();",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-temporal-dead-zone-tdz-for-variables-declared-wi",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the Temporal Dead Zone (TDZ) for variables declared with 'let' and 'const'?",
+    "answer": "The Temporal Dead Zone refers to the time period between the start of a block scope execution and the line where a 'let' or 'const' variable is evaluated and initialized. Although these variables are hoisted in memory when the scope is entered, they remain uninitialized and inaccessible. Attempting to read or write to a variable while it is in the TDZ throws a ReferenceError.",
+    "example": "It is like placing an order for a custom product that exists on the manufacturer's manifest, but touching or using it before official delivery results in a safety violation.",
+    "code": "function demonstrateTDZ() {\n  // Scope starts; 'val' enters TDZ\n  try {\n    console.log(val);\n  } catch (e) {\n    console.log('Cannot access before initialization');\n  }\n  let val = 42; // TDZ ends for 'val'\n  console.log(val);\n}\ndemonstrateTDZ();",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-hoisting-apply-to-es6-class-declarations-and-class-",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does hoisting apply to ES6 class declarations and class expressions?",
+    "answer": "Class declarations and class expressions are hoisted to the top of their scope, but unlike var declarations or function declarations, they remain uninitialized inside a Temporal Dead Zone. Attempting to instantiate or extend a class before its declaration line executes will throw a ReferenceError. This enforced behavior prevents subtle bug patterns like instantiating derived classes before superclass definitions exist.",
+    "example": "It is like attempting to enter a newly constructed building before receiving official occupancy certification from inspectors.",
+    "code": "try {\n  const item = new Device();\n} catch (err) {\n  console.log('Class is in TDZ');\n}\nclass Device {\n  constructor() {\n    this.type = 'Generic';\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-block-scoped-function-declarations-behave-in-modern-j",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How do block-scoped function declarations behave in modern JavaScript strict mode?",
+    "answer": "In strict mode, function declarations inside a block are scoped strictly to that block and are hoisted only to the top of the block scope in which they reside. They are not visible outside the enclosing block, preventing function leakage into outer function or global scopes. Prior to ES6, block-level function declarations had inconsistent implementation across engines, which strict mode now standardizes.",
+    "example": "This is like renting a temporary storage unit inside a warehouse where items inside that unit are strictly contained and unavailable to the rest of the building.",
+    "code": "'use strict';\n{\n  function insideBlock() {\n    return 'Block scoped';\n  }\n  console.log(insideBlock());\n}\ntry {\n  insideBlock();\n} catch (e) {\n  console.log('Function not accessible outside block');\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-higher-order-function-in-javascript",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is a higher-order function in JavaScript?",
+    "answer": "A higher-order function is a function that either accepts one or more functions as arguments, returns a function as its result, or both. They leverage JavaScript's first-class function capabilities to create dynamic abstractions over actions rather than just data values. This pattern enables declarative paradigms like custom array transformations and middleware architectures.",
+    "example": "Think of a restaurant chef who receives a custom recipe routine as an instruction parameter and executes it to prepare tailored meals.",
+    "code": "function createMultiplier(factor) {\n  return function (number) {\n    return number * factor;\n  };\n}\nconst double = createMultiplier(2);\nconsole.log(double(5));",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-function-currying-and-how-is-it-implemented",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is function currying and how is it implemented?",
+    "answer": "Currying is the technique of translating a function that takes multiple arguments into a sequence of functions that each take a single argument. It relies on closures to retain access to previously supplied arguments until all parameters are satisfied. Once all required arguments are collected, the final function evaluates and returns the actual result.",
+    "example": "Ordering a custom food item step-by-step where you select the base first, then the protein, and finally the sauce before the meal is prepared.",
+    "code": "const curryAdd = a => b => c => a + b + c;\nconst addFive = curryAdd(5);\nconst addFiveAndTen = addFive(10);\nconst result = addFiveAndTen(2);\nconsole.log(result);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-function-composition-differ-from-piping",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does function composition differ from piping?",
+    "answer": "Both function composition and piping chain multiple functions together where the output of one function becomes the input of the next. Function composition executes functions from right to left, matching standard mathematical evaluation syntax. Piping executes functions from left to right, matching natural top-to-bottom reading flow.",
+    "example": "Composition is like getting dressed from the inside out, while piping is like an assembly line where an item moves forward step by step.",
+    "code": "const compose = (f, g) => x => f(g(x));\nconst pipe = (f, g) => x => g(f(x));\nconst add1 = x => x + 1;\nconst double = x => x * 2;\nconsole.log(compose(double, add1)(3));\nconsole.log(pipe(double, add1)(3));",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-partial-application-and-how-does-it-differ-from-curr",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is partial application, and how does it differ from currying?",
+    "answer": "Partial application fixes a specific number of arguments to a function, returning a new function of lower arity that accepts the rest of the parameters. Currying specifically converts a multi-argument function into a chain of unary functions expecting one argument at a time. While currying always processes arguments strictly one by one, partial application can accept multiple arguments at once in any batch size.",
+    "example": "Setting up a camera preset with ISO and shutter speed locked in advance so you only need to trigger the shutter button later.",
+    "code": "function partial(fn, ...presetArgs) {\n  return function (...laterArgs) {\n    return fn(...presetArgs, ...laterArgs);\n  };\n}\nconst multiplyThree = (a, b, c) => a * b * c;\nconst doubleAndMultiply = partial(multiplyThree, 2);\nconsole.log(doubleAndMultiply(3, 4));",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-function-arity-impact-currying-and-auto-currying-ut",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does function arity impact currying and auto-currying utilities?",
+    "answer": "Function arity refers to the number of formal parameters defined in a function signature, accessible via its length property. Auto-currying utilities inspect fn.length to decide whether to execute the function or return another curried wrapper for further arguments. Functions that use rest parameters or default values alter fn.length, which can disrupt auto-currying logic if not carefully handled.",
+    "example": "An elevator equipped with a weight sensor that waits until exactly four passengers enter before automatically closing its doors.",
+    "code": "function curry(fn) {\n  return function curried(...args) {\n    if (args.length >= fn.length) {\n      return fn.apply(this, args);\n    }\n    return (...nextArgs) => curried(...args, ...nextArgs);\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-symbol-in-javascript-and-what-makes-it-unique",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is a Symbol in JavaScript and what makes it unique?",
+    "answer": "A Symbol is a primitive data type introduced in ES6 that guarantees a completely unique identifier. Even if two Symbols are created with identical description strings, they are distinct and never equal to each other. They are primarily used as property keys on objects to prevent property naming collisions.",
+    "example": "Adding internal metadata properties to user objects in a library without risk of overriding consumer properties.",
+    "code": "const id1 = Symbol(\"id\");\nconst id2 = Symbol(\"id\");\nconst user = {\n  [id1]: 101,\n  [id2]: 202\n};\nconsole.log(id1 === id2);\nconsole.log(user[id1]);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-iterable-protocol-in-javascript-and-how-is-symbo",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the Iterable protocol in JavaScript and how is Symbol.iterator used?",
+    "answer": "The Iterable protocol defines a standard way for JavaScript objects to specify their iteration behavior for constructs like for...of loops. An object is considered iterable if it implements a method whose key is Symbol.iterator. This method must return an iterator object containing a next() method that yields value and done properties.",
+    "example": "Customizing a paginated API response collection object so developers can loop over items using for...of syntax.",
+    "code": "const customList = {\n  items: [\"a\", \"b\"],\n  [Symbol.iterator]() {\n    let index = 0;\n    return {\n      next: () => ({\n        value: this.items[index],\n        done: index++ >= this.items.length\n      })\n    };\n  }\n};",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-a-generator-function-differ-from-a-regular-function",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does a generator function differ from a regular function in JavaScript?",
+    "answer": "A generator function is declared with function* and can pause its execution using the yield keyword. Unlike standard functions that run to completion, generators return a Generator object that controls step-by-step execution through its next() method. This enables generators to lazily compute values while maintaining local state between executions.",
+    "example": "Generating continuous unique sequential ID numbers on demand without allocating a huge array in memory.",
+    "code": "function* idGenerator() {\n  let id = 1;\n  while (true) {\n    yield id++;\n  }\n}\nconst gen = idGenerator();\nconsole.log(gen.next().value);\nconsole.log(gen.next().value);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-symbol-for-and-symbol-keyfor-in-the-g",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the purpose of Symbol.for() and Symbol.keyFor() in the global Symbol registry?",
+    "answer": "Symbol.for(key) searches the runtime global Symbol registry for an existing Symbol under the given string key and creates one if missing. This allows Symbols to be shared across distinct modules, files, or iframe realms. Symbol.keyFor(sym) performs the reverse lookup, returning the string key associated with a globally registered Symbol.",
+    "example": "Sharing a single application-wide state management key across multiple micro-frontend modules.",
+    "code": "const globalSym1 = Symbol.for(\"app.state\");\nconst globalSym2 = Symbol.for(\"app.state\");\nconsole.log(globalSym1 === globalSym2);\nconst keyName = Symbol.keyFor(globalSym1);\nconsole.log(keyName);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-yield-work-inside-a-generator-function",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does yield* work inside a generator function?",
+    "answer": "The yield* operator delegates execution from the current generator to another iterable object or child generator function. It sequentially iterates through the target and yields each value directly to the outer caller. Once the delegated iterator is exhausted, execution resumes in the parent generator.",
+    "example": "Recursively traversing and streaming node values from a complex nested file tree structure.",
+    "code": "function* generateNumbers() {\n  yield 1;\n  yield 2;\n}\nfunction* generateAll() {\n  yield* generateNumbers();\n  yield 3;\n}\nconst gen = generateAll();",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-debounce-function-in-javascript-and-how-does-it-wo",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is a debounce function in JavaScript and how does it work?",
+    "answer": "A debounce function limits the rate at which a function is executed by ensuring that it only runs after a specified delay has passed since its last invocation. If the debounced function is called again before the timer expires, the previous timer is canceled and reset. This prevents rapid, repetitive function calls during continuous events like typing or window resizing.",
+    "example": "A real-life analogy is an elevator door that waits for 5 seconds after the last person steps inside before closing.",
+    "code": "function debounce(fn, delay) {\n  let timer;\n  return function(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => {\n      fn.apply(this, args);\n    }, delay);\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-javascript-polyfill-and-why-is-it-useful-when-writ",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is a JavaScript polyfill, and why is it useful when writing modern web applications?",
+    "answer": "A polyfill is a piece of code used to provide modern web functionality to older browser environments that lack native support for that feature. It works by checking if a standard method or API exists globally and defining a fallback implementation if it is missing. This allows developers to write code using modern APIs while maintaining compatibility across older runtimes.",
+    "example": "Implementing a polyfill is like using a travel adapter plug so modern electronics can work in older wall outlets.",
+    "code": "if (!Array.prototype.includes) {\n  Array.prototype.includes = function(searchElement, fromIndex) {\n    const O = Object(this);\n    const len = O.length >>> 0;\n    if (len === 0) return false;\n    let k = fromIndex || 0;\n    while (k < len) {\n      if (O[k] === searchElement) return true;\n      k++;\n    }\n    return false;\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-would-you-implement-a-basic-polyfill-for-array-prototype",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How would you implement a basic polyfill for Array.prototype.map?",
+    "answer": "A custom polyfill for Array.prototype.map iterates over the target array and applies a callback function to each element. It creates and returns a new array containing the transformed values while skipping unassigned indices in sparse arrays. It must also validate that the provided callback is a function and handle optional execution context arguments.",
+    "example": "It functions like an automated factory line where each raw item is transformed according to standard instructions and placed into a new box.",
+    "code": "if (!Array.prototype.customMap) {\n  Array.prototype.customMap = function(callback, thisArg) {\n    if (typeof callback !== 'function') {\n      throw new TypeError(callback + ' is not a function');\n    }\n    const res = [];\n    for (let i = 0; i < this.length; i++) {\n      if (i in this) {\n        res[i] = callback.call(thisArg, this[i], i, this);\n      }\n    }\n    return res;\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-handling-this-context-and-argument-forwarding-work-",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does handling 'this' context and argument forwarding work inside custom polyfills and wrapper utilities?",
+    "answer": "Wrapper utilities and polyfills must capture and forward the caller's execution context and arguments to the underlying target function. Using standard arrow functions or saving reference variables allows the wrapper to invoke the target function via Function.prototype.apply or Function.prototype.call. Neglecting proper context binding can cause method invocations to lose object references or fail in event handlers.",
+    "example": "A secretarial relay service must accurately pass along all spoken messages while maintaining the identity of the calling sender.",
+    "code": "function bindPolyfill(fn, context, ...boundArgs) {\n  return function(...args) {\n    return fn.apply(context, [...boundArgs, ...args]);\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-the-reflect-api-when-working-with-jav",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "What is the purpose of the Reflect API when working with JavaScript Proxy traps?",
+    "answer": "Reflect provides standardized static methods that correspond directly to Proxy trap handlers, ensuring default object operations can be invoked reliably. Using Reflect inside Proxy traps prevents subtle bugs with prototype lookup and dynamic context binding. It guarantees that operations like property access or assignment strictly adhere to standard language semantics when forwarding operations to target objects.",
+    "example": "Real-world state management frameworks use Reflect inside proxy traps to maintain proper prototype lookup and target binding.",
+    "code": "const target = { _name: 'Alice', get name() { return this._name; } };\nconst handler = {\n  get(target, prop, receiver) {\n    return Reflect.get(target, prop, receiver);\n  }\n};\nconst proxy = new Proxy(target, handler);\nconsole.log(proxy.name);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-weakref-and-what-is-the-primary-use-case-for-final",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "What is a WeakRef and what is the primary use case for FinalizationRegistry in memory management?",
+    "answer": "A WeakRef allows holding a reference to an object without preventing that object from being reclaimed by the garbage collector. FinalizationRegistry provides a cleanup callback mechanism that fires after a registered target object has been garbage collected. Together, they allow building caches or managing external memory handles without forcing target objects to stay in memory permanently.",
+    "example": "Image-heavy web apps use WeakRef caches to store rendered canvas textures while allowing the GC to reclaim memory under high pressure.",
+    "code": "const cache = new Map();\nfunction getCachedBuffer(key, buffer) {\n  let ref = cache.get(key);\n  if (ref && ref.deref()) return ref.deref();\n  cache.set(key, new WeakRef(buffer));\n  return buffer;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-the-receiver-argument-critical-in-proxy-get-and-set-t",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "Why is the receiver argument critical in Proxy get and set traps?",
+    "answer": "The receiver argument represents either the proxy itself or an object inheriting from the proxy during prototype lookup. Passing receiver to Reflect.get(target, prop, receiver) ensures getter functions defined on target execute with this bound to the proxy rather than the underlying target object. Omitting receiver causes inherited getter operations to operate directly on the target instead of the wrapper object.",
+    "example": "Inheritance hierarchies using reactive proxies rely on receiver to ensure derived classes access proxied getters with the proper child instance context.",
+    "code": "const parent = new Proxy({ _id: 10 }, {\n  get(target, prop, receiver) {\n    return Reflect.get(target, prop, receiver);\n  }\n});\nconst child = Object.create(parent);\nchild._id = 20;",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-proxy-revocation-proxy-revocable-work-and-when-shou",
+    "topic": "javascript",
+    "level": "Senior",
+    "question": "How does Proxy revocation (Proxy.revocable) work and when should it be used?",
+    "answer": "Proxy.revocable returns an object containing a proxy instance along with a revoke function. Calling revoke permanently disconnects the proxy from its target object, causing any subsequent operation on the proxy to throw a TypeError. This pattern is essential for security sandboxes or resource access control where temporary permission to access an object must be revoked later.",
+    "example": "Plugin architectures use revocable proxies to grant untrusted modules temporary access to host APIs, revoking access when plugins unmount.",
+    "code": "const apiTarget = { data: 'sensitive' };\nconst { proxy, revoke } = Proxy.revocable(apiTarget, {});\nconsole.log(proxy.data);\nrevoke();",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-jsx-and-how-does-it-relate-to-standard-javascript",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is JSX, and how does it relate to standard JavaScript?",
+    "answer": "JSX is a syntax extension for JavaScript that allows developers to write HTML-like markup directly inside JavaScript files. Under the hood, transpilers like Babel convert JSX elements into standard JavaScript function calls such as React.createElement. This allows React to programmatically build and maintain the UI element tree.",
+    "example": "Writing JSX is like using a blueprint template to describe a building instead of manually placing every brick with imperative instructions.",
+    "code": "const element = <h1 className=\"title\">Hello World</h1>;\nconst equivalent = React.createElement('h1', { className: 'title' }, 'Hello World');",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-virtual-dom-and-how-does-react-use-it-to-render-",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is the Virtual DOM and how does React use it to render UI?",
+    "answer": "The Virtual DOM is a lightweight in-memory representation of the real browser DOM elements. When a component's state changes, React creates a new Virtual DOM tree and compares it with the previous one through reconciliation. Only the actual changed parts are then efficiently updated in the real browser DOM.",
+    "example": "It is like editing a digital document draft before printing the final revised hard copy.",
+    "code": "function Greeting({ name }) {\n  return <div>Hello, {name}!</div>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-must-jsx-elements-return-a-single-parent-element-or-frag",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "Why must JSX elements return a single parent element or fragment?",
+    "answer": "JSX expressions transpiled by compilers convert into single JavaScript function calls such as React.createElement. Because a JavaScript function cannot return multiple values simultaneously, all JSX elements must be wrapped in a single parent container. Developers can use React Fragments to group elements without adding extra nodes to the actual DOM.",
+    "example": "It is like packing multiple items into a single cardboard box so they can be delivered under one tracking label.",
+    "code": "function Navigation() {\n  return (\n    <>\n      <a href=\"/home\">Home</a>\n      <a href=\"/about\">About</a>\n    </>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-react-s-diffing-algorithm-work-during-reconciliatio",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How does React's diffing algorithm work during reconciliation?",
+    "answer": "React's diffing algorithm compares the new Virtual DOM tree with the previous Virtual DOM tree to spot structural and attribute changes. If two root elements have different component types, React tears down the old tree and builds a new one from scratch. If elements share the same type, React updates only the changed DOM attributes.",
+    "example": "It is like comparing two photos of a room to spot which item moved, rather than redecorating the entire room.",
+    "code": "const oldTree = <div className=\"box\"><p>Text</p></div>;\nconst newTree = <div className=\"box active\"><p>Text</p></div>;",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-do-attributes-in-jsx-use-camelcase-instead-of-standard-h",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "Why do attributes in JSX use camelCase instead of standard HTML attribute names?",
+    "answer": "Because JSX is a syntax extension for JavaScript, JSX attribute names map directly to DOM property keys on JavaScript objects. Standard HTML keywords like class and for are reserved words in JavaScript, so React uses className and htmlFor instead. CamelCase naming ensures syntactic validity and consistent property binding.",
+    "example": "It is like adhering to camelCase variable naming conventions in code to avoid syntax errors with reserved language keywords.",
+    "code": "function FormLabel() {\n  return (\n    <label htmlFor=\"user-email\" className=\"form-label\">\n      Email Address\n    </label>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-react-synthetic-events-differ-from-standard-dom-nativ",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How do React synthetic events differ from standard DOM native events?",
+    "answer": "React wraps native browser events in a cross-browser wrapper called SyntheticEvent to ensure consistent behavior across different web browsers. Synthetic events have the same interface as native events, including methods like preventDefault() and stopPropagation(). React handles event delegation at the root element level rather than attaching listeners to individual DOM nodes.",
+    "example": "Like a universal power adapter that allows any plug type to work smoothly in any country's electrical outlet.",
+    "code": "function Button() {\n  function handleClick(e) {\n    e.preventDefault();\n    console.log(e.target);\n  }\n  return <button onClick={handleClick}>Click me</button>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-a-child-component-update-state-that-belongs-to-its-p",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How can a child component update state that belongs to its parent component?",
+    "answer": "A child component updates parent state by executing a callback function passed to it as a prop from the parent. The parent component defines the state and the state updater function, then passes a handler function down to the child. When an event occurs in the child, it calls that handler function, passing any required data back up.",
+    "example": "A TV remote control sending a signal to change the channel on the main television set.",
+    "code": "function CustomButton({ onClick }) {\n  return <button onClick={() => onClick('Clicked!')}>Action</button>;\n}\n\nfunction Parent() {\n  const handleAction = (msg) => console.log(msg);\n  return <CustomButton onClick={handleAction} />;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-identify-the-closest-common-ancestor-when-decidin",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How do you identify the closest common ancestor when deciding where to lift state?",
+    "answer": "To identify the closest common ancestor, trace up the component tree from all components that need the state until you find their immediate shared parent. Placing state higher than necessary causes unnecessary re-renders in unrelated components, while placing it lower keeps shared components out of sync. Lifting state to the exact closest parent preserves optimal scope and predictable data flow.",
+    "example": "If two siblings in different bedrooms want to share a play console, placing it in their shared hallway makes it equally accessible without putting it in their parents' bedroom.",
+    "code": "function FamilyTree() {\n  const [count, setCount] = useState(0);\n  return (\n    <div>\n      <ChildA count={count} />\n      <ChildB increment={() => setCount(c => c + 1)} />\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-pass-inline-parameters-to-an-event-handler-in-rea",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How do you pass inline parameters to an event handler in React without invoking it immediately during render?",
+    "answer": "To pass inline parameters to an event handler without triggering execution on render, wrap the handler function inside an arrow function. Passing onClick={handleClick(id)} calls the function during render, whereas onClick={() => handleClick(id)} passes an inline callback that only executes when the event triggers. Alternatively, you can pass data back directly from inside the child component's event handler.",
+    "example": "Giving someone a voucher code to use when they make a purchase later, instead of redeeming the item right at the moment you print the voucher.",
+    "code": "function ItemList({ items, onDelete }) {\n  return (\n    <ul>\n      {items.map(item => (\n        <li key={item.id}>\n          <button onClick={() => onDelete(item.id)}>Delete</button>\n        </li>\n      ))}\n    </ul>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-are-css-modules-and-how-do-they-prevent-class-name-coll",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What are CSS Modules and how do they prevent class name collisions in React?",
+    "answer": "CSS Modules automatically scope CSS class names locally to the component by generating unique class names at compile time. This prevents global scope pollution and accidental styling overrides across different parts of an application. Developers import the CSS module file as a JavaScript object and reference styles via property names.",
+    "example": "CSS Modules are like private rooms in a hotel, where two rooms can both be labeled '101' without guests entering the wrong room because each has a unique building prefix.",
+    "code": "import styles from './Button.module.css';\n\nexport function Button({ label }) {\n  return (\n    <button className={styles.primaryButton}>\n      {label}\n    </button>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-tailwind-css-and-how-does-utility-first-css-work-in-",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is Tailwind CSS and how does utility-first CSS work in React components?",
+    "answer": "Tailwind CSS is a utility-first CSS framework that provides low-level utility classes directly in JSX markup to build custom designs. Instead of writing separate CSS files, developers compose styles using pre-defined class names like flex, pt-4, or text-center. This speeds up UI development and eliminates the overhead of constantly naming custom CSS classes.",
+    "example": "Tailwind CSS is like using standardized Lego bricks of specific shapes and colors rather than molding each custom plastic block from scratch.",
+    "code": "export function AlertBox({ message }) {\n  return (\n    <div className=\"p-4 bg-red-100 border border-red-400 text-red-700 rounded\">\n      <span>{message}</span>\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-styled-components-and-how-does-component-level-css-i",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What is styled-components and how does component-level CSS-in-JS work in React?",
+    "answer": "styled-components is a CSS-in-JS library that uses tagged template literals to write actual CSS code directly inside JavaScript files. It automatically creates unique HTML wrapper components that attach dynamic or static styles based on React props. This keeps component structure and visual styling bound closely together in a single file.",
+    "example": "styled-components is like buying a custom-tailored suit where the fabric design and garment structure are created together specifically for one person.",
+    "code": "import styled from 'styled-components';\n\nconst StyledButton = styled.button`\n  background-color: ${props => (props.primary ? 'blue' : 'gray')};\n  color: white;\n  padding: 8px 16px;\n  border-radius: 4px;\n`;\n\nexport function ActionBtn({ isPrimary }) {\n  return <StyledButton primary={isPrimary}>Click Me</StyledButton>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-dynamic-styles-work-in-styled-components-using-react-",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "How do dynamic styles work in styled-components using React props?",
+    "answer": "styled-components allows developers to pass React props directly into styled components and consume them inside template literals using JavaScript expressions. The dynamic values evaluate at render time, allowing elements to smoothly update styles like colors, opacity, or visibility based on application state. This eliminates the need for manually toggling multiple CSS class names.",
+    "example": "Dynamic styling with props is like a chameleon changing its skin color dynamically based on its current environment.",
+    "code": "import styled from 'styled-components';\n\nconst StatusBadge = styled.span`\n  background-color: ${props => (props.active ? 'green' : 'red')};\n  color: white;\n  padding: 4px 8px;\n`;\n\nexport function Badge({ isActive }) {\n  return <StatusBadge active={isActive}>{isActive ? 'Active' : 'Inactive'}</StatusBadge>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-are-the-key-differences-between-tailwind-css-and-css-mo",
+    "topic": "react",
+    "level": "Beginner",
+    "question": "What are the key differences between Tailwind CSS and CSS Modules when styling React applications?",
+    "answer": "Tailwind CSS uses predefined utility class names directly within JSX markup, whereas CSS Modules use standard CSS syntax inside dedicated module files. Tailwind eliminates class naming decisions and reduces bundle size via CSS purging, while CSS Modules keep CSS rules separated from component logic and preserve traditional CSS syntax. Choosing between them depends on whether a team prefers utility-driven inline styling or scoped CSS stylesheets.",
+    "example": "Tailwind is like choosing pre-packaged meal kits for fast cooking, while CSS Modules are like following traditional recipes with raw ingredients organized in separate kitchen containers.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-useref-and-how-does-mutating-current-differ-from-upd",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is useRef and how does mutating .current differ from updating state with useState?",
+    "answer": "useRef returns a mutable ref object whose .current property persists across component renders without triggering a re-render when changed. Updating state with useState notifies React to re-render the component to reflect new visual data. Therefore, useRef is ideal for storing imperative DOM nodes or persistent values that do not affect layout output.",
+    "example": "Think of keeping a timer instance ID in a stopwatch application where updating the background timer reference shouldn't repaint the stopwatch digits.",
+    "code": "function Timer() {\n  const timerRef = React.useRef(null);\n  const startTimer = () => {\n    timerRef.current = setInterval(() => console.log('Tick'), 1000);\n  };\n  return <button onClick={startTimer}>Start</button>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-key-difference-between-usememo-and-usecallback-i",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the key difference between useMemo and useCallback in React?",
+    "answer": "useMemo executes a calculation function and caches its returned value between renders until dependencies change. useCallback caches the function instance itself across renders to preserve referential equality for child props. Internally, useCallback(fn, deps) functions as syntactic shorthand for useMemo(() => fn, deps).",
+    "example": "useMemo is like remembering the calculated total bill of a grocery cart, while useCallback is like keeping the exact same physical discount card to present to the cashier.",
+    "code": "function MathParent({ items, onClick }) {\n  const total = React.useMemo(() => items.reduce((a, b) => a + b, 0), [items]);\n  const handleClick = React.useCallback(() => onClick(total), [onClick, total]);\n  return <button onClick={handleClick}>Total: {total}</button>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-should-you-choose-usereducer-over-usestate-for-componen",
+    "topic": "react",
+    "level": "Mid",
+    "question": "When should you choose useReducer over useState for component state management?",
+    "answer": "useReducer is preferred when managing complex state structures containing multiple interdependent values, or when future state depends strongly on prior state. It centralizes transition logic inside a pure reducer function, making updates predictable and straightforward to unit test. Additionally, passing dispatch down through props avoids re-creating callback functions for nested updates.",
+    "example": "Managing a multi-step checkout form where coupon codes, shipping choices, and payment steps continuously update shared state validation rules.",
+    "code": "function reducer(state, action) {\n  switch (action.type) {\n    case 'increment': return { count: state.count + 1 };\n    case 'reset': return { count: 0 };\n    default: return state;\n  }\n}\nfunction Counter() {\n  const [state, dispatch] = React.useReducer(reducer, { count: 0 });\n  return <button onClick={() => dispatch({ type: 'increment' })}>{state.count}</button>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-useref-enable-tracking-previous-props-or-state-valu",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does useRef enable tracking previous props or state values in functional components?",
+    "answer": "Because mutating a ref does not cause a re-render, a ref can hold values across render cycles. By assigning current props or state to ref.current inside a useEffect hook, the ref retains the previous render's value during the execution of the main render body. This pattern allows inspecting prior state snapshots without triggering extra render loops.",
+    "example": "Comparing your current bank balance to yesterday's balance to render an upward or downward indicator arrow.",
+    "code": "function usePrevious(value) {\n  const ref = React.useRef();\n  React.useEffect(() => {\n    ref.current = value;\n  }, [value]);\n  return ref.current;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-can-passing-an-unmemoized-inline-function-to-a-react-mem",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why can passing an unmemoized inline function to a React.memo child component break memoization?",
+    "answer": "React.memo compares current and incoming props using shallow equality before deciding to skip re-rendering. If an unmemoized function is declared in the parent scope, a new function instance is created on every parent render. Shallow comparison detects a changed reference for that function prop, forcing the React.memo child to re-render regardless.",
+    "example": "Signing a fresh copy of the exact same agreement contract every morning, making the receiver process it as a new contract each day.",
+    "code": "const Child = React.memo(({ onItemSelect }) => <button onClick={onItemSelect}>Select</button>);\nfunction Parent({ id }) {\n  const handleSelect = React.useCallback(() => console.log(id), [id]);\n  return <Child onItemSelect={handleSelect} />;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-occurs-during-reconciliation-when-a-component-changes-i",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What occurs during reconciliation when a component changes its element type between renders?",
+    "answer": "When an element type changes at a specific node in the tree, React tears down the entire subtree. React destroys the old component instance, unmounts its DOM nodes, discards its internal state, and mounts a brand new tree. It does not attempt to diff children across different element types because structural identity is lost.",
+    "example": "Replacing a building's entire structural blueprint instead of trying to remodel existing walls when switching structural materials.",
+    "code": "function DynamicContainer({ isSection, children }) {\n  if (isSection) {\n    return <section>{children}</section>;\n  }\n  return <div>{children}</div>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-react-separate-the-render-phase-from-the-commit-pha",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does React separate the Render Phase from the Commit Phase during reconciliation?",
+    "answer": "In the Render Phase, React evaluates component render functions to produce a new virtual DOM tree and calculate diffs asynchronously without making DOM changes. In the Commit Phase, React synchronously applies those calculated changes to the browser DOM and runs layout or passive effects. This separation allows React to pause, prioritize, or discard Render Phase work without leaving the real DOM in an inconsistent state.",
+    "example": "An architect drafting and revising blueprint sketches on paper before construction workers build the changes on site.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-can-defining-a-component-inside-another-component-s-rend",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why can defining a component inside another component's render function break reconciliation?",
+    "answer": "Defining a component inside another component creates a new component function reference on every single render. Because React relies on referential equality of component types to preserve trees, it perceives the child as a completely new component type each time. This forces React to unmount and remount the child DOM nodes and reset its local state on every render.",
+    "example": "Rebuilding a factory's entire assembly line setup every morning instead of keeping the permanent structure in place.",
+    "code": "function Parent() {\n  const Child = () => <div>Nested Child</div>;\n  return <Child />;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-react-fiber-enable-dynamic-prioritization-of-work-d",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does React Fiber enable dynamic prioritization of work during reconciliation?",
+    "answer": "Fiber breaks down reconciliation into discrete units of work corresponding to individual fibers. React can yield execution back to the browser event loop between work units to process high-priority inputs like user clicks or typing. Lower-priority updates can be paused, resumed, or discarded dynamically before committing changes to the real DOM.",
+    "example": "A chef pausing non-urgent prep work to immediately hand an urgent dish order to a waiter.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-difference-between-a-controlled-componen",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the primary difference between a controlled component and an uncontrolled component in React?",
+    "answer": "A controlled component has its form data handled entirely by React state, making React the single source of truth for the input value. In contrast, an uncontrolled component lets the underlying browser DOM store and manage the input value, which is queried using a React ref when needed. Controlled components re-render on every state update, while uncontrolled components operate without triggering re-renders during typing.",
+    "example": "A controlled component is like a smart thermostat where every temperature adjustment updates a digital central controller, whereas an uncontrolled component is like a mechanical dial that holds its setting locally until someone manually reads it.",
+    "code": "function Form() {\n  const [val, setVal] = useState('');\n  const ref = useRef(null);\n  return (\n    <form>\n      <input value={val} onChange={(e) => setVal(e.target.value)} />\n      <input ref={ref} defaultValue=\"default\" />\n    </form>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-defaultvalue-and-value-props-differ-when-working-with",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How do defaultValue and value props differ when working with form inputs in React?",
+    "answer": "The value prop locks the input to React state, making it controlled and requiring an onChange handler to update as the user types. The defaultValue prop sets only the initial value of an uncontrolled input upon mounting, allowing the DOM to manage subsequent user edits independently. Passing value without an onChange handler or readOnly prop makes the input immutable and raises a React dev warning.",
+    "example": "Using defaultValue is like handing someone a form pre-filled with pencil text that they can freely edit, whereas using value is like displaying text on an electronic screen that updates only when an underlying system command changes it.",
+    "code": "function InputComparison() {\n  const [text, setText] = useState('Controlled');\n  return (\n    <>\n      <input value={text} onChange={e => setText(e.target.value)} />\n      <input defaultValue=\"Uncontrolled\" />\n    </>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-should-you-prefer-uncontrolled-components-over-controll",
+    "topic": "react",
+    "level": "Mid",
+    "question": "When should you prefer uncontrolled components over controlled components in React?",
+    "answer": "Uncontrolled components are ideal for simple forms where data is only extracted on submission, avoiding unnecessary state re-renders on large forms. They are mandatory for file inputs (<input type=\"file\" />) because file selections are read-only in the DOM API. Additionally, uncontrolled components simplify integration with non-React legacy scripts or third-party DOM plugins.",
+    "example": "Choosing an uncontrolled component for a long survey is like collecting physical paper ballots that are counted once at the end, rather than tallying votes live after every single stroke of a pen.",
+    "code": "function FileUploader() {\n  const fileInputRef = useRef(null);\n  const handleSubmit = (e) => {\n    e.preventDefault();\n    const selectedFile = fileInputRef.current.files[0];\n  };\n  return <input type=\"file\" ref={fileInputRef} />;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-causes-the-a-component-is-changing-an-uncontrolled-inpu",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What causes the 'A component is changing an uncontrolled input to be controlled' warning in React?",
+    "answer": "This warning occurs when an input's state value is initialized to undefined or null, causing React to render it initially as an uncontrolled component. When state later updates to a defined string value, React attempts to switch the input to a controlled component. To prevent this issue, controlled inputs should always be initialized with a defined value like an empty string.",
+    "example": "This warning is like starting to write on an unmonitored blank paper and then suddenly declaring that every future character must be validated through a central office.",
+    "code": "function DynamicInput() {\n  const [val, setVal] = useState('');\n  return (\n    <input\n      value={val}\n      onChange={(e) => setVal(e.target.value)}\n    />\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-you-convert-an-uncontrolled-form-input-into-a-contro",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How can you convert an uncontrolled form input into a controlled form input dynamically using React hooks?",
+    "answer": "You can transform an uncontrolled input into a controlled one by binding its value prop to a useState variable initialized to a defined fallback value. By adding an onChange handler that sets state on every user input, user edits drive continuous component updates. Alternatively, reusable wrappers can conditionally accept external controlled values while falling back to internal state.",
+    "example": "Converting an input dynamically is like upgrading a standalone manual mechanical desk clock into a synchronized smart clock connected to a central time server.",
+    "code": "function HybridInput({ externalValue, onChange }) {\n  const [internal, setInternal] = useState('');\n  const isControlled = externalValue !== undefined;\n  const val = isControlled ? externalValue : internal;\n  const handleChange = (e) => {\n    if (!isControlled) setInternal(e.target.value);\n    if (onChange) onChange(e);\n  };\n  return <input value={val} onChange={handleChange} />;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-lifecycle-methods-make-a-react-component-an-error-bound",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What lifecycle methods make a React component an Error Boundary and what are their distinct roles?",
+    "answer": "A class component becomes an Error Boundary by defining static getDerivedStateFromError, componentDidCatch, or both. getDerivedStateFromError updates state during the render phase to render a fallback UI, while componentDidCatch executes side effects like logging errors in the commit phase. Together, they prevent a crash in one part of the UI from breaking the entire application.",
+    "example": "Think of an Error Boundary like a safety net in a circus performance that catches falling performers without stopping the whole show.",
+    "code": "class ErrorBoundary extends React.Component {\n  state = { hasError: false };\n  static getDerivedStateFromError(error) {\n    return { hasError: true };\n  }\n  componentDidCatch(error, info) {\n    logErrorToService(error, info);\n  }\n  render() {\n    return this.state.hasError ? <h1>Something went wrong.</h1> : this.props.children;\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-do-react-error-boundaries-fail-to-catch-errors-inside-ev",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why do React Error Boundaries fail to catch errors inside event handlers and asynchronous calls?",
+    "answer": "Error Boundaries only catch errors thrown during React's render phase, lifecycle methods, and constructors within the tree below them. Event handlers and asynchronous callbacks run outside of the React rendering pipeline after the render phase completes. To catch errors in event handlers, developers must use standard try/catch blocks instead.",
+    "example": "It is similar to a building's fire sprinkler system which responds to fires inside the building structure, but cannot put out a fire in a car driving past outside.",
+    "code": "function Profile() {\n  const handleClick = async () => {\n    try {\n      await saveData();\n    } catch (err) {\n      setError(err.message);\n    }\n  };\n  return <button onClick={handleClick}>Save</button>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-react-suspense-interact-with-thrown-promises-during",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does React Suspense interact with thrown Promises during render?",
+    "answer": "When a component inside a Suspense boundary needs data that is not yet ready, it throws a Promise. React catches this thrown Promise, suspends rendering that component branch, and displays the fallback UI of the nearest parent Suspense boundary. Once the Promise resolves, React re-attempts to render the component tree with the resolved data.",
+    "example": "This is like a restaurant hostess seating you with a pager that buzzes when your table is ready while you wait in the lounge.",
+    "code": "function DataView({ resource }) {\n  const data = resource.read();\n  return <div>{data.title}</div>;\n}\n\nfunction App() {\n  return (\n    <React.Suspense fallback={<p>Loading...</p>}>\n      <DataView resource={myResource} />\n    </React.Suspense>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-react-suspense-and-error-boundaries-combine-to-handle",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How do React Suspense and Error Boundaries combine to handle dynamic async state?",
+    "answer": "Combining Error Boundaries with Suspense creates a robust architecture for asynchronous components, handling both pending loading and failure states declaratively. Suspense handles the pending state while the Promise is active, while the Error Boundary catches any rejected Promises or unexpected render errors. This cleanly separates main UI rendering logic from loading and failure fallbacks.",
+    "example": "It acts like a dual dashboard in an airplane, where one gauge displays refuel status while an alarm alerts the pilot if the fuel line fails.",
+    "code": "function AsyncPage() {\n  return (\n    <ErrorBoundary fallback={<ErrorDisplay />}>\n      <Suspense fallback={<SkeletonLoader />}>\n        <LazyFeature />\n      </Suspense>\n    </ErrorBoundary>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-an-error-boundary-implement-a-reset-pattern-to-allow",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How can an Error Boundary implement a reset pattern to allow user recovery?",
+    "answer": "An Error Boundary can provide a reset callback function to its fallback UI to restore normal rendering state. When the reset callback is invoked, the Error Boundary resets its error state back to null or false. This gives users a mechanism to retry rendering failed components without forcing a full web page refresh.",
+    "example": "This is like clicking a 'Try Again' button on a crashed mobile app module instead of restarting the entire phone.",
+    "code": "class ResettableBoundary extends React.Component {\n  state = { error: null };\n  static getDerivedStateFromError(error) { return { error }; }\n  reset = () => this.setState({ error: null });\n  render() {\n    if (this.state.error) {\n      return <button onClick={this.reset}>Retry</button>;\n    }\n    return this.props.children;\n  }\n}",
+    "origin": "gemini"
   }
 ]
