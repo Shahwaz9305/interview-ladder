@@ -27,7 +27,13 @@ export default async function CodePage({ params, searchParams }) {
 
       <div className="space-y-4">
         {items.map((c) => (
-          <article key={c.id} className="card fade-up p-5">
+          <article
+            key={c.id}
+            id={`q-${c.id}`}
+            data-qkey={`code:${c.id}`}
+            data-qtitle={c.title}
+            className="card fade-up p-5"
+          >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <h3 className="min-w-0 text-lg font-semibold">{c.title}</h3>
               <Badges item={c} />

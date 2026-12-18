@@ -2,8 +2,9 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { SKILLS, guessLevel } from '@/lib/skills'
+import { TOPIC_LABEL } from '@/lib/topicLabels'
 
-const TOPIC_LABEL = { javascript: 'JavaScript', react: 'React', node: 'Node & MongoDB', dsa: 'DSA', design: 'System design' }
+
 const link = 'rounded-full border border-[color:var(--line)] px-3 py-1 text-xs transition hover:border-[color:var(--accent)]'
 
 export default function JdAnalyzer({ counts }) {

@@ -44,7 +44,7 @@ export default async function AskedPage({ params }) {
         <section key={level} className="mb-8">
           <h2 className="mb-3 text-xl font-semibold">{level}</h2>
           {list.map((q) => (
-            <details key={q.id} className="card mb-2 p-3">
+            <details key={q.id} id={`q-${q.id}`} data-qkey={`asked:${q.id}`} data-qtitle={q.question}>
               <summary className="flex cursor-pointer flex-wrap items-center gap-2">
                 {q.tag && <span className={chip}>{q.tag}</span>}
                 <span className="font-medium">{q.question}</span>

@@ -198,5 +198,485 @@
     "why": "Adding 'active' and immediately deleting it leaves only 'btn' in the Set, resulting in false and then true.",
     "verified": true,
     "origin": "gemini"
+  },
+  {
+    "id": "const-original-a-1-b-c-2-badee0ad",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const original = { a: 1, b: { c: 2 } };\nconst shallow = Object.assign({}, original);\nshallow.a = 10;\nshallow.b.c = 20;\nconsole.log(original.a);\nconsole.log(original.b.c);",
+    "answer": "1\n20",
+    "why": "Modifying shallow.a does not affect original.a because primitive values are copied by value during shallow assignment. However, shallow.b shares its object reference with original.b, so mutating shallow.b.c updates the shared object.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-list-1-2-eecd0657",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const list = [[1], [2]];\nconst copy = [...list];\ncopy.push([3]);\ncopy[0].push(99);\nconsole.log(list.length);\nconsole.log(list[0].length);",
+    "answer": "2\n2",
+    "why": "Pushing a new element into copy only mutates copy's array length, leaving list.length at 2. However, copy[0] references the exact same inner array as list[0], so pushing 99 increases list[0].length to 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-data-count-1-details-active-true-92f8e876",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const data = { count: 1, details: { active: true } };\nObject.freeze(data);\ndata.count = 5;\ndata.details.active = false;\nconsole.log(data.count);\nconsole.log(data.details.active);",
+    "answer": "1\nfalse",
+    "why": "Object.freeze performs a shallow freeze, preventing modifications to top-level primitive properties like count. Nested objects like details remain mutable, allowing details.active to be updated.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-state-a-1-b-2-ab74ee8e",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const state = { a: 1, b: 2 };\nconst nextState = { ...state, a: 5 };\nconsole.log(state.a);\nconsole.log(nextState.a);\nconsole.log(state === nextState);",
+    "answer": "1\n5\nfalse",
+    "why": "Object spread syntax creates a new object instance without mutating state. Thus, state.a remains 1, nextState.a is updated to 5, and their reference equality comparison yields false.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-params-new-urlsearchparams-user-alex-role-admin-tag-js-513fdad2",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const params = new URLSearchParams(\"user=alex&role=admin&tag=js&tag=web\");\nparams.append(\"role\", \"editor\");\nconsole.log(params.get(\"role\"));\nconsole.log(params.getAll(\"tag\").join(\",\"));\nconsole.log(params.has(\"age\"));",
+    "answer": "admin\njs,web\nfalse",
+    "why": "params.get returns the first value matching the key ('admin'). params.getAll returns all values matching 'tag' as an array, and has returns false because 'age' was not set.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-headers-new-headers-8fa369e7",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const headers = new Headers();\nheaders.append(\"Content-Type\", \"application/json\");\nheaders.append(\"Accept\", \"text/plain\");\nheaders.set(\"Content-Type\", \"text/html\");\nconsole.log(headers.get(\"content-type\"));\nconsole.log(headers.has(\"Authorization\"));\nconsole.log(Array.from(headers.keys()).length);",
+    "answer": "text/html\nfalse\n2",
+    "why": "headers.set overwrites existing values for Content-Type with 'text/html'. Headers lookups are case-insensitive, and there are 2 unique header keys present.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-mockstorage-new-map-20fcb38d",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const mockStorage = new Map();\nfunction setItem(key, val) {\n  mockStorage.set(String(key), String(val));\n}\nfunction getItem(key) {\n  return mockStorage.has(key) ? mockStorage.get(key) : null;\n}\nsetItem(\"token\", 12345);\nsetItem(\"active\", true);\nconsole.log(typeof getItem(\"token\"));\nconsole.log(getItem(\"active\"));\nconsole.log(getItem(\"missing\"));",
+    "answer": "string\ntrue\nnull",
+    "why": "Like browser Storage APIs, values are converted to strings when set. Accessing missing keys returns null.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-cookiestr-theme-dark-sessionid-xyz123-loggedin-true-464e1573",
+    "topic": "javascript",
+    "level": "Mid",
+    "code": "const cookieStr = \"theme=dark; sessionId=xyz123; loggedIn=true\";\nconst parsed = cookieStr.split(\"; \").reduce((acc, current) => {\n  const [k, v] = current.split(\"=\");\n  acc[k] = v;\n  return acc;\n}, {});\nconsole.log(parsed.theme);\nconsole.log(parsed.sessionId);\nconsole.log(Object.keys(parsed).length);",
+    "answer": "dark\nxyz123\n3",
+    "why": "The cookie string is split into key-value pairs and accumulated into an object with 3 properties: theme, sessionId, and loggedIn.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatehoc-81916b53",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateHOC() {\n  function withUser(Component) {\n    return function Wrapped(props) {\n      const user = { name: 'Alice', role: 'Admin' };\n      return Component({ ...props, user });\n    };\n  }\n  function Profile(props) {\n    console.log(\"Title: \" + props.title);\n    console.log(\"User: \" + props.user.name);\n    console.log(\"Role: \" + props.user.role);\n    return null;\n  }\n  const EnhancedProfile = withUser(Profile);\n  EnhancedProfile({ title: 'Dashboard' });\n}\nsimulateHOC();",
+    "answer": "Title: Dashboard\nUser: Alice\nRole: Admin",
+    "why": "The HOC wraps the Profile component, merging passed-in props with injected user data before invocation.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulaterenderprop-0ccd8120",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateRenderProp() {\n  function DataFetcher({ render }) {\n    const data = ['React', 'Portals', 'HOCs'];\n    const isLoading = false;\n    return render({ data, isLoading });\n  }\n  DataFetcher({\n    render: ({ data, isLoading }) => {\n      console.log(\"Loading: \" + isLoading);\n      data.forEach(item => console.log(\"Item: \" + item));\n      return null;\n    }\n  });\n}\nsimulateRenderProp();",
+    "answer": "Loading: false\nItem: React\nItem: Portals\nItem: HOCs",
+    "why": "DataFetcher passes internal state dynamically into the inline render function provided by the consumer.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateportalbubbling-ea6ff8bd",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulatePortalBubbling() {\n  const events = [];\n  function handleParentClick() {\n    events.push('Parent div click handler');\n  }\n  function handlePortalButtonClick() {\n    events.push('Portal button clicked');\n  }\n  function triggerClick() {\n    handlePortalButtonClick();\n    handleParentClick();\n  }\n  triggerClick();\n  events.forEach(e => console.log(e));\n}\nsimulatePortalBubbling();",
+    "answer": "Portal button clicked\nParent div click handler",
+    "why": "Synthetic events in React bubble according to the component hierarchy rather than physical DOM structure.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatecompoundcomponent-46e7f2e0",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateCompoundComponent() {\n  let activeTab = 'tab1';\n  function selectTab(id) {\n    activeTab = id;\n    console.log(\"Active tab set to: \" + activeTab);\n  }\n  function renderTab(id, label) {\n    const isActive = activeTab === id;\n    console.log(label + \" is active: \" + isActive);\n  }\n  renderTab('tab1', 'Tab 1');\n  selectTab('tab2');\n  renderTab('tab1', 'Tab 1');\n  renderTab('tab2', 'Tab 2');\n}\nsimulateCompoundComponent();",
+    "answer": "Tab 1 is active: true\nActive tab set to: tab2\nTab 1 is active: false\nTab 2 is active: true",
+    "why": "Compound component subcomponents share implicit parent state, re-evaluating active flags upon selection change.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-createmockfn-7a7f335c",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function createMockFn() {\n  const calls = [];\n  const fn = (...args) => {\n    calls.push(args);\n    return args.reduce((acc, val) => acc + val, 0);\n  };\n  fn.calls = calls;\n  return fn;\n}\n\nconst mock = createMockFn();\nconsole.log(mock(4, 6));\nconsole.log(mock(10, 20));\nconsole.log(mock.calls.length);\nconsole.log(mock.calls[1][0]);",
+    "answer": "10\n30\n2\n10",
+    "why": "The custom mock function returns the sum of its numeric arguments per call (10 and 30). It tracks call parameter arrays in the `calls` array, which records 2 total calls, with the first argument of the second call being 10.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatequery-items-searchtext-73a782bb",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateQuery(items, searchText) {\n  const getResult = items.filter(item => item === searchText);\n  if (getResult.length === 0) {\n    console.log('getBy: Error Thrown');\n  } else {\n    console.log('getBy: ' + getResult[0]);\n  }\n\n  const queryResult = items.filter(item => item === searchText);\n  if (queryResult.length === 0) {\n    console.log('queryResult: null');\n  } else {\n    console.log('queryResult: ' + queryResult[0]);\n  }\n}\n\nsimulateQuery(['Dashboard', 'Settings'], 'Profile');\nsimulateQuery(['Dashboard', 'Settings'], 'Settings');",
+    "answer": "getBy: Error Thrown\nqueryResult: null\ngetBy: Settings\nqueryResult: Settings",
+    "why": "When searching for missing elements, getBy throws an error while queryBy returns null. When the item exists in the collection, both methods return the matching element.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateuserinteraction-9142e203",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateUserInteraction() {\n  const events = [];\n  function handleClick() {\n    events.push('pointerover');\n    events.push('pointerdown');\n    events.push('mousedown');\n    events.push('focus');\n    events.push('mouseup');\n    events.push('click');\n  }\n  handleClick();\n  events.forEach(e => console.log(e));\n}\nsimulateUserInteraction();",
+    "answer": "pointerover\npointerdown\nmousedown\nfocus\nmouseup\nclick",
+    "why": "Simulated user actions fire complete ordered sequences of pointer, mouse, focus, and click events rather than triggering an isolated click event.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-testactbatching-63d213d3",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function testActBatching() {\n  let count = 0;\n  const queue = [];\n\n  function setState(updater) {\n    queue.push(updater);\n  }\n\n  function act(callback) {\n    callback();\n    while (queue.length > 0) {\n      const update = queue.shift();\n      count = update(count);\n    }\n  }\n\n  setState(c => c + 1);\n  console.log(count);\n  act(() => {\n    setState(c => c + 5);\n  });\n  console.log(count);\n}\ntestActBatching();",
+    "answer": "0\n6",
+    "why": "State updates queued outside act remain unprocessed (count stays 0). Running act flushes both the initial queued update (+1) and the new update (+5), resulting in 6.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-checkaccess-user-requiredrole-242550f8",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function checkAccess(user, requiredRole) {\n  if (!user.isAuth) return \"Redirect to Login\";\n  if (requiredRole && user.role !== requiredRole) return \"Redirect to 403\";\n  return \"Access Granted\";\n}\nconst guest = { isAuth: false, role: \"guest\" };\nconst member = { isAuth: true, role: \"user\" };\nconst admin = { isAuth: true, role: \"admin\" };\nconsole.log(checkAccess(guest, \"admin\"));\nconsole.log(checkAccess(member, \"admin\"));\nconsole.log(checkAccess(admin, \"admin\"));",
+    "answer": "Redirect to Login\nRedirect to 403\nAccess Granted",
+    "why": "Unauthenticated users redirect to login, users lacking the required role redirect to 403 forbidden, and authorized matching roles gain access.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateauthflow-e7d24ba5",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateAuthFlow() {\n  let token = \"valid-token\";\n  function makeRequest() {\n    if (!token) {\n      console.log(\"401 Unauthorized\");\n      return;\n    }\n    console.log(\"200 Success\");\n  }\n  makeRequest();\n  token = null;\n  makeRequest();\n}\nsimulateAuthFlow();",
+    "answer": "200 Success\n401 Unauthorized",
+    "why": "The initial request succeeds when the token is present, but after resetting token to null to simulate expiration, subsequent requests return 401.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateauthinitialization-f8b9788f",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateAuthInitialization() {\n  let state = { loading: true, user: null };\n  console.log(state.loading ? \"Loading UI\" : state.user ? \"Dashboard\" : \"Login\");\n  state = { loading: false, user: { name: \"Alice\" } };\n  console.log(state.loading ? \"Loading UI\" : state.user ? \"Dashboard\" : \"Login\");\n}\nsimulateAuthInitialization();",
+    "answer": "Loading UI\nDashboard",
+    "why": "While loading is true, the application renders the loading UI regardless of user state, and displays the dashboard once loading resolves with user data.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatelogout-357e34d0",
+    "topic": "react",
+    "level": "Mid",
+    "code": "function simulateLogout() {\n  let user = { name: \"Bob\", token: \"abc\" };\n  function renderNav() {\n    console.log(user ? \"Welcome \" + user.name : \"Please Log In\");\n  }\n  renderNav();\n  user = null;\n  renderNav();\n}\nsimulateLogout();",
+    "answer": "Welcome Bob\nPlease Log In",
+    "why": "The initial render outputs a welcome message for the logged-in user object, and setting user to null triggers a logged-out guest UI state.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatetransitionbatching-8a30d88a",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateTransitionBatching() {\n  let pendingState = \"Initial\";\n  let logs = [];\n\n  function setUrgent(val) {\n    pendingState = val;\n    logs.push(\"Urgent update: \" + val);\n  }\n\n  function setTransition(val) {\n    logs.push(\"Transition scheduled: \" + val);\n    pendingState = val;\n    logs.push(\"Transition commit: \" + val);\n  }\n\n  logs.push(\"Start render: \" + pendingState);\n  setUrgent(\"Input A\");\n  setTransition(\"Filter Heavy Data\");\n  logs.push(\"End render: \" + pendingState);\n\n  logs.forEach(l => console.log(l));\n}\nsimulateTransitionBatching();",
+    "answer": "Start render: Initial\nUrgent update: Input A\nTransition scheduled: Filter Heavy Data\nTransition commit: Filter Heavy Data\nEnd render: Filter Heavy Data",
+    "why": "The synchronous mock function logs state updates in sequential order, demonstrating how urgent state changes apply immediately before transition commits run.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatedeferredvaluesync-4a42be48",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateDeferredValueSync() {\n  let initialValue = \"alpha\";\n  let deferredValue = initialValue;\n\n  function render(newValue) {\n    const isStale = newValue !== deferredValue;\n    console.log(\"Input: \" + newValue + \" | Stale: \" + isStale);\n    deferredValue = newValue;\n    console.log(\"Deferred synced: \" + deferredValue);\n  }\n\n  render(\"alpha\");\n  render(\"beta\");\n}\nsimulateDeferredValueSync();",
+    "answer": "Input: alpha | Stale: false\nDeferred synced: alpha\nInput: beta | Stale: true\nDeferred synced: beta",
+    "why": "When the input value changes to beta, the initial calculation detects a mismatch (stale status is true) before updating the deferred reference.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateconcurrentpriority-20b956a7",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateConcurrentPriority() {\n  const queue = [];\n\n  function scheduleUpdate(name, priority) {\n    queue.push({ name, priority });\n  }\n\n  scheduleUpdate(\"Render Chart (Transition)\", 2);\n  scheduleUpdate(\"Type Key (Urgent)\", 1);\n  scheduleUpdate(\"Click Button (Urgent)\", 1);\n\n  queue.sort((a, b) => a.priority - b.priority);\n\n  queue.forEach(item => console.log(item.name));\n}\nsimulateConcurrentPriority();",
+    "answer": "Type Key (Urgent)\nClick Button (Urgent)\nRender Chart (Transition)",
+    "why": "React prioritizes urgent user interaction events over low-priority transition background tasks when scheduling rendering work.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatetransitionstate-d9a4d611",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateTransitionState() {\n  let isPending = false;\n\n  function runTransition(callback) {\n    isPending = true;\n    console.log(\"isPending: \" + isPending);\n    callback();\n    isPending = false;\n    console.log(\"isPending: \" + isPending);\n  }\n\n  console.log(\"isPending: \" + isPending);\n  runTransition(() => {\n    console.log(\"Executing transition work\");\n  });\n}\nsimulateTransitionState();",
+    "answer": "isPending: false\nisPending: true\nExecuting transition work\nisPending: false",
+    "why": "The isPending flag switches to true immediately before executing the transition callback and reverts to false after completion.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-resolvedependencies-100d9ef1",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function resolveDependencies() {\n  const modules = {\n    'auth': ['shared/api'],\n    'dashboard': ['auth', 'shared/ui'],\n    'shared/ui': [],\n    'shared/api': ['shared/ui']\n  };\n  const loaded = [];\n  function load(name) {\n    if (loaded.includes(name)) return;\n    modules[name].forEach(dep => load(dep));\n    loaded.push(name);\n  }\n  load('dashboard');\n  loaded.forEach(m => console.log(m));\n}\nresolveDependencies();",
+    "answer": "shared/ui\nshared/api\nauth\ndashboard",
+    "why": "The load function depth-first traverses dependencies before pushing modules to the loaded array. 'dashboard' triggers 'auth' -> 'shared/api' -> 'shared/ui' first, unraveling the tree bottom-up.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulatefeatureregistry-0273ab49",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateFeatureRegistry() {\n  const registry = new Map();\n  function registerFeature(name, config) {\n    if (registry.has(name)) return;\n    registry.set(name, { status: 'registered', ...config });\n  }\n  registerFeature('analytics', { priority: 2 });\n  registerFeature('auth', { priority: 1 });\n  registerFeature('analytics', { priority: 99 });\n  const sorted = Array.from(registry.entries())\n    .sort((a, b) => a[1].priority - b[1].priority);\n  sorted.forEach(([name]) => console.log(name));\n}\nsimulateFeatureRegistry();",
+    "answer": "auth\nanalytics",
+    "why": "The second call to register 'analytics' is ignored because of the duplicate key check in Map. Sorting by priority orders 'auth' (priority 1) before 'analytics' (priority 2).",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-checklayerimports-ee8f9823",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function checkLayerImports() {\n  const layers = { 'shared': 0, 'entity': 1, 'feature': 2, 'app': 3 };\n  function canImport(fromLayer, toLayer) {\n    return layers[fromLayer] > layers[toLayer];\n  }\n  console.log(canImport('feature', 'shared'));\n  console.log(canImport('shared', 'feature'));\n  console.log(canImport('app', 'feature'));\n  console.log(canImport('feature', 'feature'));\n}\ncheckLayerImports();",
+    "answer": "true\nfalse\ntrue\nfalse",
+    "why": "Higher architectural layers can only import strictly lower layers. Feature (2) > Shared (0) is true; Shared (0) > Feature (2) is false; App (3) > Feature (2) is true; Feature (2) > Feature (2) returns false.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-resolveroutes-68586f53",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function resolveRoutes() {\n  const flags = { newCheckout: false, betaDashboard: true };\n  const routes = [\n    { path: '/checkout', feature: 'newCheckout', component: 'NewCheckout', fallback: 'LegacyCheckout' },\n    { path: '/dashboard', feature: 'betaDashboard', component: 'BetaDashboard', fallback: 'StandardDashboard' },\n    { path: '/profile', component: 'Profile' }\n  ];\n  routes.forEach(r => {\n    if (!r.feature) {\n      console.log(r.component);\n    } else {\n      console.log(flags[r.feature] ? r.component : r.fallback);\n    }\n  });\n}\nresolveRoutes();",
+    "answer": "LegacyCheckout\nBetaDashboard\nProfile",
+    "why": "Feature flags select which component path is evaluated. newCheckout is false so LegacyCheckout prints, betaDashboard is true so BetaDashboard prints, and profile has no feature flag condition.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateariaannouncements-37b913e5",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function simulateAriaAnnouncements() {\n  const queue = [];\n  function announce(message, priority = 'polite') {\n    if (priority === 'assertive') {\n      queue.unshift(`ASSERTIVE: ${message}`);\n    } else {\n      queue.push(`POLITE: ${message}`);\n    }\n  }\n  announce('Loading complete', 'polite');\n  announce('Network error occurred!', 'assertive');\n  announce('Form saved', 'polite');\n  while (queue.length > 0) {\n    console.log(queue.shift());\n  }\n}\nsimulateAriaAnnouncements();",
+    "answer": "ASSERTIVE: Network error occurred!\nPOLITE: Loading complete\nPOLITE: Form saved",
+    "why": "The unshift operation prepends the high-priority assertive message to the front of the queue, making it the first item logged by shift.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-getnextfocusedindex-currentindex-totalelements-issh-45166689",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function getNextFocusedIndex(currentIndex, totalElements, isShiftPressed) {\n  if (isShiftPressed) {\n    return (currentIndex - 1 + totalElements) % totalElements;\n  }\n  return (currentIndex + 1) % totalElements;\n}\nconst count = 3;\nconsole.log(getNextFocusedIndex(0, count, false));\nconsole.log(getNextFocusedIndex(2, count, false));\nconsole.log(getNextFocusedIndex(0, count, true));",
+    "answer": "1\n0\n2",
+    "why": "Forward tab navigation increments the focus index and wraps around from 2 to 0. Reverse Shift+Tab navigation subtracts 1 and wraps index 0 to the last index (2).",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-buildmetatags-tags-ba93b237",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function buildMetaTags(tags) {\n  const tagMap = new Map();\n  tags.forEach(t => {\n    const key = t.name || t.property;\n    tagMap.set(key, t.content);\n  });\n  tagMap.forEach((content, name) => {\n    console.log(`${name}=${content}`);\n  });\n}\nbuildMetaTags([\n  { name: 'description', content: 'Default description' },\n  { property: 'og:title', content: 'Home Page' },\n  { name: 'description', content: 'Override description' }\n]);",
+    "answer": "description=Override description\nog:title=Home Page",
+    "why": "Using Map key deduplication causes the second 'description' tag to overwrite the initial default content before printing.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-generatebreadcrumbschema-items-a9abef33",
+    "topic": "react",
+    "level": "Senior",
+    "code": "function generateBreadcrumbSchema(items) {\n  const schemaList = items.map((item, index) => ({\n    position: index + 1,\n    name: item.name,\n    item: `https://example.com${item.path}`\n  }));\n  console.log(schemaList.length);\n  console.log(schemaList[1].position);\n  console.log(schemaList[1].item);\n}\ngenerateBreadcrumbSchema([\n  { name: 'Home', path: '/' },\n  { name: 'Products', path: '/products' },\n  { name: 'Shoes', path: '/products/shoes' }\n]);",
+    "answer": "3\n2\nhttps://example.com/products",
+    "why": "The function processes 3 items and transforms index 1 into position 2 with the full URL string.",
+    "verified": false,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-fakenormalize-pathstr-018ee9b8",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function fakeNormalize(pathStr) {\n  const parts = pathStr.split('/');\n  const stack = [];\n  for (const part of parts) {\n    if (part === '..') {\n      stack.pop();\n    } else if (part !== '.' && part !== '') {\n      stack.push(part);\n    }\n  }\n  return '/' + stack.join('/');\n}\nconsole.log(fakeNormalize('/usr/local/bin/../lib/./node'));",
+    "answer": "/usr/local/lib/node",
+    "why": "The double-dot segment '..' pops 'bin' off the path stack, while single-dot '.' is ignored, resulting in '/usr/local/lib/node'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-parseurlpath-url-962d0e26",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function parseUrlPath(url) {\n  const [pathname, queryString] = url.split('?');\n  const params = {};\n  if (queryString) {\n    queryString.split('&').forEach(pair => {\n      const [key, value] = pair.split('=');\n      params[key] = value;\n    });\n  }\n  return { pathname, params };\n}\nconst result = parseUrlPath('/api/users?page=2&sort=asc');\nconsole.log(result.pathname);\nconsole.log(result.params.page);",
+    "answer": "/api/users\n2",
+    "why": "The function splits the path into '/api/users' and extracts query parameter 'page' which is printed on the second line.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-getmemstats-totalbytes-freebytes-8ac89352",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function getMemStats(totalBytes, freeBytes) {\n  const usedBytes = totalBytes - freeBytes;\n  const percentUsed = Math.floor((usedBytes / totalBytes) * 100);\n  return percentUsed;\n}\nconsole.log(getMemStats(16000000000, 4000000000));",
+    "answer": "75",
+    "why": "Used memory is calculated as 12,000,000,000 out of 16,000,000,000 total bytes, which rounds down to 75% usage.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-getext-filename-094a8da2",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function getExt(filename) {\n  const idx = filename.lastIndexOf('.');\n  if (idx <= 0) return 'NONE';\n  return filename.slice(idx);\n}\nconsole.log(getExt('archive.tar.gz'));\nconsole.log(getExt('.env'));",
+    "answer": ".gz\nNONE",
+    "why": "lastIndexOf finds the final dot returning '.gz' for 'archive.tar.gz'. For hidden file '.env', the dot is at index 0, returning 'NONE'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "const-p-new-promise-resolve-5a8b6a14",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "const p = new Promise((resolve) => {\n  console.log(1);\n  resolve(2);\n  console.log(3);\n});\np.then((val) => console.log(val));\nconsole.log(4);",
+    "answer": "1\n3\n4\n2",
+    "why": "The Promise executor executes synchronously when initialized, logging 1 and 3. The .then() handler is scheduled in the microtask queue, so synchronous log 4 executes first, followed by the resolved value 2.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "async-function-main-f8b6787e",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "async function main() {\n  console.log(\"A\");\n  const result = await Promise.resolve(\"B\");\n  console.log(result);\n  console.log(\"C\");\n}\nmain();\nconsole.log(\"D\");",
+    "answer": "A\nD\nB\nC",
+    "why": "Code prior to the await keyword runs synchronously, printing 'A'. The await expression yields execution back to the caller context, printing 'D', after which the resumed async function logs 'B' and 'C'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "promise-resolve-ae596c3f",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "Promise.resolve()\n  .then(() => {\n    console.log(1);\n    throw new Error(\"fail\");\n  })\n  .catch(() => {\n    console.log(2);\n    return 3;\n  })\n  .then((val) => {\n    console.log(val);\n  });",
+    "answer": "1\n2\n3",
+    "why": "The first handler prints 1 and throws an error, skipping any remaining success handlers directly to .catch(). The catch handler catches the error, prints 2, and returns 3, which resolves the chain and passes 3 to the final .then().",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "async-function-test-23833de2",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "async function test() {\n  console.log(\"Start\");\n  setTimeout(() => {\n    console.log(\"Timer\");\n  }, 0);\n  await Promise.resolve();\n  console.log(\"Microtask\");\n}\ntest();\nconsole.log(\"End\");",
+    "answer": "Start\nEnd\nMicrotask\nTimer",
+    "why": "'Start' prints synchronously, and setTimeout registers a macrotask callback. The await schedules a microtask and returns execution to the main script, printing 'End'. Microtasks execute before macrotasks, printing 'Microtask' and finally 'Timer'.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-simulateeventemitter-fa58fdc3",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function simulateEventEmitter() {\n  const listeners = [];\n  function on(fn) { listeners.push(fn); }\n  function emit(data) {\n    for (const fn of listeners) {\n      fn(data);\n    }\n  }\n  on((val) => console.log('A:' + val));\n  on((val) => console.log('B:' + (val * 2)));\n  emit(5);\n}\nsimulateEventEmitter();",
+    "answer": "A:5\nB:10",
+    "why": "Listeners are registered in order and executed synchronously when emit is called, receiving the payload passed to emit.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-runoncetracker-605305c6",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function runOnceTracker() {\n  const handlers = [];\n  function once(fn) {\n    const wrapper = (data) => {\n      fn(data);\n      const idx = handlers.indexOf(wrapper);\n      if (idx !== -1) handlers.splice(idx, 1);\n    };\n    handlers.push(wrapper);\n  }\n  function emit(val) {\n    const copy = [...handlers];\n    copy.forEach(h => h(val));\n  }\n  once((v) => console.log('Count:' + v));\n  emit(1);\n  emit(2);\n  console.log('Remaining:' + handlers.length);\n}\nrunOnceTracker();",
+    "answer": "Count:1\nRemaining:0",
+    "why": "The once listener executes on the first emit call and removes itself immediately, so the second emit triggers nothing.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-testlistenerorder-6bf30e2e",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function testListenerOrder() {\n  const events = {};\n  function add(name, fn) {\n    events[name] = events[name] || [];\n    events[name].push(fn);\n  }\n  function fire(name) {\n    (events[name] || []).forEach(fn => fn());\n  }\n  add('start', () => console.log(1));\n  add('start', () => console.log(2));\n  add('start', () => console.log(3));\n  fire('start');\n}\ntestListenerOrder();",
+    "answer": "1\n2\n3",
+    "why": "EventListeners execute synchronously in the exact array index order in which they were originally registered.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-testremovelistener-22958184",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function testRemoveListener() {\n  const list = [];\n  const fn1 = () => console.log('First');\n  const fn2 = () => console.log('Second');\n  list.push(fn1, fn2);\n  const idx = list.indexOf(fn1);\n  if (idx !== -1) list.splice(idx, 1);\n  list.forEach(fn => fn());\n}\ntestRemoveListener();",
+    "answer": "Second",
+    "why": "Removing fn1 from the array leaves only fn2, so only 'Second' is output when iterating over the handlers.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-projectfields-doc-fields-7ec62547",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function projectFields(doc, fields) {\n  const result = {};\n  for (const field of fields) {\n    if (doc.hasOwnProperty(field)) {\n      result[field] = doc[field];\n    }\n  }\n  return result;\n}\nconst user = { id: 1, name: \"Alice\", role: \"admin\", secret: \"12345\" };\nconst projected = projectFields(user, [\"name\", \"role\"]);\nconsole.log(projected.name);\nconsole.log(projected.role);\nconsole.log(projected.secret === undefined);",
+    "answer": "Alice\nadmin\ntrue",
+    "why": "The projection function iterates over requested fields and copies only 'name' and 'role' into the returned object. Thus, 'secret' is omitted from the projected object, evaluating its strict undefined comparison to true.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-applysetupdate-doc-setfields-4c5d2b9c",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function applySetUpdate(doc, setFields) {\n  return { ...doc, ...setFields };\n}\nconst initialDoc = { id: 10, status: \"pending\", count: 1 };\nconst updated = applySetUpdate(initialDoc, { status: \"completed\", count: 2 });\nconsole.log(updated.status);\nconsole.log(updated.count);\nconsole.log(updated.id);",
+    "answer": "completed\n2\n10",
+    "why": "The object spread operator mimics MongoDB's $set operator by overwriting existing properties ('status' and 'count') while retaining unmodified properties ('id').",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-matchesquery-doc-query-e3414fcf",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function matchesQuery(doc, query) {\n  return Object.keys(query).every(key => doc[key] === query[key]);\n}\nconst docs = [\n  { id: 1, category: \"books\", stock: 5 },\n  { id: 2, category: \"books\", stock: 0 },\n  { id: 3, category: \"toys\", stock: 5 }\n];\nconst filter = { category: \"books\", stock: 5 };\nconst matches = docs.filter(doc => matchesQuery(doc, filter));\nconsole.log(matches.length);\nconsole.log(matches[0].id);",
+    "answer": "1\n1",
+    "why": "Only the document with id: 1 satisfies both conditions in the query filter (category === 'books' and stock === 5), resulting in an array of length 1 containing document id 1.",
+    "verified": true,
+    "origin": "gemini"
+  },
+  {
+    "id": "function-applyincupdate-doc-incfields-af35a018",
+    "topic": "node",
+    "level": "Beginner",
+    "code": "function applyIncUpdate(doc, incFields) {\n  const updated = { ...doc };\n  for (const key in incFields) {\n    updated[key] = (updated[key] || 0) + incFields[key];\n  }\n  return updated;\n}\nconst item = { name: \"Widget\", views: 10 };\nconst result = applyIncUpdate(item, { views: 5, likes: 1 });\nconsole.log(result.views);\nconsole.log(result.likes);",
+    "answer": "15\n1",
+    "why": "The update function adds 5 to the existing views field (10 + 5 = 15) and initializes missing field likes to 0 before adding 1.",
+    "verified": true,
+    "origin": "gemini"
   }
 ]

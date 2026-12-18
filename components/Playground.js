@@ -5,7 +5,7 @@ const LIMIT_MS = 5000 // hard stop, in case of an infinite loop
 const QUIET_MS = 800 // after the code has finished, wait this long for timers
 const MAX_LINES = 200
 
-// Runs inside the worker. No backticks or template placeholders in here on purpose.
+// Runs inside a worker, inside a sandboxed iframe. No backticks or template placeholders in here on purpose.
 const WORKER = `
 const post = (kind, text) => self.postMessage({ kind, text })
 
@@ -56,8 +56,26 @@ self.onmessage = async (e) => {
 }
 `
 
+// The page inside the sandboxed iframe: it starts the worker and passes messages through.
+// The policy blocks every network request from the code (default-src 'none').
+function frameHtml() {
+  const src = JSON.stringify(WORKER).replace(/</g, '\\u003c')
+  return (
+    '<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' \'unsafe-eval\'; worker-src blob:">' +
+    '<script>' +
+    'const w = new Worker(URL.createObjectURL(new Blob([' + src + '], { type: "text/javascript" })));' +
+    'w.onmessage = (e) => parent.postMessage(e.data, "*");' +
+    'w.onerror = (e) => parent.postMessage({ kind: "error", text: e.message || "The code could not run." }, "*");' +
+    'addEventListener("message", (e) => { if (e.source === parent) w.postMessage(e.data) });' +
+    'parent.postMessage({ kind: "ready" }, "*");' +
+    '<\/script>'
+  )
+}
+
+const DEFAULT_PRESET = 'Event loop order (1 4 3 2)'
+
 const PRESETS = {
-  'Event loop order (1 4 3 2)': `console.log('1')
+  [DEFAULT_PRESET]: `console.log('1')
 setTimeout(() => console.log('2'), 0)
 Promise.resolve().then(() => console.log('3'))
 console.log('4')`,
@@ -109,27 +127,27 @@ console.log([10, 9, 1].sort())`,
 
 const norm = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean).join('\n')
 
-export default function Playground() {
-  const [code, setCode] = useState(PRESETS['Event loop order (1 4 3 2)'])
-  const [preset, setPreset] = useState('Event loop order (1 4 3 2)')
+export default function Playground({ initialCode = '' }) {
+  const [code, setCode] = useState(initialCode || PRESETS[DEFAULT_PRESET])
+  const [preset, setPreset] = useState(initialCode ? '' : DEFAULT_PRESET)
   const [prediction, setPrediction] = useState('')
   const [lines, setLines] = useState([])
   const [status, setStatus] = useState('idle') // idle | running | finished | stopped
-  const workerRef = useRef(null)
-  const urlRef = useRef(null)
+  const frameRef = useRef(null)
+  const listenerRef = useRef(null)
   const timerRef = useRef(null)
 
   function stop() {
     clearInterval(timerRef.current)
-    workerRef.current?.terminate()
-    workerRef.current = null
-    if (urlRef.current) {
-      URL.revokeObjectURL(urlRef.current)
-      urlRef.current = null
+    if (listenerRef.current) {
+      window.removeEventListener('message', listenerRef.current)
+      listenerRef.current = null
     }
+    frameRef.current?.remove() // removing the iframe also kills the worker inside it
+    frameRef.current = null
   }
 
-  // stop the worker if you leave the page
+  // clean up if you leave the page
   useEffect(() => stop, [])
 
   function run() {
@@ -137,26 +155,38 @@ export default function Playground() {
     setLines([])
     setStatus('running')
 
-    const url = URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' }))
-    const worker = new Worker(url)
-    workerRef.current = worker
-    urlRef.current = url
+    const frame = document.createElement('iframe')
+    frame.setAttribute('sandbox', 'allow-scripts') // no same-origin: no cookies, no storage, no access to this site
+    frame.setAttribute('aria-hidden', 'true')
+    frame.tabIndex = -1
+    frame.style.cssText = 'position:absolute;width:0;height:0;border:0'
+    frame.srcdoc = frameHtml()
+    frameRef.current = frame
 
     const started = Date.now()
     let last = started
     let done = false
 
-    worker.onmessage = (e) => {
+    const onMessage = (e) => {
+      if (e.source !== frame.contentWindow) return
+      const d = e.data
+      if (!d || typeof d.kind !== 'string') return
       last = Date.now()
-      if (e.data.kind === 'done') {
+      if (d.kind === 'ready') {
+        frame.contentWindow.postMessage(code, '*')
+        return
+      }
+      if (d.kind === 'done') {
         done = true
         return
       }
-      setLines((l) => (l.length >= MAX_LINES ? l : [...l, e.data]))
+      if (d.kind === 'log' || d.kind === 'warn' || d.kind === 'error') {
+        const line = { kind: d.kind, text: String(d.text).slice(0, 2000) }
+        setLines((l) => (l.length >= MAX_LINES ? l : [...l, line]))
+      }
     }
-    worker.onerror = (e) => {
-      setLines((l) => [...l, { kind: 'error', text: e.message || 'The code could not run.' }])
-    }
+    window.addEventListener('message', onMessage)
+    listenerRef.current = onMessage
 
     timerRef.current = setInterval(() => {
       const now = Date.now()
@@ -170,7 +200,7 @@ export default function Playground() {
       }
     }, 100)
 
-    worker.postMessage(code)
+    document.body.appendChild(frame)
   }
 
   function halt() {
@@ -194,12 +224,19 @@ export default function Playground() {
     }
   }
 
+  const fromLink = initialCode !== '' && code === initialCode
   const hasPrediction = prediction.trim().length > 0
   const match = status === 'finished' && hasPrediction ? norm(prediction) === norm(lines.map((l) => l.text).join('\n')) : null
   const running = status === 'running'
 
   return (
     <div>
+      {fromLink && (
+        <p role="note" className="mb-3 rounded-lg border border-amber-400/40 p-3 text-sm text-amber-300">
+          This code was filled in from a link or a question. Read it before you run it.
+        </p>
+      )}
+
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <select
           aria-label="Load an example"
@@ -278,10 +315,7 @@ export default function Playground() {
       </p>
 
       {match !== null && (
-        <p
-          role="status"
-          className={`mt-1 text-sm font-medium ${match ? 'text-emerald-400' : 'text-amber-400'}`}
-        >
+        <p role="status" className={`mt-1 text-sm font-medium ${match ? 'text-emerald-400' : 'text-amber-400'}`}>
           {match ? 'Your prediction matches the output.' : 'Your prediction is different from the output. Read the code again and see why.'}
         </p>
       )}

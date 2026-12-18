@@ -1,104 +1,1190 @@
 [
-  { "topic": "javascript", "level": "Beginner", "subject": "Variables, data types and type coercion", "count": 5 },
-  { "topic": "javascript", "level": "Beginner", "subject": "Functions, scope and closures", "count": 5 },
-  { "topic": "javascript", "level": "Mid", "subject": "Event loop and async code", "count": 5 },
-  { "topic": "javascript", "level": "Mid", "subject": "Promises and async/await", "count": 5 },
-  { "topic": "javascript", "level": "Mid", "subject": "this keyword, call, apply and bind", "count": 5 },
-  { "topic": "javascript", "level": "Mid", "subject": "Prototypes and classes", "count": 5 },
-  { "topic": "javascript", "level": "Senior", "subject": "Memory leaks and performance", "count": 5 },
-
-  { "topic": "react", "level": "Beginner", "subject": "Components, props and state", "count": 5 },
-  { "topic": "react", "level": "Beginner", "subject": "Lists, keys and conditional rendering", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "Hooks and re-rendering", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "useEffect and data fetching", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "Context API and Redux Toolkit", "count": 5 },
-  { "topic": "react", "level": "Senior", "subject": "React performance optimisation", "count": 5 },
-
-  { "topic": "node", "level": "Beginner", "subject": "Node.js basics and modules", "count": 5 },
-  { "topic": "node", "level": "Beginner", "subject": "Express routing and middleware", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "Authentication with JWT and cookies", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "MongoDB queries, indexes and aggregation", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "Error handling and validation in Express", "count": 5 },
-  { "topic": "node", "level": "Senior", "subject": "Scaling Node.js applications", "count": 5 },
-  { "topic": "node", "level": "Senior", "subject": "MongoDB schema design and transactions", "count": 5 },
-
-  { "topic": "dsa", "level": "Beginner", "subject": "Big O notation", "count": 5 },
-  { "topic": "dsa", "level": "Beginner", "subject": "Arrays, stacks and queues", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Hash maps and sets", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Sorting and searching algorithms", "count": 5 },
-  { "topic": "dsa", "level": "Senior", "subject": "Caching, load balancing and scaling", "count": 5 },
-    { "topic": "node", "level": "Beginner", "subject": "npm, package.json and environment variables", "count": 5 },
-  { "topic": "node", "level": "Beginner", "subject": "REST API design and HTTP status codes", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "File uploads, streams and buffers", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "Rate limiting, CORS and API security", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "Mongoose relations, populate and pagination", "count": 5 },
-  { "topic": "node", "level": "Senior", "subject": "Worker threads, clustering and the Node event loop", "count": 5 },
-  { "topic": "node", "level": "Senior", "subject": "MongoDB replication, sharding and index strategy", "count": 5 },
-
-  { "topic": "dsa", "level": "Beginner", "subject": "Linked lists and the two-pointer technique", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Recursion and sliding window", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Trees, BFS and DFS", "count": 5 },
-  { "topic": "dsa", "level": "Senior", "subject": "Dynamic programming patterns", "count": 5 },
-
-  { "topic": "react", "level": "Beginner", "subject": "Forms, controlled inputs and validation", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "Custom hooks and component patterns", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "Routing, code splitting and lazy loading", "count": 5 },
-  { "topic": "react", "level": "Senior", "subject": "Server components and rendering strategies", "count": 5 },
-    { "topic": "javascript", "level": "Beginner", "subject": "Operators, equality and truthy/falsy values", "count": 5 },
-  { "topic": "javascript", "level": "Beginner", "subject": "Arrays and array methods (map, filter, reduce)", "count": 5 },
-  { "topic": "javascript", "level": "Beginner", "subject": "Objects, destructuring, spread and rest", "count": 5 },
-  { "topic": "javascript", "level": "Beginner", "subject": "Strings, template literals and dates", "count": 5 },
-  { "topic": "javascript", "level": "Beginner", "subject": "DOM manipulation, event bubbling and delegation", "count": 5 },
-  { "topic": "javascript", "level": "Beginner", "subject": "ES6 modules and modern syntax", "count": 5 },
-  { "topic": "javascript", "level": "Mid", "subject": "Hoisting and the temporal dead zone", "count": 5 },
-  { "topic": "javascript", "level": "Mid", "subject": "Higher-order functions, currying and composition", "count": 5 },
-  { "topic": "javascript", "level": "Mid", "subject": "Iterators, generators and Symbols", "count": 5 },
-  { "topic": "javascript", "level": "Mid", "subject": "Deep vs shallow copy and immutability", "count": 5 },
-  { "topic": "javascript", "level": "Mid", "subject": "Debounce, throttle and writing polyfills", "count": 5 },
-  { "topic": "javascript", "level": "Mid", "subject": "Fetch API, cookies and browser storage", "count": 5 },
-  { "topic": "javascript", "level": "Senior", "subject": "Proxy, Reflect, WeakMap and WeakRef", "count": 5 },
-  { "topic": "javascript", "level": "Senior", "subject": "Web security: XSS, CSRF and CORS", "count": 5 },
-
-  { "topic": "react", "level": "Beginner", "subject": "JSX and the Virtual DOM", "count": 5 },
-  { "topic": "react", "level": "Beginner", "subject": "Events and lifting state up", "count": 5 },
-  { "topic": "react", "level": "Beginner", "subject": "Styling: CSS modules, Tailwind and styled-components", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "useRef, useMemo, useCallback and useReducer", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "Reconciliation and how React updates the DOM", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "Controlled vs uncontrolled components", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "Error boundaries and Suspense", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "HOCs, render props, portals and compound components", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "Testing React components with Jest and Testing Library", "count": 5 },
-  { "topic": "react", "level": "Mid", "subject": "Authentication flow and protected routes", "count": 5 },
-  { "topic": "react", "level": "Senior", "subject": "Concurrent features: transitions and useDeferredValue", "count": 5 },
-  { "topic": "react", "level": "Senior", "subject": "Large-app architecture and folder structure", "count": 5 },
-  { "topic": "react", "level": "Senior", "subject": "Accessibility and SEO in React apps", "count": 5 },
-
-  { "topic": "node", "level": "Beginner", "subject": "Core modules: fs, path, http and os", "count": 5 },
-  { "topic": "node", "level": "Beginner", "subject": "Callbacks, promises and async patterns in Node", "count": 5 },
-  { "topic": "node", "level": "Beginner", "subject": "EventEmitter and Node.js architecture", "count": 5 },
-  { "topic": "node", "level": "Beginner", "subject": "MongoDB basics: documents, collections and CRUD", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "OAuth, refresh tokens and role-based access control", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "Logging, monitoring and debugging Node apps", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "Testing APIs with Jest and Supertest", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "WebSockets and real-time apps with Socket.io", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "Caching with Redis", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "Message queues and background jobs", "count": 5 },
-  { "topic": "node", "level": "Mid", "subject": "API versioning, documentation and Swagger", "count": 5 },
-  { "topic": "node", "level": "Senior", "subject": "Microservices vs monolith", "count": 5 },
-  { "topic": "node", "level": "Senior", "subject": "Docker, CI/CD and deploying Node apps", "count": 5 },
-  { "topic": "node", "level": "Senior", "subject": "REST vs GraphQL API design", "count": 5 },
-
-  { "topic": "dsa", "level": "Beginner", "subject": "Strings and palindrome problems", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Monotonic stack and min stack problems", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Heaps and priority queues", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Binary search patterns", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Graph representation, cycles and shortest paths", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Greedy algorithms", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Backtracking: permutations, subsets and N-Queens", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Tries and string matching", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Bit manipulation", "count": 5 },
-  { "topic": "dsa", "level": "Mid", "subject": "Intervals, matrices and prefix sums", "count": 5 },
-  { "topic": "dsa", "level": "Senior", "subject": "Union-Find and topological sort", "count": 5 },
-  { "topic": "dsa", "level": "Senior", "subject": "Advanced DP: knapsack, LCS and grid paths", "count": 5 },
-  { "topic": "dsa", "level": "Senior", "subject": "Designing an LRU cache and a rate limiter", "count": 5 }
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "Variables, data types and type coercion",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "Functions, scope and closures",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Event loop and async code",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Promises and async/await",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "this keyword, call, apply and bind",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Prototypes and classes",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Senior",
+    "subject": "Memory leaks and performance",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Beginner",
+    "subject": "Components, props and state",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Beginner",
+    "subject": "Lists, keys and conditional rendering",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Hooks and re-rendering",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "useEffect and data fetching",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Context API and Redux Toolkit",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Senior",
+    "subject": "React performance optimisation",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Beginner",
+    "subject": "Node.js basics and modules",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Beginner",
+    "subject": "Express routing and middleware",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Authentication with JWT and cookies",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "MongoDB queries, indexes and aggregation",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Error handling and validation in Express",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "Scaling Node.js applications",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "MongoDB schema design and transactions",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Beginner",
+    "subject": "Big O notation",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Beginner",
+    "subject": "Arrays, stacks and queues",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Hash maps and sets",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Sorting and searching algorithms",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Senior",
+    "subject": "Caching, load balancing and scaling",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Beginner",
+    "subject": "npm, package.json and environment variables",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Beginner",
+    "subject": "REST API design and HTTP status codes",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "File uploads, streams and buffers",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Rate limiting, CORS and API security",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Mongoose relations, populate and pagination",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "Worker threads, clustering and the Node event loop",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "MongoDB replication, sharding and index strategy",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Beginner",
+    "subject": "Linked lists and the two-pointer technique",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Recursion and sliding window",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Trees, BFS and DFS",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Senior",
+    "subject": "Dynamic programming patterns",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Beginner",
+    "subject": "Forms, controlled inputs and validation",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Custom hooks and component patterns",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Routing, code splitting and lazy loading",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Senior",
+    "subject": "Server components and rendering strategies",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "Operators, equality and truthy/falsy values",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "Arrays and array methods (map, filter, reduce)",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "Objects, destructuring, spread and rest",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "Strings, template literals and dates",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "DOM manipulation, event bubbling and delegation",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "ES6 modules and modern syntax",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Hoisting and the temporal dead zone",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Higher-order functions, currying and composition",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Iterators, generators and Symbols",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Deep vs shallow copy and immutability",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Debounce, throttle and writing polyfills",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Fetch API, cookies and browser storage",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Senior",
+    "subject": "Proxy, Reflect, WeakMap and WeakRef",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Senior",
+    "subject": "Web security: XSS, CSRF and CORS",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Beginner",
+    "subject": "JSX and the Virtual DOM",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Beginner",
+    "subject": "Events and lifting state up",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Beginner",
+    "subject": "Styling: CSS modules, Tailwind and styled-components",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "useRef, useMemo, useCallback and useReducer",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Reconciliation and how React updates the DOM",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Controlled vs uncontrolled components",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Error boundaries and Suspense",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "HOCs, render props, portals and compound components",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Testing React components with Jest and Testing Library",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Authentication flow and protected routes",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Senior",
+    "subject": "Concurrent features: transitions and useDeferredValue",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Senior",
+    "subject": "Large-app architecture and folder structure",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Senior",
+    "subject": "Accessibility and SEO in React apps",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Beginner",
+    "subject": "Core modules: fs, path, http and os",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Beginner",
+    "subject": "Callbacks, promises and async patterns in Node",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Beginner",
+    "subject": "EventEmitter and Node.js architecture",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Beginner",
+    "subject": "MongoDB basics: documents, collections and CRUD",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "OAuth, refresh tokens and role-based access control",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Logging, monitoring and debugging Node apps",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Testing APIs with Jest and Supertest",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "WebSockets and real-time apps with Socket.io",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Caching with Redis",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Message queues and background jobs",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "API versioning, documentation and Swagger",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "Microservices vs monolith",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "Docker, CI/CD and deploying Node apps",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "REST vs GraphQL API design",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Beginner",
+    "subject": "Strings and palindrome problems",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Monotonic stack and min stack problems",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Heaps and priority queues",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Binary search patterns",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Graph representation, cycles and shortest paths",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Greedy algorithms",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Backtracking: permutations, subsets and N-Queens",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Tries and string matching",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Bit manipulation",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Intervals, matrices and prefix sums",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Senior",
+    "subject": "Union-Find and topological sort",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Senior",
+    "subject": "Advanced DP: knapsack, LCS and grid paths",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Senior",
+    "subject": "Designing an LRU cache and a rate limiter",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Beginner",
+    "subject": "What is Next.js: SSR, SSG, ISR and CSR explained",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Beginner",
+    "subject": "App Router basics: pages, layouts, loading and error files",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Beginner",
+    "subject": "File-based routing, dynamic routes and route groups",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Beginner",
+    "subject": "Links, navigation and the useRouter hook",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Beginner",
+    "subject": "Images, fonts and the Metadata API for SEO",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Beginner",
+    "subject": "Styling in Next.js: CSS modules, Tailwind and global styles",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Server Components vs Client Components",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Data fetching, caching and revalidation in the App Router",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Server Actions and form handling",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Route Handlers (API routes) and the proxy/middleware layer",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Authentication and protected routes with Auth.js and middleware",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Streaming, Suspense and loading UI",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Environment variables, configuration and next.config",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Pages Router vs App Router and migrating between them",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Parallel, intercepting and nested routes",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Error handling, not-found pages and redirects",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Testing Next.js apps with Jest, Playwright and Cypress",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Mid",
+    "subject": "Database access in Next.js: Prisma, MongoDB and connection pooling",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Senior",
+    "subject": "Rendering strategy decisions: static, dynamic, PPR and cache components",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Senior",
+    "subject": "Performance: Core Web Vitals, bundle analysis and code splitting",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Senior",
+    "subject": "Caching layers in Next.js: request memoisation, data cache and router cache",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Senior",
+    "subject": "Deploying Next.js: Vercel, Docker and self-hosting",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Senior",
+    "subject": "Security in Next.js: Server Actions, CSRF, headers and secrets",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Senior",
+    "subject": "Internationalisation, SEO and sitemaps at scale",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Senior",
+    "subject": "Edge runtime vs Node runtime and when to use each",
+    "count": 5
+  },
+  {
+    "topic": "nextjs",
+    "level": "Senior",
+    "subject": "Large-app architecture, monorepos and Turbopack",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Beginner",
+    "subject": "SQL basics: SELECT, WHERE, ORDER BY and LIMIT",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Beginner",
+    "subject": "Data types, keys and constraints",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Beginner",
+    "subject": "Joins: inner, left, right, full, cross and self",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Beginner",
+    "subject": "GROUP BY, HAVING and aggregate functions",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Beginner",
+    "subject": "NULL handling, DISTINCT, LIKE, IN and CASE",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Beginner",
+    "subject": "DDL, DML, DCL and TCL commands",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Beginner",
+    "subject": "Normalisation: 1NF to BCNF and denormalisation",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Beginner",
+    "subject": "DELETE vs TRUNCATE vs DROP, and primary vs unique vs foreign keys",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "Subqueries, correlated subqueries and CTEs",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "Window functions: ROW_NUMBER, RANK, LAG and LEAD",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "Indexes: B-tree, composite, covering and when not to index",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "Views, stored procedures, functions and triggers",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "Transactions, ACID and isolation levels",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "Query optimisation with EXPLAIN and execution plans",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "Classic SQL interview problems: second highest salary, duplicates and running totals",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "Set operations: UNION, INTERSECT and EXCEPT",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "Pagination, top-N per group and date functions",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "Anti-joins, finding missing rows and self-join problems",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Mid",
+    "subject": "SQL from Node.js: parameterised queries, pooling and preventing SQL injection",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Senior",
+    "subject": "Locking, deadlocks and MVCC",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Senior",
+    "subject": "Partitioning, sharding and replication",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Senior",
+    "subject": "Schema design for real systems: e-commerce, bookings and feeds",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Senior",
+    "subject": "SQL vs NoSQL: choosing the right database",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Senior",
+    "subject": "PostgreSQL vs MySQL: JSONB, full-text search and extensions",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Senior",
+    "subject": "ORMs, N+1 queries and migrations",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Senior",
+    "subject": "How databases store data: B-trees, LSM trees and the write-ahead log",
+    "count": 5
+  },
+  {
+    "topic": "sql",
+    "level": "Senior",
+    "subject": "Zero-downtime schema changes, backups and point-in-time recovery",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "Control flow, loops and the switch statement",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "Error handling: try/catch, finally and custom errors",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Beginner",
+    "subject": "Regular expressions basics",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Modules: CommonJS vs ES modules",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Browser APIs: IntersectionObserver, Web Workers and service workers",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Tricky output questions: hoisting, this, closures and coercion",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Concurrency patterns: Promise.all, allSettled, race and AbortController",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "Coding round: array, string and object utility functions",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Mid",
+    "subject": "TypeScript essentials: types, interfaces and generics",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Senior",
+    "subject": "JavaScript engine internals: V8, JIT and garbage collection",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Senior",
+    "subject": "Design patterns in JavaScript: module, singleton, observer and factory",
+    "count": 5
+  },
+  {
+    "topic": "javascript",
+    "level": "Senior",
+    "subject": "Rendering pipeline, layout thrashing and requestAnimationFrame",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Beginner",
+    "subject": "Props drilling, children and component composition",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Refs, forwardRef and DOM access",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Zustand, Recoil and choosing a state library",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Data fetching with React Query and SWR",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "React 19 features: use, Actions, useOptimistic and useFormStatus",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "React machine-coding round: autocomplete, infinite scroll and debounced search",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "React machine-coding round: tabs, accordion, modal and pagination",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Mid",
+    "subject": "Tricky React output questions: state updates, batching and stale closures",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Senior",
+    "subject": "Micro-frontends and module federation",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Senior",
+    "subject": "Profiling with React DevTools and Core Web Vitals",
+    "count": 5
+  },
+  {
+    "topic": "react",
+    "level": "Senior",
+    "subject": "Design systems and component library architecture",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Beginner",
+    "subject": "HTTP basics: methods, headers, cookies and sessions",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Beginner",
+    "subject": "Express app structure: MVC, controllers and services",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Mongoose schemas, validation, middleware and virtuals",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Security best practices: Helmet, input sanitisation and injection",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Environment config, PM2 and the twelve-factor app",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "TypeScript with Node and Express",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "MongoDB aggregation pipeline in depth",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Coding round: build a REST API with CRUD, pagination and auth",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Mid",
+    "subject": "Tricky Node output questions: event loop, process.nextTick and promises",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "Node.js performance: profiling, memory leaks and the heap",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "Event-driven architecture, Kafka and idempotency",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "MongoDB Atlas, backups and performance profiling",
+    "count": 5
+  },
+  {
+    "topic": "node",
+    "level": "Senior",
+    "subject": "Serverless and edge functions vs long-running Node servers",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Beginner",
+    "subject": "Complexity of common JavaScript array and string methods",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Beginner",
+    "subject": "Math and number problems: primes, GCD, FizzBuzz and factorials",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Beginner",
+    "subject": "Basic sorting: bubble, selection and insertion sort",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Binary search trees: insert, delete, validate and LCA",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Merge sort, quick sort and divide and conquer",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Stack and queue design problems",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Matrix problems: spiral, rotate and search in 2D",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Hash table internals and collision handling",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Kadane, Dutch national flag and in-place array tricks",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "String problems: anagrams, substrings and parsing",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Dijkstra, minimum spanning tree and weighted graphs",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Mid",
+    "subject": "Coding interview patterns: how to pick the right technique",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Senior",
+    "subject": "Segment trees and Fenwick trees",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Senior",
+    "subject": "Hard array and string problems: trapping rain water and median of two arrays",
+    "count": 5
+  },
+  {
+    "topic": "dsa",
+    "level": "Senior",
+    "subject": "Amortised analysis and advanced complexity",
+    "count": 5
+  }
 ]

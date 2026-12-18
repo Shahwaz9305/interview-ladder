@@ -33,7 +33,13 @@ export default async function TheoryPage({ params, searchParams }) {
 
       <div className="space-y-3">
         {items.map((t) => (
-          <details key={t.id} className="card group fade-up p-4">
+            <details
+              key={t.id}
+              id={`q-${t.id}`}
+              data-qkey={`theory:${t.id}`}
+              data-qtitle={t.question}
+              className="card group fade-up p-4"
+            >
             <summary className="flex cursor-pointer list-none flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <span className="flex min-w-0 items-start gap-2 font-semibold">
                 <span className="mt-1 text-xs transition group-open:rotate-180">▾</span>

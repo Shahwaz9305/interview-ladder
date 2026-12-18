@@ -88,5 +88,212 @@
     "use": "Use this function to manage active visual selection states in navigation menus or tab bars by deactivating peer elements.",
     "code": "function setActiveItem(elementsList, selectedElement, activeClass) {\n  elementsList.forEach((element) => {\n    if (element === selectedElement) {\n      element.classList.add(activeClass);\n    } else {\n      element.classList.remove(activeClass);\n    }\n  });\n}",
     "origin": "gemini"
+  },
+  {
+    "id": "recursive-deep-freeze-utility",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Recursive Deep Freeze Utility",
+    "use": "Use this utility to make an object and all of its nested properties completely immutable.",
+    "code": "function deepFreeze(obj) {\n  Object.keys(obj).forEach((name) => {\n    const prop = obj[name];\n    if (prop && typeof prop === \"object\" && !Object.isFrozen(prop)) {\n      deepFreeze(prop);\n    }\n  });\n  return Object.freeze(obj);\n}\n\nconst settings = deepFreeze({ api: { endpoint: \"v1\", headers: { auth: true } } });\n// settings.api.headers.auth = false; // Ignored in non-strict, throws TypeError in strict mode",
+    "origin": "gemini"
+  },
+  {
+    "id": "fetch-api-wrapper-with-timeout-and-auto-error-checking",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Fetch API Wrapper with Timeout and Auto Error Checking",
+    "use": "Use this wrapper to perform HTTP requests with automatic status validation and configurable timeout aborts.",
+    "code": "async function fetchWithTimeout(resource, options = {}) {\n  const { timeout = 5000, ...fetchOptions } = options;\n  const controller = new AbortController();\n  const id = setTimeout(() => controller.abort(), timeout);\n  try {\n    const response = await fetch(resource, {\n      ...fetchOptions,\n      signal: controller.signal\n    });\n    clearTimeout(id);\n    if (!response.ok) {\n      throw new Error(`HTTP ${response.status}: ${response.statusText}`);\n    }\n    return await response.json();\n  } catch (error) {\n    clearTimeout(id);\n    throw error;\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "browser-cookie-parser-to-object-utility",
+    "topic": "javascript",
+    "level": "Mid",
+    "title": "Browser Cookie Parser to Object Utility",
+    "use": "Use this function to parse document.cookie into a clean JavaScript key-value object for quick property access.",
+    "code": "function getParsedCookies() {\n  const rawCookies = document.cookie;\n  if (!rawCookies) return {};\n  return rawCookies\n    .split(';')\n    .reduce((acc, pair) => {\n      const [key, value] = pair.split('=').map(c => c.trim());\n      if (key) {\n        acc[decodeURIComponent(key)] = decodeURIComponent(value || '');\n      }\n      return acc;\n    }, {});\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "compound-accordion-component-with-react-context",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Compound Accordion Component with React Context",
+    "use": "Use this pattern to build flexible, customizable UI components that share state implicitly among child subcomponents without prop drilling.",
+    "code": "const AccordionContext = React.createContext();\n\nfunction Accordion({ children }) {\n  const [openIndex, setOpenIndex] = React.useState(null);\n  const toggle = (index) => setOpenIndex(openIndex === index ? null : index);\n  return (\n    <AccordionContext.Provider value={{ openIndex, toggle }}>\n      <div className=\"accordion\">{children}</div>\n    </AccordionContext.Provider>\n  );\n}\n\nAccordion.Item = function AccordionItem({ index, title, children }) {\n  const { openIndex, toggle } = React.useContext(AccordionContext);\n  const isOpen = openIndex === index;\n  return (\n    <div>\n      <button onClick={() => toggle(index)}>{title}</button>\n      {isOpen && <div>{children}</div>}\n    </div>\n  );\n};",
+    "origin": "gemini"
+  },
+  {
+    "id": "portal-modal-dialog-wrapper-component",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Portal Modal Dialog Wrapper Component",
+    "use": "Use this snippet to render overlay components like modals or tooltips directly into document.body to bypass parent CSS container clipping.",
+    "code": "function ModalPortal({ isOpen, onClose, children }) {\n  if (!isOpen) return null;\n  return ReactDOM.createPortal(\n    <div className=\"modal-backdrop\" onClick={onClose}>\n      <div className=\"modal-content\" onClick={(e) => e.stopPropagation()}>\n        <button onClick={onClose}>Close</button>\n        {children}\n      </div>\n    </div>,\n    document.body\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "testing-async-data-fetching-with-ui-state-transitions",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Testing Async Data Fetching with UI State Transitions",
+    "use": "Use this pattern to write integration tests for React components that fetch async data on mount and render loading and loaded UI states.",
+    "code": "import React, { useState, useEffect } from 'react';\nimport { render, screen } from '@testing-library/react';\n\nfunction UserProfile({ userId }) {\n  const [user, setUser] = useState(null);\n  useEffect(() => {\n    Promise.resolve({ name: 'Alex' }).then(data => setUser(data.name));\n  }, [userId]);\n  if (!user) return <div>Loading...</div>;\n  return <h1>User: {user}</h1>;\n}\n\ntest('loads and displays username after render', async () => {\n  render(<UserProfile userId=\"42\" />);\n  expect(screen.getByText('Loading...')).toBeInTheDocument();\n  const heading = await screen.findByRole('heading');\n  expect(heading).toHaveTextContent('User: Alex');\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "custom-hook-testing-wrapper-with-renderhook",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Custom Hook Testing Wrapper with renderHook",
+    "use": "Use this pattern when unit testing custom React state or logic hooks isolated from specific component view render implementations.",
+    "code": "import { useState, useCallback } from 'react';\nimport { renderHook, act } from '@testing-library/react';\n\nfunction useCounter(initial = 0) {\n  const [count, setCount] = useState(initial);\n  const increment = useCallback(() => setCount(c => c + 1), []);\n  return { count, increment };\n}\n\ntest('increments counter state value correctly', () => {\n  const { result } = renderHook(() => useCounter(10));\n  expect(result.current.count).toBe(10);\n  act(() => {\n    result.current.increment();\n  });\n  expect(result.current.count).toBe(11);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "protected-route-wrapper-with-role-authorization",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Protected Route Wrapper with Role Authorization",
+    "use": "Use this component to restrict UI routes based on authentication status and specific user roles.",
+    "code": "function ProtectedRoute({ user, requiredRole, children }) {\n  if (!user) {\n    return <Navigate to=\"/login\" replace />;\n  }\n  if (requiredRole && user.role !== requiredRole) {\n    return <Navigate to=\"/unauthorized\" replace />;\n  }\n  return children ? children : <Outlet />;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "auth-provider-with-loading-guard",
+    "topic": "react",
+    "level": "Mid",
+    "title": "Auth Provider with Loading Guard",
+    "use": "Use this provider to manage persistent session state and block rendering while verifying credentials.",
+    "code": "function AuthProvider({ children }) {\n  const [user, setUser] = useState(null);\n  const [loading, setLoading] = useState(true);\n  useEffect(() => {\n    const savedUser = localStorage.getItem(\"user\");\n    if (savedUser) setUser(JSON.parse(savedUser));\n    setLoading(false);\n  }, []);\n  if (loading) return <div>Initializing Auth...</div>;\n  return <AuthContext.Provider value={{ user, setUser }}>{children}</AuthContext.Provider>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "deferred-search-results-list-with-pending-indicator",
+    "topic": "react",
+    "level": "Senior",
+    "title": "Deferred Search Results List with Pending Indicator",
+    "use": "Use this component to keep text input highly responsive while deferring expensive filtered list updates using useDeferredValue.",
+    "code": "function SearchableList({ query, items }) {\n  const deferredQuery = useDeferredValue(query);\n  const isStale = query !== deferredQuery;\n  const filtered = items.filter(item => item.includes(deferredQuery));\n\n  return (\n    <div style={{ opacity: isStale ? 0.6 : 1 }}>\n      {isStale && <span>Updating list...</span>}\n      <ul>\n        {filtered.map(item => (\n          <li key={item}>{item}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "non-blocking-tab-switching-with-usetransition",
+    "topic": "react",
+    "level": "Senior",
+    "title": "Non-blocking Tab Switching with useTransition",
+    "use": "Use this component to transition between asynchronous or heavy tab views without triggering immediate fallback UI or freezing the current page.",
+    "code": "function ConcurrentTabs({ tabs, currentTab, onTabChange }) {\n  const [isPending, startTransition] = useTransition();\n\n  const handleSelect = (tabId) => {\n    startTransition(() => {\n      onTabChange(tabId);\n    });\n  };\n\n  return (\n    <div>\n      {tabs.map(tab => (\n        <button key={tab.id} disabled={isPending} onClick={() => handleSelect(tab.id)}>\n          {tab.label} {isPending && currentTab === tab.id ? \"...\" : \"\"}\n        </button>\n      ))}\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "feature-public-api-module-boundary-export",
+    "topic": "react",
+    "level": "Senior",
+    "title": "Feature Public API Module Boundary Export",
+    "use": "Use this pattern to define explicit public API exports for a feature module, hiding internal sub-components and preventing cross-feature coupling.",
+    "code": "export { UserProfileCard } from './components/UserProfileCard';\nexport { useUserProfile } from './hooks/useUserProfile';\nexport { userReducer } from './model/userSlice';\n// Internal sub-components like ProfileHeader and internal utils are withheld",
+    "origin": "gemini"
+  },
+  {
+    "id": "composite-app-provider-container",
+    "topic": "react",
+    "level": "Senior",
+    "title": "Composite App Provider Container",
+    "use": "Use this wrapper pattern in core initialization to avoid deep nested 'pyramid of doom' context providers at the app root.",
+    "code": "import React from 'react';\n\nexport const buildProviderTree = (providers) => {\n  return providers.reduce(\n    (Accumulated, [Provider, props = {}]) => {\n      return ({ children }) => (\n        <Accumulated>\n          <Provider {...props}>{children}</Provider>\n        </Accumulated>\n      );\n    },\n    ({ children }) => <>{children}</>\n  );\n};",
+    "origin": "gemini"
+  },
+  {
+    "id": "custom-accessible-focus-trap-hook",
+    "topic": "react",
+    "level": "Senior",
+    "title": "Custom Accessible Focus Trap Hook",
+    "use": "Use this hook inside modal dialogs or slide-out drawers to trap keyboard focus within the container element.",
+    "code": "function useFocusTrap(ref, isActive) {\n  useEffect(() => {\n    if (!isActive || !ref.current) return;\n    const focusables = ref.current.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex=\"-1\"])\n');\n    const first = focusables[0];\n    const last = focusables[focusables.length - 1];\n    const handleKeyDown = (e) => {\n      if (e.key !== 'Tab') return;\n      if (e.shiftKey && document.activeElement === first) {\n        last?.focus();\n        e.preventDefault();\n      } else if (!e.shiftKey && document.activeElement === last) {\n        first?.focus();\n        e.preventDefault();\n      }\n    };\n    ref.current.addEventListener('keydown', handleKeyDown);\n    return () => ref.current?.removeEventListener('keydown', handleKeyDown);\n  }, [ref, isActive]);\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "dynamic-head-metadata-injector-for-seo",
+    "topic": "react",
+    "level": "Senior",
+    "title": "Dynamic Head Metadata Injector for SEO",
+    "use": "Use this component to dynamically inject document title, meta descriptions, and Open Graph tags for client-rendered React pages.",
+    "code": "function MetaSEO({ title, description, ogImage }) {\n  useEffect(() => {\n    document.title = title;\n    const updateMeta = (name, content) => {\n      let el = document.querySelector(`meta[name=\"${name}\"]`) || document.createElement('meta');\n      el.setAttribute('name', name);\n      el.setAttribute('content', content);\n      if (!el.parentNode) document.head.appendChild(el);\n    };\n    updateMeta('description', description);\n    updateMeta('og:title', title);\n    updateMeta('og:image', ogImage);\n  }, [title, description, ogImage]);\n  return null;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "basic-core-http-json-server",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Basic Core HTTP JSON Server",
+    "use": "Use this snippet to quickly set up a lightweight HTTP API endpoint returning JSON using only Node.js core modules.",
+    "code": "const http = require('http');\n\nconst server = http.createServer((req, res) => {\n  if (req.url === '/api/status' && req.method === 'GET') {\n    res.writeHead(200, { 'Content-Type': 'application/json' });\n    res.end(JSON.stringify({ status: 'ok', uptime: process.uptime() }));\n  } else {\n    res.writeHead(404, { 'Content-Type': 'application/json' });\n    res.end(JSON.stringify({ error: 'Not Found' }));\n  }\n});\n\nserver.listen(3000);",
+    "origin": "gemini"
+  },
+  {
+    "id": "safe-file-system-path-resolver",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Safe File System Path Resolver",
+    "use": "Use this snippet to safely resolve targeted paths while preventing directory traversal attacks within your application.",
+    "code": "const path = require('path');\n\nfunction getSafeFilePath(baseDir, userPath) {\n  const safePath = path.normalize(userPath).replace(/^(\\.\\.[\\/\\\\])+/, '');\n  const fullPath = path.join(baseDir, safePath);\n  if (!fullPath.startsWith(baseDir)) {\n    throw new Error('Access denied: Invalid file path');\n  }\n  return fullPath;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "callback-to-promise-conversion-utility",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Callback to Promise Conversion Utility",
+    "use": "Use this helper function to convert legacy Node.js error-first callback functions into standard Promise-returning functions.",
+    "code": "function promisify(fn) {\n  return function (...args) {\n    return new Promise((resolve, reject) => {\n      fn(...args, (err, result) => {\n        if (err) {\n          return reject(err);\n        }\n        resolve(result);\n      });\n    });\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "sequential-async-batch-executor",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Sequential Async Batch Executor",
+    "use": "Use this pattern to run an array of asynchronous tasks one by one in series to avoid overloading system resources.",
+    "code": "async function runSequentially(items, taskFn) {\n  const results = [];\n  for (const item of items) {\n    try {\n      const res = await taskFn(item);\n      results.push({ status: 'fulfilled', value: res });\n    } catch (err) {\n      results.push({ status: 'rejected', reason: err });\n    }\n  }\n  return results;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "custom-event-driven-logger-class",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Custom Event-Driven Logger Class",
+    "use": "Use this snippet when building an application module that needs to broadcast logging events to multiple consumers like console, files, or audit services.",
+    "code": "class Logger {\n  constructor() {\n    this.listeners = {};\n  }\n  on(event, listener) {\n    (this.listeners[event] = this.listeners[event] || []).push(listener);\n  }\n  emit(event, data) {\n    (this.listeners[event] || []).forEach(fn => fn(data));\n  }\n}\nconst logger = new Logger();\nlogger.on('info', (msg) => console.log('INFO:', msg));\nlogger.emit('info', 'System ready');",
+    "origin": "gemini"
+  },
+  {
+    "id": "event-emitter-listener-cleanup-utility",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Event Emitter Listener Cleanup Utility",
+    "use": "Use this helper function to register events with automatic cleanup options to prevent memory leaks in event-heavy Node.js microservices.",
+    "code": "class SimpleEmitter {\n  constructor() {\n    this.events = new Map();\n  }\n  on(name, fn) {\n    if (!this.events.has(name)) this.events.set(name, []);\n    this.events.get(name).push(fn);\n    return () => this.off(name, fn);\n  }\n  off(name, fn) {\n    const list = this.events.get(name);\n    if (!list) return;\n    this.events.set(name, list.filter((cb) => cb !== fn));\n  }\n  emit(name, payload) {\n    const list = this.events.get(name) || [];\n    list.forEach((cb) => cb(payload));\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "basic-mongodb-document-inserter-and-query-helper",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "Basic MongoDB Document Inserter and Query Helper",
+    "use": "Use this function to safely insert a document into a collection and count existing matching documents.",
+    "code": "async function insertAndCount(db, collectionName, document) {\n  const collection = db.collection(collectionName);\n  const insertResult = await collection.insertOne(document);\n  if (!insertResult.acknowledged) {\n    throw new Error('Insert operation failed');\n  }\n  const totalCount = await collection.countDocuments({\n    status: document.status\n  });\n  return {\n    insertedId: insertResult.insertedId,\n    matchingCount: totalCount\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "mongodb-safe-update-or-upsert-document-utility",
+    "topic": "node",
+    "level": "Beginner",
+    "title": "MongoDB Safe Update or Upsert Document Utility",
+    "use": "Use this utility to update specific document fields by ID or create the document if it does not already exist.",
+    "code": "async function updateOrInsertUser(db, userId, userProfile) {\n  const collection = db.collection('users');\n  const filter = { _id: userId };\n  const update = {\n    $set: {\n      ...userProfile,\n      updatedAt: new Date()\n    }\n  };\n  const options = { upsert: true };\n  const result = await collection.updateOne(filter, update, options);\n  return {\n    matchedCount: result.matchedCount,\n    upsertedId: result.upsertedId || null\n  };\n}",
+    "origin": "gemini"
   }
 ]

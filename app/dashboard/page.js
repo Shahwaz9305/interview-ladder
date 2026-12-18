@@ -6,20 +6,30 @@ import code from '@/data/code.json'
 import output from '@/data/output.json'
 import quiz from '@/data/quiz.json'
 import { getWeakKeys } from '@/lib/weak'
+import { topics } from '@/data/topics'
+import { TOPIC_LABEL } from '@/lib/topicLabels'
+import ContinueReading from '@/components/ContinueReading'
+import Ring from '@/components/dash/Ring'
+import CountUp from '@/components/dash/CountUp'
+import WeekChart from '@/components/dash/WeekChart'
+import Heatmap from '@/components/dash/Heatmap'
 
 export const metadata = { title: 'Dashboard' }
 
 const SECTIONS = { theory, code, output, quiz }
 const SECTION_LABEL = { theory: 'Theory', code: 'Code', output: 'Output', quiz: 'Quiz' }
-const TOPIC_LABEL = { javascript: 'JavaScript', react: 'React', node: 'Node & MongoDB', dsa: 'DSA' }
 const TZ = 'Asia/Kolkata' // change if you live elsewhere
 const dayStr = (d) => d.toLocaleDateString('en-CA', { timeZone: TZ })
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0)
 
-function Bar({ value }) {
+function Stat({ i, value, suffix, label, children }) {
   return (
-    <div className="h-2 w-full rounded bg-[color:var(--line)]">
-      <div className="h-2 rounded bg-[color:var(--accent)]" style={{ width: `${value}%` }} />
+    <div className="card dash-in p-4" style={{ '--i': i }}>
+      <div className="flex items-center justify-between gap-2">
+        <div className="text-3xl font-bold"><CountUp value={value} suffix={suffix} /></div>
+        {children}
+      </div>
+      <div className="mt-1 text-xs text-[color:var(--muted)]">{label}</div>
     </div>
   )
 }
@@ -31,6 +41,7 @@ export default async function Dashboard() {
   if (!uid) {
     return (
       <main className="mx-auto max-w-xl px-4 py-10">
+        <ContinueReading />
         <h1 className="mb-3 text-3xl font-bold gradient-text">Dashboard</h1>
         <p className="mb-4 text-[color:var(--muted)]">Sign in to save your progress and see your statistics.</p>
         <form action={async () => { 'use server'; await signIn('github', { redirectTo: '/dashboard' }) }}>
@@ -83,19 +94,20 @@ export default async function Dashboard() {
   const wrong = [...latest.entries()].filter(([, ok]) => !ok).map(([k]) => ({ key: k, ...index[k] })).slice(0, 10)
   const attTotal = att.length
   const attCorrect = att.filter((a) => a.correct).length
+  const accuracy = pct(attCorrect, attTotal)
   const dueCount = await db.collection('reviews').countDocuments({ userId: uid, dueDay: { $lte: dayStr(new Date()) } })
   const plan = await db.collection('plans').findOne({ _id: uid })
   const planDays = plan
-  ? Math.round((Date.parse(`${plan.interviewDate}T00:00:00Z`) - Date.parse(`${dayStr(new Date())}T00:00:00Z`)) / 86400000)
-  : null
+    ? Math.round((Date.parse(`${plan.interviewDate}T00:00:00Z`) - Date.parse(`${dayStr(new Date())}T00:00:00Z`)) / 86400000)
+    : null
 
   const weakKeys = await getWeakKeys(db, uid)
-const weakTopic = Object.entries(acc)
-  .filter(([, a]) => a.total >= 3)
-  .map(([t, a]) => ({ t, p: pct(a.correct, a.total) }))
-  .sort((a, b) => a.p - b.p)[0]
+  const weakTopic = Object.entries(acc)
+    .filter(([, a]) => a.total >= 3)
+    .map(([t, a]) => ({ t, p: pct(a.correct, a.total) }))
+    .sort((a, b) => a.p - b.p)[0]
 
-  // streak and last 7 days
+  // streak, last 7 days, last 28 days
   const perDay = {}
   for (const e of [...prog, ...att]) if (e.day) perDay[e.day] = (perDay[e.day] || 0) + 1
   const cur = new Date()
@@ -103,94 +115,146 @@ const weakTopic = Object.entries(acc)
   let streak = 0
   while (perDay[dayStr(cur)]) { streak++; cur.setDate(cur.getDate() - 1) }
 
-  const week = []
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(); d.setDate(d.getDate() - i)
-    const key = dayStr(d)
-    week.push({ key, label: d.toLocaleDateString('en-US', { weekday: 'short', timeZone: TZ }), n: perDay[key] || 0 })
+  const lastDays = (n) => {
+    const out = []
+    for (let i = n - 1; i >= 0; i--) {
+      const d = new Date(); d.setDate(d.getDate() - i)
+      const key = dayStr(d)
+      out.push({ key, label: d.toLocaleDateString('en-US', { weekday: 'short', timeZone: TZ }), n: perDay[key] || 0 })
+    }
+    return out
   }
-  const maxDay = Math.max(1, ...week.map((w) => w.n))
+  const week = lastDays(7)
+  const month = lastDays(28)
+  const weekTotal = week.reduce((a, w) => a + w.n, 0)
+  const activeDays = month.filter((d) => d.n).length
 
   const last = [...prog].filter((p) => index[p.key]).sort((a, b) => b.at - a.at)[0]
   const lastInfo = last && index[last.key]
-  const topicList = Object.keys(totals)
+  const topicList = topics.map((t) => t.slug)
+  const overall = pct(doneAll, totalAll)
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
-      <h1 className="mb-1 text-3xl font-bold gradient-text">Dashboard</h1>
-      <p className="mb-6 text-sm text-[color:var(--muted)]">Signed in as {session.user.name}</p>
+    <main className="mx-auto max-w-5xl px-4 py-8">
+      <ContinueReading />
 
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="card p-4"><div className="text-2xl font-bold">{doneAll}</div><div className="text-xs text-[color:var(--muted)]">of {totalAll} done</div></div>
-        <div className="card p-4"><div className="text-2xl font-bold">{pct(doneAll, totalAll)}%</div><div className="text-xs text-[color:var(--muted)]">overall progress</div></div>
-        <div className="card p-4"><div className="text-2xl font-bold">{attTotal ? pct(attCorrect, attTotal) + '%' : '—'}</div><div className="text-xs text-[color:var(--muted)]">quiz accuracy ({attTotal} answers)</div></div>
-        <div className="card p-4"><div className="text-2xl font-bold">{streak}</div><div className="text-xs text-[color:var(--muted)]">day streak</div></div>
-      </div>
-      <Link href="/plan" className="card mb-6 block p-4 hover:border-[color:var(--accent)]">
-        {planDays !== null && planDays >= 0 ? (
-          <>
-            <div className="text-2xl font-bold">{planDays === 0 ? 'Interview today' : `${planDays} ${planDays === 1 ? 'day' : 'days'} to your interview`}</div>
-            <div className="text-xs text-[color:var(--muted)]">{plan.company ? `${plan.company} · ` : ''}See today&apos;s plan →</div>
-          </>
-        ) : (
-          <div className="text-sm">Set an interview date to get a daily study plan →</div>
-        )}
-      </Link>
-      <Link href="/weak" className="card mb-6 block p-4 hover:border-[color:var(--accent)]">
-        <div className="text-2xl font-bold">{weakKeys.length}</div>
-        <div className="text-xs text-[color:var(--muted)]">
-          questions you missed or were unsure about. Practise weak areas →
-          {weakTopic && ` Weakest topic: ${TOPIC_LABEL[weakTopic.t] || weakTopic.t} (${weakTopic.p}% quiz accuracy)`}
+      <header className="dash-in mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold gradient-text">Dashboard</h1>
+          <p className="text-sm text-[color:var(--muted)]">Signed in as {session.user.name}</p>
         </div>
-      </Link>
-      <Link href="/review" className="card mb-6 block p-4 hover:border-[color:var(--accent)]">
-        <div className="text-2xl font-bold">{dueCount}</div>
-        <div className="text-xs text-[color:var(--muted)]">questions due for review today. Start a session →</div>
-      </Link>
+        {streak > 0 && (
+          <div className="card px-3 py-1.5 text-sm">
+            <span className="dash-flame" aria-hidden="true">🔥</span> {streak}-day streak
+          </div>
+        )}
+      </header>
+
+      {/* hero: overall ring + stat tiles */}
+      <section className="mb-6 grid gap-4 lg:grid-cols-[260px_1fr]">
+        <div className="card dash-in flex flex-col items-center justify-center gap-3 p-6" style={{ '--i': 0 }}>
+          <Ring value={overall} size={150} stroke={14} label="Overall progress">
+            <div>
+              <div className="text-3xl font-bold"><CountUp value={overall} suffix="%" /></div>
+              <div className="text-xs text-[color:var(--muted)]">overall</div>
+            </div>
+          </Ring>
+          <p className="text-sm text-[color:var(--muted)]">{doneAll} of {totalAll} items done</p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <Stat i={1} value={weekTotal} label="items this week" />
+          <Stat i={2} value={activeDays} suffix="/28" label="active days this month" />
+          <Stat i={3} value={accuracy} suffix="%" label={`quiz accuracy (${attTotal} answers)`}>
+            {attTotal > 0 && <Ring value={accuracy} size={44} stroke={6} color="var(--accent)" label="Quiz accuracy" />}
+          </Stat>
+          <Link href="/review" className="dash-lift card dash-in block p-4" style={{ '--i': 4 }}>
+            <div className="text-3xl font-bold"><CountUp value={dueCount} /></div>
+            <div className="mt-1 text-xs text-[color:var(--muted)]">due for review today. Start →</div>
+          </Link>
+          <Link href="/weak" className="dash-lift card dash-in block p-4" style={{ '--i': 5 }}>
+            <div className="text-3xl font-bold"><CountUp value={weakKeys.length} /></div>
+            <div className="mt-1 text-xs text-[color:var(--muted)]">
+              weak questions. Practise →
+              {weakTopic && ` Weakest: ${TOPIC_LABEL[weakTopic.t] || weakTopic.t} (${weakTopic.p}%)`}
+            </div>
+          </Link>
+          <Link href="/plan" className="dash-lift card dash-in block p-4" style={{ '--i': 6 }}>
+            {planDays !== null && planDays >= 0 ? (
+              <>
+                <div className="text-3xl font-bold"><CountUp value={planDays} /></div>
+                <div className="mt-1 text-xs text-[color:var(--muted)]">
+                  {planDays === 1 ? 'day' : 'days'} to your interview{plan.company ? ` · ${plan.company}` : ''}. Plan →
+                </div>
+              </>
+            ) : (
+              <div className="text-sm">Set an interview date to get a daily study plan →</div>
+            )}
+          </Link>
+        </div>
+      </section>
+
+      {/* graphs */}
+      <section className="mb-6 grid gap-4 md:grid-cols-[1fr_280px]">
+        <div className="card dash-in p-5" style={{ '--i': 3 }}>
+          <h2 className="mb-2 font-semibold">Last 7 days</h2>
+          <WeekChart week={week} />
+        </div>
+        <div className="card dash-in p-5" style={{ '--i': 4 }}>
+          <h2 className="mb-3 font-semibold">Last 28 days</h2>
+          <Heatmap days={month} />
+          <p className="mt-3 text-xs text-[color:var(--muted)]">Brighter square = more items that day.</p>
+        </div>
+      </section>
 
       {lastInfo && (
-        <Link href={`/${lastInfo.section}/${lastInfo.topic}`} className="card mb-6 block p-4 hover:border-[color:var(--accent)]">
-          <div className="text-xs uppercase tracking-wide text-[color:var(--muted)]">Continue where you left off</div>
+        <Link href={`/${lastInfo.section}/${lastInfo.topic}`} className="dash-lift card dash-in mb-6 block p-4" style={{ '--i': 5 }}>
+          <div className="text-xs uppercase tracking-wide text-[color:var(--muted)]">Last item you completed</div>
           <div className="mt-1 font-medium">{lastInfo.label}</div>
           <div className="text-sm text-[color:var(--muted)]">{TOPIC_LABEL[lastInfo.topic] || lastInfo.topic} · {SECTION_LABEL[lastInfo.section]}</div>
         </Link>
       )}
 
-      <section className="card mb-6 p-5">
-        <h2 className="mb-3 font-semibold">Last 7 days</h2>
-        <div className="flex h-28 items-end gap-2">
-          {week.map((w) => (
-            <div key={w.key} className="flex flex-1 flex-col items-center gap-1">
-              <span className="text-xs text-[color:var(--muted)]">{w.n || ''}</span>
-              <div className="w-full rounded bg-[color:var(--accent)]" style={{ height: `${(w.n / maxDay) * 100}%`, minHeight: w.n ? 4 : 2, opacity: w.n ? 1 : 0.25 }} />
-              <span className="text-xs text-[color:var(--muted)]">{w.label}</span>
-            </div>
-          ))}
+      {/* by topic */}
+      <section className="mb-6">
+        <h2 className="mb-3 font-semibold">By topic</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {topicList.map((t, ti) => {
+            const tt = totals[t] || {}
+            const d = Object.values(done[t] || {}).reduce((a, b) => a + b, 0)
+            const tot = Object.values(tt).reduce((a, b) => a + b, 0)
+            const a = acc[t]
+            return (
+              <div key={t} className="card dash-in p-4" style={{ '--i': ti }}>
+                <div className="flex items-center gap-4">
+                  <Ring value={pct(d, tot)} size={72} stroke={8} label={TOPIC_LABEL[t] || t}>
+                    <span className="text-sm font-semibold">{pct(d, tot)}%</span>
+                  </Ring>
+                  <div className="min-w-0 flex-1">
+                    <Link href={`/theory/${t}`} className="font-medium hover:underline">{TOPIC_LABEL[t] || t}</Link>
+                    <div className="text-xs text-[color:var(--muted)]">
+                      {tot === 0 ? 'Questions coming soon' : `${d}/${tot} done${a ? ` · quiz ${pct(a.correct, a.total)}%` : ''}`}
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-3 space-y-1.5">
+                  {Object.keys(tt).map((s, si) => {
+                    const dn = (done[t] || {})[s] || 0
+                    return (
+                      <div key={s} className="flex items-center gap-2 text-xs text-[color:var(--muted)]">
+                        <span className="w-12 shrink-0">{SECTION_LABEL[s]}</span>
+                        <div className="h-1.5 flex-1 overflow-hidden rounded bg-[color:var(--line)]">
+                          <div className="dash-fill h-full rounded bg-[color:var(--accent)]" style={{ width: `${pct(dn, tt[s])}%`, '--i': ti + si }} />
+                        </div>
+                        <span className="w-14 shrink-0 text-right">{dn}/{tt[s]}</span>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )
+          })}
         </div>
-      </section>
-
-      <section className="mb-6 space-y-3">
-        <h2 className="font-semibold">By topic</h2>
-        {topicList.map((t) => {
-          const d = Object.values(done[t] || {}).reduce((a, b) => a + b, 0)
-          const tot = Object.values(totals[t]).reduce((a, b) => a + b, 0)
-          const a = acc[t]
-          return (
-            <div key={t} className="card p-4">
-              <div className="mb-2 flex items-baseline justify-between">
-                <Link href={`/theory/${t}`} className="font-medium hover:underline">{TOPIC_LABEL[t] || t}</Link>
-                <span className="text-sm text-[color:var(--muted)]">{d}/{tot} · {pct(d, tot)}%</span>
-              </div>
-              <Bar value={pct(d, tot)} />
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[color:var(--muted)]">
-                {Object.keys(totals[t]).map((s) => (
-                  <span key={s}>{SECTION_LABEL[s]}: {(done[t] || {})[s] || 0}/{totals[t][s]}</span>
-                ))}
-                {a && <span>Quiz accuracy: {pct(a.correct, a.total)}% ({a.total} answers)</span>}
-              </div>
-            </div>
-          )
-        })}
       </section>
 
       <section className="card p-5">
