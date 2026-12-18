@@ -248,5 +248,595 @@
     "example": "Capturing is like taking an elevator down from the penthouse to your specific floor, while bubbling is taking the same elevator back up to the roof.",
     "code": "const outerDiv = document.getElementById(\"outer\");\nouterDiv.addEventListener(\"click\", () => {\n  console.log(\"Captured event phase\");\n}, true);",
     "origin": "gemini"
+  },
+  {
+    "id": "what-is-object-freeze-and-does-it-provide-deep-immutability-",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is Object.freeze() and does it provide deep immutability in JavaScript?",
+    "answer": "Object.freeze() prevents additions, deletions, and modifications of top-level properties on an object. However, it only creates a shallow freeze, meaning nested objects can still be mutated unless explicitly frozen as well. To achieve complete immutability, developers must perform a recursive freeze operation across all nested objects.",
+    "example": "Freezing a binder locks the cover page, but individual sheets inside sub-folders can still be edited or replaced.",
+    "code": "const user = Object.freeze({ name: \"Alex\", meta: { age: 30 } });\nuser.name = \"Bob\";\nuser.meta.age = 31;\nconsole.log(user.name);\nconsole.log(user.meta.age);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-structuredclone-differ-from-json-parse-json-stringi",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does structuredClone() differ from JSON.parse(JSON.stringify()) when creating deep copies?",
+    "answer": "structuredClone() is a modern native API designed specifically for deep copying objects, supporting complex data types like Map, Set, ArrayBuffer, and circular references. In contrast, JSON.parse(JSON.stringify()) loses non-JSON types like Date, Map, Set, undefined, and functions, and throws errors on circular references. Thus, structuredClone() is preferred for reliable deep cloning of complex state structures.",
+    "example": "Making a complete duplicate of a blueprint including custom specialized stamps instead of losing details through standard photocopy scans.",
+    "code": "const original = { date: new Date(), map: new Map([[\"key\", 1]]) };\nconst copy = structuredClone(original);\nconsole.log(copy.date instanceof Date);\nconsole.log(copy.map.get(\"key\"));",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-fundamental-difference-between-a-shallow-copy-an",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the fundamental difference between a shallow copy and a deep copy of an object?",
+    "answer": "A shallow copy duplicates only the top-level references of an object or array, sharing nested object references with the original. In contrast, a deep copy recursively duplicates all nested objects and arrays, creating entirely independent memory references at every depth level. Modifying nested data in a shallow copy affects the original, whereas a deep copy prevents side effects.",
+    "example": "Photostatting a binder where top-level section dividers are new, but all pages inside still refer back to shared single-instance sheets.",
+    "code": "const obj1 = { a: 1, nested: { b: 2 } };\nconst obj2 = { ...obj1 };\nobj2.nested.b = 99;\nconsole.log(obj1.nested.b);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-object-seal-differ-from-object-freeze-regarding-obj",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does Object.seal() differ from Object.freeze() regarding object mutability?",
+    "answer": "Object.seal() prevents adding or deleting properties and marks existing properties as non-configurable, but allows modifying existing property values. Object.freeze() does all of that while additionally making existing property values read-only. Neither method inherently affects nested objects without recursive application.",
+    "example": "Sealing a form locks the list of questions so none can be added or removed, but allows users to fill in or update their answers.",
+    "code": "const config = Object.seal({ mode: \"dark\" });\nconfig.mode = \"light\";\ndelete config.mode;\nconsole.log(config.mode);",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-immutability-preferred-when-managing-application-stat",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Why is immutability preferred when managing application state in frameworks like React or Redux?",
+    "answer": "Immutability enables predictable state updates by ensuring that existing state objects are never modified directly. Instead of mutating values in place, state changes produce new object references, allowing frameworks to perform fast, cheap reference checks to detect changes. This optimizes rendering performance and simplifies feature implementations like undo or redo history tracking.",
+    "example": "Writing new entries on fresh pages of a financial ledger rather than erasing and overwriting previous historical transactions.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-difference-between-localstorage-and-session",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the main difference between localStorage and sessionStorage in browser storage?",
+    "answer": "localStorage persists data indefinitely until explicitly cleared, remaining available across browser sessions and tab reloads. In contrast, sessionStorage stores data only for the duration of the page session and is cleared when the specific browser tab or window is closed. Additionally, sessionStorage data is isolated to the tab where it was created, whereas localStorage is shared across all tabs of the same origin.",
+    "example": "Storing a user's preferred application color theme in localStorage retains the setting even when they return days later.",
+    "code": "localStorage.setItem('theme', 'dark');\nsessionStorage.setItem('tabStep', '2');\nconsole.log(localStorage.getItem('theme'));\nconsole.log(sessionStorage.getItem('tabStep'));",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-does-fetch-not-reject-its-promise-on-http-error-status-c",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Why does fetch() not reject its Promise on HTTP error status codes like 404 or 500?",
+    "answer": "The fetch() API design considers an HTTP 404 or 500 response a successful HTTP communication exchange, so the Promise resolves normally. A fetch() Promise only rejects when a network error occurs or if the request was blocked by browser security policies. Developers must check the response.ok boolean property or response.status code to determine if the HTTP request succeeded logically.",
+    "example": "Handling a 404 error requires explicitly inspecting response.ok to show a not-found UI rather than relying on a try-catch block.",
+    "code": "async function loadData(url) {\n  const res = await fetch(url);\n  if (!res.ok) {\n    throw new Error(`HTTP error! status: ${res.status}`);\n  }\n  return res.json();\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-the-httponly-flag-on-http-cookies-and",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the purpose of the HttpOnly flag on HTTP cookies and how does it affect client-side scripts?",
+    "answer": "The HttpOnly flag instructs the browser that a cookie should not be accessible via client-side scripts such as document.cookie. This acts as a crucial security measure to mitigate Cross-Site Scripting (XSS) attacks by preventing malicious scripts from stealing sensitive session tokens. Because JavaScript cannot read or modify HttpOnly cookies, they are automatically managed and sent by the browser during HTTP requests.",
+    "example": "Storing authentication JWTs in HttpOnly cookies prevents malicious third-party scripts from reading the user's login session token.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-samesite-cookie-attribute-protect-web-applicati",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does the SameSite cookie attribute protect web applications against Cross-Site Request Forgery (CSRF)?",
+    "answer": "The SameSite attribute controls whether cookies are sent along with cross-site requests, preventing unauthorized cross-origin requests from attaching sensitive user cookies. Setting SameSite=Strict prevents the cookie from being sent on any cross-site request, while SameSite=Lax allows it only on top-level safe navigations like GET links. SameSite=None permits cross-site sending but requires the Secure flag to ensure the connection uses HTTPS.",
+    "example": "A banking site uses SameSite=Strict on session cookies so that clicking a link on a malicious website cannot trigger unauthorized money transfers.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-cancel-an-active-fetch-request-using-abortcontrol",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How do you cancel an active fetch request using AbortController?",
+    "answer": "An AbortController object generates an AbortSignal that can be passed into the fetch configuration options as the signal property. Calling controller.abort() triggers the signal, causing the pending fetch request to immediately reject with an AbortError. This allows developers to clean up unused network requests, such as when a user navigates away or types rapidly in an autocomplete input.",
+    "example": "Cancelling an active search query request when the user types a new character into a live search box.",
+    "code": "const controller = new AbortController();\nfetch('/api/search', { signal: controller.signal })\n  .catch(err => {\n    if (err.name === 'AbortError') {\n      console.log('Request cancelled');\n    }\n  });\ncontroller.abort();",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-higher-order-component-hoc-in-react-and-how-does-i",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is a Higher-Order Component (HOC) in React, and how does it promote code reuse?",
+    "answer": "A Higher-Order Component is a pure function that takes a component as an argument and returns an enhanced component. It promotes code reuse by abstracting cross-cutting concerns, such as authorization or data logging, without modifying the original component. The wrapper component handles common logic and passes processed data or behaviors down via props.",
+    "example": "A real-life example is a security checkpoint standardizing access verification for different office rooms without altering the rooms themselves.",
+    "code": "function withAuth(Component) {\n  return function AuthenticatedComponent(props) {\n    const isAuthenticated = true;\n    if (!isAuthenticated) return <div>Access Denied</div>;\n    return <Component {...props} />;\n  };\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-render-props-pattern-differ-from-higher-order-c",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does the Render Props pattern differ from Higher-Order Components in terms of dynamic flexibility?",
+    "answer": "The Render Props pattern passes a function as a prop to a component to delegate rendering decisions dynamically at runtime inside the JSX tree. In contrast, Higher-Order Components compose components statically at module definition time, which makes dynamic prop composition more rigid. Render props also avoid prop naming collisions because parameters are explicitly scoped inside the callback function argument.",
+    "example": "A real-life example is providing a customizable picture frame where the owner decides on the spot what photo to put inside.",
+    "code": "function MouseTracker({ render }) {\n  const [pos, setPos] = React.useState({ x: 0, y: 0 });\n  return (\n    <div onMouseMove={(e) => setPos({ x: e.clientX, y: e.clientY })}>\n      {render(pos)}\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-are-react-portals-and-what-ui-rendering-issues-do-they-",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What are React Portals, and what UI rendering issues do they solve?",
+    "answer": "React Portals provide a way to render children into a DOM node outside the physical parent hierarchy using ReactDOM.createPortal. They solve layout issues related to CSS stacking contexts, z-index isolation, and overflow clipping in parent containers. This allows components like modals, tooltips, and notification toasts to display properly over top-level DOM nodes.",
+    "example": "A real-life example is a projector beaming a image onto a separate screen on the far wall while operated from a podium.",
+    "code": "function Modal({ children, containerEl }) {\n  return ReactDOM.createPortal(\n    <div className=\"modal-overlay\">{children}</div>,\n    containerEl || document.body\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-synthetic-event-bubbling-behave-when-an-event-origi",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does synthetic event bubbling behave when an event originates inside a React Portal?",
+    "answer": "Even though a portal child resides in a different physical DOM location, it remains within the React component tree hierarchy. Synthetic events triggered inside a portal bubble up through the React parent tree as expected. This guarantees that parent event handlers and context consumers function seamlessly regardless of where the portal DOM node is rendered.",
+    "example": "A real-life example is a remote employee working in another city while their department head at headquarters still receives their status updates.",
+    "code": "function Parent() {\n  return (\n    <div onClick={() => console.log('Parent clicked')}>\n      <PortalChild />\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-difference-between-getbytext-querybytext",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the primary difference between getByText, queryByText, and findByText in React Testing Library?",
+    "answer": "getByText returns the matching element immediately and throws an error if not found, making it ideal for elements expected to be on screen right away. queryByText returns null when no element matches, which makes it necessary for asserting that an element is absent. findByText returns a Promise that resolves when the element appears, making it suitable for elements rendered after asynchronous actions.",
+    "example": "Checking that a loading spinner disappears requires queryByText, whereas waiting for dynamically fetched user profile details requires findByText.",
+    "code": "import { render, screen } from '@testing-library/react';\ntest('query variants demo', async () => {\n  render(<button>Submit</button>);\n  const immediateBtn = screen.getByText('Submit');\n  const missingBtn = screen.queryByText('Cancel');\n  const asyncBtn = await screen.findByText('Submit');\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-does-react-testing-library-favor-testing-components-by-a",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why does React Testing Library favor testing components by accessible roles over custom test IDs?",
+    "answer": "Testing by accessible roles mirrors how real users and assistive technologies interact with the application UI. This approach guarantees accessible UI design while keeping tests resilient against implementation details like DOM element tag changes or CSS class renames. Test IDs (getByTestId) are intended as an escape hatch when semantic queries are unavailable or impractical.",
+    "example": "Finding an action button by its role of button and accessible label ensures screen readers can identify and announce the interactable element to users.",
+    "code": "import { render, screen } from '@testing-library/react';\ntest('renders accessible close button', () => {\n  render(<button aria-label=\"Close dialog\">X</button>);\n  const button = screen.getByRole('button', { name: /close dialog/i });\n  expect(button).toBeInTheDocument();\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-userevent-differ-from-fireevent-in-react-testing-li",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does userEvent differ from fireEvent in React Testing Library?",
+    "answer": "fireEvent dispatches synchronous DOM events directly without simulating browser defaults or full physical interaction chains. userEvent simulates realistic user interaction sequences, dispatching multiple underlying events like mouseover, pointerdown, focus, and keypress. Tests using userEvent provide significantly higher confidence because they replicate actual browser behavior.",
+    "example": "Typing into a text field using userEvent.type triggers keydown, keypress, input, and focus events in sequence, whereas fireEvent.change skips keyboard input lifecycle events.",
+    "code": "import { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\ntest('simulates typing', async () => {\n  render(<input type=\"text\" />);\n  const input = screen.getByRole('textbox');\n  await userEvent.type(input, 'Hello World');\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-act-in-react-testing-and-how-does-rea",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the purpose of act() in React testing, and how does React Testing Library handle it?",
+    "answer": "act() ensures that all pending state updates, effect calls, and DOM re-renders are fully processed before test assertions run. React Testing Library automatically wraps user interactions and render helper calls within act() block wrappers. Developers only need manual act() wrappers when dealing with custom external timers, unhandled promises, or subscription callbacks.",
+    "example": "Advancing fake timers to trigger a debounced search input requires manually wrapping timer controls inside act().",
+    "code": "import { act } from 'react';\ntest('handles timer advancement', () => {\n  jest.useFakeTimers();\n  act(() => {\n    jest.advanceTimersByTime(1000);\n  });\n  jest.useRealTimers();\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-mock-functions-in-jest-allow-verification-of-componen",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How do mock functions in Jest allow verification of component callback props?",
+    "answer": "jest.fn() creates a mock function that tracks invocations, argument details, and return values without calling real logic. Passing a mock function as a prop allows tests to verify component interactions by asserting if and how many times the handler was triggered. This isolates component unit tests from external API logic or parent state implementations.",
+    "example": "Passing a mock callback function into a custom Form component allows tests to verify that submitting the form executes the submit handler with typed data.",
+    "code": "import { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\ntest('triggers submit event', async () => {\n  const handleSubmit = jest.fn();\n  render(<button onClick={handleSubmit}>Save</button>);\n  await userEvent.click(screen.getByRole('button'));\n  expect(handleSubmit).toHaveBeenCalledTimes(1);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-a-protected-route-component-in-react-router-work",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How does a Protected Route component in React Router work?",
+    "answer": "A Protected Route component acts as a guard wrapper around restricted UI routes in an application. It checks the user's authentication status from a context or global state store. If the user is authenticated, it renders the child components or nested outlet, but if unauthenticated, it redirects them to a login route.",
+    "example": "It functions like a security guard at a building entrance who verifies your badge before allowing you access to private offices.",
+    "code": "function ProtectedRoute({ user, children }) {\n  if (!user) {\n    return <Navigate to=\"/login\" replace />;\n  }\n  return children ? children : <Outlet />;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-should-sensitive-authentication-tokens-be-stored-in-http",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why should sensitive authentication tokens be stored in HttpOnly cookies rather than localStorage?",
+    "answer": "Storing tokens in localStorage makes them accessible to any JavaScript running on the same domain, creating vulnerability to Cross-Site Scripting (XSS) attacks. HttpOnly cookies cannot be accessed or modified via client-side scripts, neutralizing script-based token theft. Browser networking handles sending HttpOnly cookies automatically with request credentials.",
+    "example": "It is like keeping your passkey in a locked safe on the door frame rather than leaving it under the welcome mat where anyone can grab it.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-an-authentication-loading-state-durin",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the purpose of an authentication loading state during initial application boot?",
+    "answer": "When a React application initializes, it must often perform an asynchronous check to restore existing user sessions from cookies or tokens. Without an auth loading state, the router might immediately assume the user is unauthenticated and trigger a false redirect to the login page. An initial loading flag delays routing decisions until session verification completes.",
+    "example": "It is like a hotel desk clerk asking you to wait briefly while they look up your reservation before deciding whether to hand over a key.",
+    "code": "function AuthGate({ isLoading, isAuthenticated, children }) {\n  if (isLoading) {\n    return <div>Loading session...</div>;\n  }\n  return isAuthenticated ? children : <Navigate to=\"/login\" />;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-http-request-interceptors-assist-in-handling-token-re",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How do HTTP request interceptors assist in handling token refresh in React applications?",
+    "answer": "HTTP request interceptors sit between application API calls and server responses to handle authentication transparently. When an API call returns a 401 Unauthorized status, the response interceptor catches the error, sends a request to renew the expired access token, and retries the original request. This isolates authentication renewal logic from UI components.",
+    "example": "It works like an administrative assistant who automatically renews your expired library permit behind the scenes when a checkout request is rejected.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-react-context-be-leveraged-to-share-authentication-s",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How can React Context be leveraged to share authentication state across an entire application?",
+    "answer": "React Context provides a global state container that exposes auth credentials and helper functions like login and logout to all child components. It prevents deep prop drilling through navigation bars, forms, and route guards. Any component subscribed to the context automatically re-renders when authentication state updates.",
+    "example": "It acts like a central public address system in a building that announces status updates simultaneously to every room.",
+    "code": "const AuthContext = createContext(null);\nfunction AuthProvider({ children }) {\n  const [user, setUser] = useState(null);\n  const logout = () => setUser(null);\n  return <AuthContext.Provider value={{ user, logout }}>{children}</AuthContext.Provider>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-starttransition-and-how-does-react-treat-state-updat",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What is startTransition and how does React treat state updates wrapped inside it?",
+    "answer": "startTransition allows developers to mark specific state updates as non-urgent transitions, letting urgent updates like typing or clicking take precedence. React can interrupt or yield during the transition render pass to keep the browser main thread responsive. If new urgent updates arrive while a transition render is in progress, React discards the stale work and prioritizes the new input.",
+    "example": "Typing into a search input updates the input field text instantly while rendering a heavy filtered result list is marked as a transition.",
+    "code": "const [query, setQuery] = useState(\"\");\nconst [list, setList] = useState(initialList);\nconst [isPending, startTransition] = useTransition();\n\nfunction handleChange(e) {\n  setQuery(e.target.value);\n  startTransition(() => {\n    setList(filterHeavyData(e.target.value));\n  });\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-usedeferredvalue-differ-from-traditional-debouncing",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How does useDeferredValue differ from traditional debouncing or throttling techniques?",
+    "answer": "Debouncing and throttling introduce fixed artificial time delays before updating state regardless of hardware speed. In contrast, useDeferredValue defers rendering the value adaptively, rendering immediately on fast devices while yielding to user input on slower hardware. It works directly with React's concurrent rendering engine without introducing unnecessary lag on capable devices.",
+    "example": "Showing a lag-free live preview of a complex chart while adjusting a slider control.",
+    "code": "function ChartWrapper({ text }) {\n  const deferredText = useDeferredValue(text);\n  const isStale = text !== deferredText;\n  return (\n    <div style={{ opacity: isStale ? 0.5 : 1 }}>\n      <HeavyChart query={deferredText} />\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-purpose-of-the-ispending-flag-returned-by-the-us",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What is the purpose of the isPending flag returned by the useTransition hook?",
+    "answer": "The isPending flag indicates whether React is currently processing a transition render in the background. It allows components to show non-blocking pending UI indicators, such as a subtle spinner or inline loader, while keeping existing content visible and interactive. This prevents jarring full-page suspense fallback flashes during navigation or heavy updates.",
+    "example": "Showing a dimming effect or tiny spinner on a button while fetching the next page of table data without blocking user interactions.",
+    "code": "function NavigationTab({ tabId, onClick }) {\n  const [isPending, startTransition] = useTransition();\n  return (\n    <button onClick={() => startTransition(() => onClick(tabId))}>\n      Tab {tabId} {isPending && <Spinner />}\n    </button>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-transitions-interact-with-react-suspense-fallbacks",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How do transitions interact with React Suspense fallbacks?",
+    "answer": "Wrapping state updates that trigger Suspense inside startTransition prevents React from hiding already visible content behind a fallback spinner. React maintains the current UI on screen while performing the async transition work in the background. Once the new data resolves, React seamlessly swaps the UI to the newly rendered content.",
+    "example": "Navigating between tabs in a dashboard retains the current tab view until the incoming tab's asynchronous data finishes loading.",
+    "code": "function TabContainer({ activeTab, setTab }) {\n  const [isPending, startTransition] = useTransition();\n  const selectTab = (nextTab) => {\n    startTransition(() => setTab(nextTab));\n  };\n  return <div style={{ opacity: isPending ? 0.6 : 1 }}><TabContent tab={activeTab} selectTab={selectTab} /></div>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-should-you-choose-usedeferredvalue-over-usetransition",
+    "topic": "react",
+    "level": "Senior",
+    "question": "When should you choose useDeferredValue over useTransition?",
+    "answer": "You should use useTransition when you own the state setter call and want to wrap the update logic directly inside event handlers. Conversely, useDeferredValue is ideal when you receive a value from props or a third-party library parent component where you do not have direct access to the state setter. Both hooks achieve concurrent rendering responsiveness, but fit different architectural patterns.",
+    "example": "Deferring expensive sub-component re-renders when receiving dynamic search terms from an external search bar component.",
+    "code": "function Dashboard({ externalSearchQuery }) {\n  const deferredQuery = useDeferredValue(externalSearchQuery);\n  return <HeavyDataGrid filter={deferredQuery} />;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-are-the-main-benefits-of-structuring-a-large-react-appl",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What are the main benefits of structuring a large React application by feature rather than technical layer?",
+    "answer": "Feature-based architecture groups files by domain capability, which improves code locality and makes features self-contained. It reduces context-switching across distant folders like actions, reducers, and components when making feature changes. This structure also facilitates code ownership in large engineering teams and enables easier code-splitting.",
+    "example": "In an e-commerce platform, keeping checkout components, hooks, state, and API services inside a single checkout directory allows the checkout team to modify their domain without touching top-level global directories.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-principle-of-co-location-apply-to-scaling-large",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How does the principle of co-location apply to scaling large React codebases?",
+    "answer": "Co-location advocates keeping code, tests, styles, and static assets as close as possible to where they are primarily used. By keeping feature-specific utilities and components sub-folder nested, top-level directories stay clean and module boundaries remain explicit. When a feature is deprecated or deleted, removing its single parent directory cleanly purges all related assets without leaving orphaned files.",
+    "example": "Placing a custom hook directly inside the billing feature hooks directory instead of a global hooks folder ensures it is only surfaced where relevant.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-architectural-risks-are-associated-with-using-barrel-fi",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What architectural risks are associated with using barrel files (index.ts) in large React applications, and how can they be mitigated?",
+    "answer": "Barrel files simplify import paths, but they can unintentionally cause circular dependencies and break tree-shaking by importing unused code bundles. In large codebases, deep barrel imports can significantly degrade build speed and hot-module replacement times. Mitigations include enforcing strict import lint rules, preventing barrel re-exports across major feature boundaries, or using explicit module path aliases.",
+    "example": "Importing a single utility from a components barrel file might pull in large heavy third-party UI libraries bundled inside other unused components exported by that same barrel file.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-teams-prevent-cross-feature-coupling-in-enterprise-r",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How can teams prevent cross-feature coupling in enterprise React applications?",
+    "answer": "Cross-feature coupling is mitigated by enforcing strict module encapsulation rules where features can only import from shared infrastructure or public API entry points. If Feature A needs data or logic from Feature B, that logic should be hoisted to a shared domain layer or passed via dynamic composition. Tooling like ESLint boundaries plugins can statically block unauthorized cross-domain imports.",
+    "example": "Preventing the analytics feature from directly importing internal helper components from the user-profile feature ensures features remain independently testable and deployable.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-architectural-distinction-between-core-and-share",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What is the architectural distinction between core and shared directories in scalable React folder structures?",
+    "answer": "The core directory contains global singleton infrastructure, essential initialization logic, and base app providers that the entire app relies on to function. The shared directory contains domain-agnostic re-usable assets such as design system components, utility functions, and generic custom hooks. Core modules are initialized at application startup, whereas shared modules are stateless utilities consumed on-demand across features.",
+    "example": "Storing HTTP client setups and authentication token storage in core/api while keeping reusable base buttons and modals in shared/ui.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-client-side-route-transitions-in-react-impact-screen-",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How do client-side route transitions in React impact screen reader accessibility, and how can focus management solve this?",
+    "answer": "In single-page React applications, client-side route transitions do not trigger standard browser reloads, leaving screen reader focus stranded on previous triggers or reset to the top document body. Developers must programmatically shift focus to a container or top-level heading using tabIndex={-1} upon navigation. This guarantees screen reader users receive immediate auditory feedback about the new page content.",
+    "example": "When a blind user clicks a navigation link in a React app, focus moves directly to the page heading so the user hears the new page title immediately.",
+    "code": "function PageContainer({ title, children }) {\n  const headingRef = useRef(null);\n  useEffect(() => {\n    headingRef.current?.focus();\n  }, [title]);\n  return (\n    <main tabIndex={-1} ref={headingRef}>\n      <h1>{title}</h1>\n      {children}\n    </main>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-the-aria-live-attribute-facilitate-accessible-dynam",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How does the aria-live attribute facilitate accessible dynamic UI updates in React applications?",
+    "answer": "React applications frequently update small portions of the DOM asynchronously without reloading the entire page. The aria-live attribute alerts assistive technologies to these background updates, reading out content changes dynamically. Using aria-live=\"polite\" queues notifications until the user is idle, whereas aria-live=\"assertive\" immediately interrupts current screen reader speech.",
+    "example": "Announcing a '3 items added to cart' notification without interrupting an active screen reader voice prompt when a customer clicks an add-to-cart button.",
+    "code": "function StatusAnnouncer({ message }) {\n  return (\n    <div aria-live=\"polite\" aria-atomic=\"true\" className=\"sr-only\">\n      {message}\n    </div>\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-server-side-rendering-ssr-or-static-site-generation-s",
+    "topic": "react",
+    "level": "Senior",
+    "question": "Why is Server-Side Rendering (SSR) or Static Site Generation (SSG) preferred over Client-Side Rendering (CSR) for React application SEO?",
+    "answer": "While modern search engine bots can execute JavaScript, CSR requires additional rendering resources and time, leading to delayed or incomplete indexing. SSR and SSG deliver fully rendered HTML documents directly on the initial HTTP response, allowing crawlers to instantly index content and metadata. Additionally, fast initial HTML delivery significantly improves key Core Web Vitals performance metrics such as Largest Contentful Paint (LCP).",
+    "example": "An e-commerce site serving pre-rendered product detail HTML pages to allow search engine bots to instantly scrape product titles, descriptions, and prices.",
+    "code": "",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-key-accessibility-requirements-must-be-satisfied-when-b",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What key accessibility requirements must be satisfied when building a custom modal component in React?",
+    "answer": "An accessible modal must restrict keyboard navigation within its DOM hierarchy so users cannot tab into hidden background content. It must also assign role=\"dialog\", set aria-modal=\"true\", label the dialog, and preserve focus on the trigger element to restore it when closed. Finally, pressing the Escape key must immediately dismiss the modal component.",
+    "example": "A user pressing the Tab key repeatedly inside an open confirmation modal where focus loops strictly between the 'Cancel' and 'Confirm' buttons.",
+    "code": "function AccessibleModal({ isOpen, onClose, children }) {\n  useEffect(() => {\n    const handleKeyDown = (e) => e.key === 'Escape' && onClose();\n    if (isOpen) window.addEventListener('keydown', handleKeyDown);\n    return () => window.removeEventListener('keydown', handleKeyDown);\n  }, [isOpen, onClose]);\n  if (!isOpen) return null;\n  return <div role=\"dialog\" aria-modal=\"true\">{children}</div>;\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-structured-data-json-ld-be-integrated-into-a-react-a",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How can structured data (JSON-LD) be integrated into a React application to enhance search engine rich snippets?",
+    "answer": "Structured data provides standardized JSON schemas that help search engine crawlers understand page context and render rich search snippets. In React, JSON-LD is typically injected into the document head or body using a script tag with type=\"application/ld+json\" populated via dangerouslySetInnerHTML. Rendering this structured metadata during Server-Side Rendering ensures immediate discovery by web crawlers.",
+    "example": "Injecting product review schemas so that Google displays star ratings and review counts directly within search result listings.",
+    "code": "function ProductSEO({ product }) {\n  const schemaData = {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Product\",\n    \"name\": product.name,\n    \"price\": product.price\n  };\n  return (\n    <script\n      type=\"application/ld+json\"\n      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}\n    />\n  );\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-fs-readfile-and-fs-readfilesy",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the difference between fs.readFile() and fs.readFileSync() in Node.js?",
+    "answer": "fs.readFile() reads files asynchronously without blocking the Node.js event loop, executing a callback when complete. In contrast, fs.readFileSync() blocks the execution of subsequent code until the file is entirely loaded. Using synchronous file operations in a production web server can severely limit concurrency.",
+    "example": "Reading configuration settings during server initialization can be done synchronously, whereas handling client uploaded files must be done asynchronously.",
+    "code": "const fs = require('fs');\nfs.readFile('example.txt', 'utf8', (err, data) => {\n  if (err) return console.error(err);\n  console.log(data);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-path-join-and-path-resolve-in",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the difference between path.join() and path.resolve() in Node.js?",
+    "answer": "path.join() concatenates all given path segments together using the platform-specific separator and normalizes the resulting path. path.resolve() processes segments from right to left to construct an absolute path using the root or current directory as needed. If no absolute path is reached, path.resolve() automatically prepends the current working directory.",
+    "example": "Constructing safe relative paths from components uses path.join(), while generating absolute paths for file system operations uses path.resolve().",
+    "code": "const path = require('path');\nconst joined = path.join('/users', 'admin', '../guest', 'file.txt');\nconst resolved = path.resolve('guest', 'file.txt');\nconsole.log(joined);\nconsole.log(resolved);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-you-handle-http-request-bodies-in-node-js-using-the-c",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How do you handle HTTP request bodies in Node.js using the core http module?",
+    "answer": "Incoming HTTP requests in Node.js are Readable streams, requiring body data to be collected in chunks as it arrives. Developers listen for 'data' events to accumulate incoming Buffer chunks into a complete payload string or buffer. Once the 'end' event fires, the accumulated body can be parsed as JSON or form data.",
+    "example": "Processing raw incoming HTTP POST data from an incoming web form submit without using high-level frameworks like Express.",
+    "code": "const http = require('http');\nhttp.createServer((req, res) => {\n  let body = '';\n  req.on('data', chunk => body += chunk.toString());\n  req.on('end', () => {\n    res.end('Received body');\n  });\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-useful-system-level-information-can-be-retrieved-using-",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What useful system-level information can be retrieved using the Node.js os core module?",
+    "answer": "The os module provides utilities to retrieve operating system metadata such as available memory, total memory, CPU architectures, and platform details. Methods like os.freemem() and os.totalmem() allow applications to monitor real-time system memory usage. Additionally, os.cpus() exposes information regarding logical CPU cores installed on the system.",
+    "example": "Checking real-time memory usage on host servers to monitor health and trigger autoscaling alerts.",
+    "code": "const os = require('os');\nconst freeMem = os.freemem();\nconst totalMem = os.totalmem();\nconsole.log(`Memory Usage: ${freeMem} / ${totalMem}`);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-dirname-and-process-cwd-in-no",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the difference between __dirname and process.cwd() in Node.js path handling?",
+    "answer": "__dirname returns the absolute directory path of the JavaScript file currently being executed. process.cwd() returns the absolute path of the current working directory from which the Node.js process was initiated. These paths can differ if a script is executed from outside its project root folder.",
+    "example": "Locating static asset templates relative to project source code requires using __dirname rather than process.cwd().",
+    "code": "const path = require('path');\nconsole.log('Script Directory:', __dirname);\nconsole.log('Working Directory:', process.cwd());",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-callback-function-in-node-js-and-how-does-the-erro",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is a callback function in Node.js, and how does the error-first callback pattern work?",
+    "answer": "A callback function is a function passed as an argument to another function, which is invoked once an asynchronous operation completes. Node.js standardizes this with the error-first callback pattern, where the first argument is reserved for an error object and subsequent arguments contain the success data. If no error occurs during execution, the first argument is passed as null or undefined.",
+    "example": "Ordering food at a counter and receiving a buzzer that buzzes either when your food is ready or if there is a problem in the kitchen.",
+    "code": "function fetchData(callback) {\n  setTimeout(() => {\n    const err = null;\n    const data = \"Payload loaded\";\n    callback(err, data);\n  }, 100);\n}\nfetchData((err, result) => {\n  if (err) return console.error(err);\n  console.log(result);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-callback-hell-pyramid-of-doom-and-how-can-it-be-prev",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is Callback Hell (Pyramid of Doom) and how can it be prevented?",
+    "answer": "Callback hell occurs when multiple nested callbacks are chained together sequentially, producing deeply indented and unreadable code. This pattern makes exception handling complex, code reusability difficult, and code maintainability poor. It can be prevented by modularizing code into named functions, using Promises, or applying async/await syntax.",
+    "example": "Opening five locked Russian nesting dolls where each key to the next doll is locked inside the current one.",
+    "code": "getUser(userId, (err, user) => {\n  getOrders(user.id, (err, orders) => {\n    getOrderDetails(orders[0].id, (err, details) => {\n      console.log(details);\n    });\n  });\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-javascript-promise-and-what-are-its-three-fundamen",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is a JavaScript Promise, and what are its three fundamental states?",
+    "answer": "A Promise is an object representing the eventual completion or failure of an asynchronous operation and its resulting value. It allows asynchronous methods to return values like synchronous methods by acting as a placeholder. At any given moment, a Promise exists in one of three states: pending, fulfilled, or rejected.",
+    "example": "Holding a claim check for a coat at a cloakroom, which will later yield your coat or a notice that it was lost.",
+    "code": "const checkStatus = new Promise((resolve, reject) => {\n  const isReady = true;\n  if (isReady) {\n    resolve(\"Task Complete\");\n  } else {\n    reject(new Error(\"Task Failed\"));\n  }\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-async-await-syntax-improve-asynchronous-code-compar",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How does async/await syntax improve asynchronous code compared to raw Promises?",
+    "answer": "The async/await syntax acts as syntactic sugar on top of Promises, allowing asynchronous code to be written in a sequential, synchronous-looking style. It removes the need for nested .then() chains and allows developers to handle errors using standard try...catch blocks. Functions marked with the async keyword always return a Promise automatically.",
+    "example": "Waiting in a physical line for your turn step-by-step rather than handing out contact slips and waiting for callbacks.",
+    "code": "async function loadData() {\n  try {\n    const response = await fetchInfo();\n    console.log(response);\n  } catch (err) {\n    console.error(err);\n  }\n}",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-promise-all-and-how-does-it-handle-rejections-compar",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is Promise.all() and how does it handle rejections compared to Promise.allSettled()?",
+    "answer": "Promise.all() takes an iterable of promises and returns a single Promise that resolves when all input promises fulfill, but it rejects immediately if any single promise rejects. In contrast, Promise.allSettled() waits for all promises to finish regardless of outcome, returning an array of status objects for each. Promise.allSettled() is preferred when operations are independent and partial failures are acceptable.",
+    "example": "A group travel package where everyone must board the bus before departure versus a roll call recording who arrived and who missed it.",
+    "code": "const p1 = Promise.resolve(10);\nconst p2 = Promise.resolve(20);\nPromise.all([p1, p2]).then((results) => {\n  console.log(results);\n});",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-eventemitter-class-in-node-js-and-how-does-it-fa",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the EventEmitter class in Node.js and how does it facilitate event-driven architecture?",
+    "answer": "The EventEmitter class in Node.js is a core module that enables objects to emit named events and register handler functions. It forms the foundation of Node.js's event-driven architecture by decoupling event producers from event consumers. When a named event is triggered, all attached listener functions are executed synchronously in the order they were registered.",
+    "example": "Think of a doorbell where pushing the button emits a signal that triggers the chime to sound without the button knowing how the chime works.",
+    "code": "const EventEmitter = require('events');\nconst myEmitter = new EventEmitter();\n\nmyEmitter.on('userLoggedIn', (user) => {\n  console.log(`Welcome, ${user}!`);\n});\n\nmyEmitter.emit('userLoggedIn', 'Alice');",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-difference-between-emitter-on-and-emitter-once-i",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the difference between emitter.on() and emitter.once() in Node.js EventEmitter?",
+    "answer": "The emitter.on() method registers a listener callback that runs every time the specified event is emitted. In contrast, emitter.once() registers a listener that triggers at most once for a given event, automatically removing itself immediately after invocation. This makes once() ideal for single-use notifications or one-time initialization tasks.",
+    "example": "Using emitter.once() is like redeeming a single-use coupon that expires after one scan, whereas emitter.on() is like using a recurring membership pass.",
+    "code": "const EventEmitter = require('events');\nconst emitter = new EventEmitter();\n\nemitter.once('init', () => console.log('Initialized!'));\nemitter.emit('init');\nemitter.emit('init');",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-handling-the-special-error-event-crucial-when-working",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Why is handling the special 'error' event crucial when working with EventEmitter?",
+    "answer": "In Node.js, if an EventEmitter emits an 'error' event and no listener is registered for it, Node.js treats it as an uncaught exception. This causes the application to print a stack trace and immediately terminate the process. Registering an explicit listener for 'error' ensures the application can handle failures gracefully without crashing.",
+    "example": "It is like having a designated emergency phone operator who picks up crisis calls, ensuring the organization does not shut down when an issue occurs.",
+    "code": "const EventEmitter = require('events');\nconst emitter = new EventEmitter();\n\nemitter.on('error', (err) => {\n  console.error('Handled error:', err.message);\n});\n\nemitter.emit('error', new Error('Something failed'));",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-eventemitter-handle-listener-execution-order-and-sy",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How does EventEmitter handle listener execution order and sync vs async behavior by default?",
+    "answer": "By default, EventEmitter calls all registered listeners synchronously in the exact order in which they were attached. This guarantees that event notifications occur predictably without race conditions between handlers. If asynchronous behavior is needed, listeners must explicitly schedule asynchronous tasks inside their callback bodies using setImmediate or Promise microtasks.",
+    "example": "It is like customers standing in a single line at a checkout counter, where each customer is served one by one in the order they arrived.",
+    "code": "const EventEmitter = require('events');\nconst emitter = new EventEmitter();\n\nemitter.on('data', () => console.log('Listener 1'));\nemitter.on('data', () => console.log('Listener 2'));\n\nemitter.emit('data');",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-default-maxlisteners-limit-in-eventemitter-and-w",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the default maxListeners limit in EventEmitter and why does Node.js enforce it?",
+    "answer": "By default, an EventEmitter allows a maximum of 10 listeners for any single event type. Node.js enforces this limit to help developers detect memory leaks caused by accidentally attaching listeners repeatedly without removing them. Exceeding this limit logs a warning message in stderr, though it does not stop the listeners from running.",
+    "example": "It acts like a safety capacity indicator on a container that alerts you when too many connections are being added.",
+    "code": "const EventEmitter = require('events');\nconst emitter = new EventEmitter();\n\nemitter.setMaxListeners(15);\nconsole.log(emitter.getMaxListeners());",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-document-in-mongodb-and-how-does-bson-relate-to-js",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is a document in MongoDB and how does BSON relate to JSON?",
+    "answer": "A document in MongoDB is the basic unit of data storage, organized as key-value pairs similar to JSON objects. Internally, MongoDB converts JSON data into BSON (Binary JSON), which allows for faster parsing and efficient storage. BSON also extends basic JSON by supporting additional data types such as Date, ObjectId, and binary data.",
+    "example": "A user profile record containing a name, email address, and list of permissions is stored as a single document in MongoDB.",
+    "code": "const userDocument = {\n  _id: \"507f1f77bcf86cd799439011\",\n  name: \"Alice\",\n  age: 28,\n  skills: [\"JavaScript\", \"MongoDB\"]\n};\nconsole.log(userDocument.name);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-collection-in-mongodb-and-how-does-it-compare-to-a",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is a collection in MongoDB and how does it compare to a relational database table?",
+    "answer": "A collection in MongoDB is a grouped container of documents stored inside a database. Unlike relational database tables, collections do not enforce a rigid column schema by default, meaning documents within the same collection can have varying fields. This flexibility enables developers to iterate on application data structures without performing database schema migrations.",
+    "example": "A collection named orders can hold individual order documents, where some orders include discount code details while others do not.",
+    "code": "const usersCollection = db.collection('users');\nconst query = { status: 'active' };\nconst activeUsers = await usersCollection.find(query).toArray();\nconsole.log(activeUsers.length);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-inserting-documents-using-insertone-differ-from-ins",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How does inserting documents using insertOne() differ from insertMany() in MongoDB?",
+    "answer": "The insertOne() method adds a single document to a collection and returns an object containing the inserted document's generated _id. In contrast, insertMany() accepts an array of documents to perform a bulk insert in a single request. Using insertMany() reduces network round-trips to the database when writing multiple records at once.",
+    "example": "Use insertOne() when a new user registers, and use insertMany() when seeding initial application data with dozens of catalog categories.",
+    "code": "const singleResult = await db.collection('products').insertOne({ name: 'Pen', price: 2 });\nconst bulkResult = await db.collection('products').insertMany([\n  { name: 'Pencil', price: 1 },\n  { name: 'Notebook', price: 5 }\n]);",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-role-of-updateone-and-updatemany-and-how-do-atom",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the role of updateOne() and updateMany() and how do atomic update operators like $set work?",
+    "answer": "The updateOne() method modifies the first document matching a query filter, whereas updateMany() updates all matching documents across the collection. Operators like $set modify specific fields inside target documents without replacing the entire document. Without using $set, passing plain object key-values to an update operation would completely overwrite the original document.",
+    "example": "You would use updateMany() with $set to flag all user accounts that have been inactive for over a year as suspended.",
+    "code": "const filter = { status: 'pending' };\nconst updateDoc = { $set: { status: 'processed' } };\nconst result = await db.collection('orders').updateMany(filter, updateDoc);\nconsole.log(result.modifiedCount);",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-deleteone-and-deletemany-work-when-removing-documents",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How do deleteOne() and deleteMany() work when removing documents from a collection?",
+    "answer": "The deleteOne() method searches a collection for documents matching a filter query and deletes only the first match encountered. The deleteMany() method deletes every single document that meets the query criteria. If an empty query object is passed to deleteMany(), all documents inside the targeted collection will be removed.",
+    "example": "A user deleting their account triggers deleteOne(), whereas clearing out temporary log entries created yesterday uses deleteMany().",
+    "code": "const collection = db.collection('logs');\nconst removeOne = await collection.deleteOne({ level: 'debug' });\nconst removeAllOld = await collection.deleteMany({ level: 'info' });\nconsole.log(removeOne.deletedCount, removeAllOld.deletedCount);",
+    "origin": "gemini"
   }
 ]

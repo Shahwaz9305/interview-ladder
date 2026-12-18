@@ -9,6 +9,7 @@ import { parseFilters, filterItems } from '@/lib/filter'
 import { paginate } from '@/lib/paginate'
 import SaveBar from '@/components/SaveBar'
 import ReviewBar from '@/components/ReviewBar'
+import Link from 'next/link'
 
 export async function generateMetadata({ params }) {
   return topicMeta(await params, 'Output questions')
@@ -32,7 +33,13 @@ export default async function OutputPage({ params, searchParams }) {
 
       <div className="space-y-4">
         {items.map((o) => (
-          <article key={o.id} className="card fade-up p-5">
+          <article
+            key={o.id}
+            id={`q-${o.id}`}
+            data-qkey={`output:${o.id}`}
+            data-qtitle={String(o.code).split('\n')[0].slice(0, 80)}
+            className="card fade-up p-5"
+          >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <h3 className="min-w-0 text-lg font-semibold">What is the output?</h3>
               <Badges item={o} />
@@ -54,6 +61,15 @@ export default async function OutputPage({ params, searchParams }) {
                 <code>{o.answer}</code>
               </pre>
               <p className="mt-2 text-sm text-[color:var(--muted)]">{o.why}</p>
+              {topic === 'javascript' && o.code && encodeURIComponent(o.code).length < 6000 && (
+                <Link
+                  href={`/playground?code=${encodeURIComponent(o.code)}`}
+                  prefetch={false}
+                  className="mt-3 inline-block text-sm text-[color:var(--accent)] hover:underline"
+                >
+                  Try it in the playground →
+                </Link>
+              )}
             </details>
 
             <div className="mt-3 space-y-3">

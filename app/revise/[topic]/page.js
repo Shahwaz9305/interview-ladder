@@ -15,8 +15,8 @@ import Link from 'next/link'
 
 export const generateMetadata = ({ params }) => topicMeta(params, 'quick revise');
 
-export function generateStaticParams() {
-  return topics.map(t => ({ topic: t.slug }));
+export async function generateMetadata({ params }) {
+  return topicMeta(await params, 'quick revise')
 }
 
 export default async function RevisePage({ params, searchParams }) {
@@ -63,7 +63,7 @@ export default async function RevisePage({ params, searchParams }) {
       </p>
 
       {questions.map(q => (
-        <details key={q.id} className="card mb-2 p-3">
+        <details key={q.id} id={`q-${q.id}`} data-qkey={`revise:${q.id}`} data-qtitle={q.question}>
           <summary className="flex cursor-pointer flex-wrap items-center gap-2">
             <OriginBadge origin={q.origin} />
             {q.question}

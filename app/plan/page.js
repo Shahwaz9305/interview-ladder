@@ -7,11 +7,12 @@ import code from '@/data/code.json'
 import output from '@/data/output.json'
 import ConfirmSubmit from '@/components/ConfirmSubmit'
 import { savePlan, deletePlan } from './actions'
+import { TOPIC_LABEL } from '@/lib/topicLabels'
 
 export const metadata = { title: 'Interview plan' }
 
 const TZ = 'Asia/Kolkata' // same as the dashboard
-const TOPIC_LABEL = { javascript: 'JavaScript', react: 'React', node: 'Node & MongoDB', dsa: 'DSA' }
+
 const NOTICES = {
   baddate: 'Choose a valid interview date.',
   past: 'That date has already passed. Choose a date from today onwards.',

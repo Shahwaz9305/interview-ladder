@@ -4,10 +4,11 @@ import { getDb } from '@/lib/db'
 import { levels } from '@/data/topics'
 import theory from '@/data/theory.json'
 import output from '@/data/output.json'
+import { TOPIC_LABEL } from '@/lib/topicLabels'
 
 export const metadata = { title: 'Mock interview' }
 
-const TOPIC_LABEL = { javascript: 'JavaScript', react: 'React', node: 'Node & MongoDB', dsa: 'DSA', weak: 'Weak areas' }
+
 const field =
   'w-full rounded-lg border border-[color:var(--line)] bg-transparent px-3 py-2 text-sm'
 

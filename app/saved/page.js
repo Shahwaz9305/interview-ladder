@@ -7,6 +7,7 @@ import code from '@/data/code.json'
 import output from '@/data/output.json'
 import quiz from '@/data/quiz.json'
 import RemoveSaved from '@/components/RemoveSaved'
+import { TOPIC_LABEL as TOPIC } from '@/lib/topicLabels'
 
 export const metadata = { title: 'Saved questions' }
 

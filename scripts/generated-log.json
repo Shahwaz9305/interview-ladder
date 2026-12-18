@@ -60,6 +60,17 @@
   "react|Mid|useRef, useMemo, useCallback and useReducer": true,
   "react|Mid|Reconciliation and how React updates the DOM": true,
   "react|Mid|Controlled vs uncontrolled components": true,
-  "react|Mid|Error boundaries and Suspense": true
-
+  "react|Mid|Error boundaries and Suspense": true,
+  "javascript|Mid|Deep vs shallow copy and immutability": true,
+  "javascript|Mid|Fetch API, cookies and browser storage": true,
+  "react|Mid|HOCs, render props, portals and compound components": true,
+  "react|Mid|Testing React components with Jest and Testing Library": true,
+  "react|Mid|Authentication flow and protected routes": true,
+  "react|Senior|Concurrent features: transitions and useDeferredValue": true,
+  "react|Senior|Large-app architecture and folder structure": true,
+  "react|Senior|Accessibility and SEO in React apps": true,
+  "node|Beginner|Core modules: fs, path, http and os": true,
+  "node|Beginner|Callbacks, promises and async patterns in Node": true,
+  "node|Beginner|EventEmitter and Node.js architecture": true,
+  "node|Beginner|MongoDB basics: documents, collections and CRUD": true
 }

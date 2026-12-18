@@ -58,5 +58,27 @@
     "Merge Sort guarantees O(n log n) worst-case time using extra space, whereas Quick Sort operates in-place with average O(n log n) time but O(n^2) worst-case time.",
     "Caching minimizes data retrieval latency by storing frequently requested items in fast-access memory, typically managed via eviction strategies like LRU.",
     "Load balancers distribute incoming traffic across redundant application servers to support horizontal scaling and ensure high availability."
-  ]
+  ],
+  "nextjs": [
+  "Server Components are the default in the App Router; add 'use client' only where you need state or browser APIs.",
+  "Pick the rendering mode per page: static, dynamic or revalidated.",
+  "Server Actions handle form submits without writing an API route.",
+  "Data is cached in layers, so know when and how to revalidate.",
+  "Use the Image, Font and Metadata APIs for speed and SEO."
+],
+"sql": [
+  "JOINs combine tables; know inner vs left and when rows go missing.",
+  "WHERE filters rows before grouping; HAVING filters groups after.",
+  "Indexes speed up reads but slow down writes.",
+  "A transaction is all-or-nothing (ACID); isolation levels trade safety for speed.",
+  "Read EXPLAIN output before guessing why a query is slow."
+],
+"typescript": [
+  "Types are erased at compile time; they don't exist at runtime.",
+  "Prefer unknown over any, and narrow it before use.",
+  "Interfaces describe object shapes; type aliases also cover unions and mapped types.",
+  "Generics keep functions flexible without losing type safety.",
+  "Use utility types (Partial, Pick, Omit, Record) instead of retyping shapes."
+]
+
 }

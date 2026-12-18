@@ -433,5 +433,1085 @@
     "correct": 3,
     "why": "Attaching a single event listener to a container element improves memory efficiency and automatically handles dynamic child additions.",
     "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-you-attempt-to-modify-a-property-of-a-froz",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What happens when you attempt to modify a property of a frozen object in strict mode?",
+    "options": [
+      "It converts the object to an unfrozen shallow copy",
+      "It silently fails and continues execution",
+      "It throws a TypeError",
+      "It creates a new property dynamically"
+    ],
+    "correct": 2,
+    "why": "In strict mode, attempting to write to a non-writable or frozen property throws a TypeError.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-of-the-following-functions-performs-a-native-deep-copy",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which of the following functions performs a native deep copy in modern JavaScript environments?",
+    "options": [
+      "Array.prototype.slice()",
+      "Object.freeze()",
+      "Object.assign()",
+      "structuredClone()"
+    ],
+    "correct": 3,
+    "why": "structuredClone() is a built-in browser and Node.js global function designed specifically for deep copying values.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-json-parse-json-stringify-obj-handle-properties-con",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "How does JSON.parse(JSON.stringify(obj)) handle properties containing undefined values?",
+    "options": [
+      "It preserves undefined values as-is",
+      "It converts undefined values to null",
+      "It throws a SerializationError",
+      "It completely omits properties with undefined values"
+    ],
+    "correct": 3,
+    "why": "JSON.stringify omits object properties whose values are undefined during serialization.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-property-descriptor-attribute-determines-whether-a-pro",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which property descriptor attribute determines whether a property's value can be changed with an assignment operator?",
+    "options": [
+      "configurable",
+      "extensible",
+      "writable",
+      "enumerable"
+    ],
+    "correct": 2,
+    "why": "The writable attribute controls whether an assignment operator can modify a property's value.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-main-difference-between-object-seal-and-object-f",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the main difference between Object.seal() and Object.freeze()?",
+    "options": [
+      "Object.seal allows adding new properties, while Object.freeze does not",
+      "Object.seal performs a deep freeze on nested objects",
+      "Object.freeze allows property deletion while Object.seal does not",
+      "Object.seal allows modifying existing property values, while Object.freeze makes them read-only"
+    ],
+    "correct": 3,
+    "why": "Object.seal permits updating existing property values, whereas Object.freeze makes existing properties non-writable.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-to-the-original-array-when-array-prototype-conc",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What happens to the original array when Array.prototype.concat() is called on it?",
+    "options": [
+      "An error is thrown if the array contains nested objects",
+      "A new shallow copy array is returned without mutating the original",
+      "The original array is mutated in place",
+      "A deep copy array is returned"
+    ],
+    "correct": 1,
+    "why": "concat() creates and returns a new shallow array containing combined elements without mutating the original array.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-value-does-the-response-ok-property-hold-in-the-fetch-a",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What value does the response.ok property hold in the Fetch API when receiving an HTTP 404 status code?",
+    "options": [
+      "true",
+      "null",
+      "undefined",
+      "false"
+    ],
+    "correct": 3,
+    "why": "The ok property is true only if the response HTTP status code falls in the 200–299 range.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-cookie-attribute-prevents-client-side-javascript-scrip",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "Which cookie attribute prevents client-side JavaScript scripts from accessing the cookie via document.cookie?",
+    "options": [
+      "SameSite",
+      "Domain",
+      "Secure",
+      "HttpOnly"
+    ],
+    "correct": 3,
+    "why": "The HttpOnly attribute blocks access to cookies through client-side scripts to mitigate XSS risks.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-is-data-stored-in-sessionstorage-automatically-cleared-",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "When is data stored in sessionStorage automatically cleared by the browser?",
+    "options": [
+      "After 24 hours automatically",
+      "When the user closes the specific browser tab or window",
+      "When the user navigates to another domain",
+      "When the page is reloaded"
+    ],
+    "correct": 1,
+    "why": "sessionStorage data persists for the life of the tab/window session and is cleared upon closing that tab or window.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-default-credentials-mode-for-native-fetch-reques",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the default credentials mode for native fetch() requests in modern browsers?",
+    "options": [
+      "omit",
+      "include",
+      "cors",
+      "same-origin"
+    ],
+    "correct": 3,
+    "why": "By default, fetch uses 'same-origin', sending credentials like cookies only for requests to the exact same origin.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-a-web-page-updates-a-key-in-localstorage-which-window-r",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "When a web page updates a key in localStorage, which window receives the storage event?",
+    "options": [
+      "Every open window in the browser regardless of origin",
+      "All other open windows/tabs of the same origin, but NOT the current window",
+      "Only the current window that made the change",
+      "No window unless registered with WebSockets"
+    ],
+    "correct": 1,
+    "why": "The storage event is dispatched to all other tabs and windows belonging to the same origin, excluding the window that initiated the modification.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-typical-storage-quota-limit-per-origin-for-local",
+    "topic": "javascript",
+    "level": "Mid",
+    "question": "What is the typical storage quota limit per origin for localStorage in most modern browsers?",
+    "options": [
+      "500 KB",
+      "50 MB",
+      "5 MB",
+      "Unlimited"
+    ],
+    "correct": 2,
+    "why": "Most standard modern browsers allocate roughly 5 MB of storage space per origin for localStorage.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-major-disadvantage-of-nesting-multiple-higher-orde",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is a major disadvantage of nesting multiple Higher-Order Components (HOCs)?",
+    "options": [
+      "It breaks React state persistence completely",
+      "It prevents server-side rendering from functioning",
+      "It causes wrapper hell and makes prop origin difficult to trace",
+      "It forces components to convert into class components"
+    ],
+    "correct": 2,
+    "why": "Deeply nesting HOCs creates an extensive component hierarchy and obscures which HOC injected which specific prop into the wrapped component.",
+    "origin": "gemini"
+  },
+  {
+    "id": "where-is-a-component-rendered-inside-reactdom-createportal-c",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Where is a component rendered inside ReactDOM.createPortal(child, container) located in the physical DOM?",
+    "options": [
+      "Directly inside the parent element's DOM node",
+      "Appended to the DOM container specified by the second argument",
+      "At the very top of the HTML document head",
+      "Inside a virtual DOM container detached from the real DOM"
+    ],
+    "correct": 1,
+    "why": "createPortal appends the rendered child node to whichever DOM element is supplied as the container parameter.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-do-react-synthetic-events-propagate-when-triggered-withi",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How do React synthetic events propagate when triggered within a component rendered inside a Portal?",
+    "options": [
+      "They automatically stop propagation at the portal boundary",
+      "They bubble strictly through the physical DOM element tree container",
+      "They do not bubble at all and must be caught locally",
+      "They bubble up through the React component tree regardless of DOM location"
+    ],
+    "correct": 3,
+    "why": "React synthetic events follow the React component hierarchy for bubbling, even when elements are rendered in isolated DOM nodes via portals.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-react-api-method-was-historically-used-by-compound-com",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Which React API method was historically used by Compound Components to pass state to direct children before Context API became popular?",
+    "options": [
+      "React.forwardRef",
+      "React.memo",
+      "React.lazy",
+      "React.cloneElement"
+    ],
+    "correct": 3,
+    "why": "React.cloneElement allowed parent compound components to iterate over React.Children and inject extra props into immediate child elements.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-a-higher-order-component-hoc-is-created-insi",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What happens if a Higher-Order Component (HOC) is created inside the render/body function of another component?",
+    "options": [
+      "React optimizes it automatically",
+      "A new component type is created on every render, causing complete state loss",
+      "The HOC will turn into a render prop",
+      "It throws a compile-time syntax error"
+    ],
+    "correct": 1,
+    "why": "Defining an HOC inside render re-instantiates the wrapper component on every render cycle, breaking reconciliation and resetting internal component state.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-key-advantage-of-the-render-props-pattern-over-hig",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is a key advantage of the Render Props pattern over Higher-Order Components?",
+    "options": [
+      "It prevents dynamic rendering",
+      "It improves DOM rendering performance automatically",
+      "It eliminates prop naming collisions by keeping variables explicitly scoped",
+      "It avoids the use of JavaScript closure functions"
+    ],
+    "correct": 2,
+    "why": "Render props pass data as arguments to an explicit function parameter, avoiding hidden prop naming collisions between wrapper layers.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-query-method-in-react-testing-library-should-be-used-t",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Which query method in React Testing Library should be used to assert that an element is NOT present in the DOM?",
+    "options": [
+      "getByText",
+      "queryByText",
+      "selectByText",
+      "findByText"
+    ],
+    "correct": 1,
+    "why": "queryByText returns null instead of throwing an exception when an element is missing, allowing safe assertions for DOM absence.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-type-of-value-does-findbyrole-button-return-when-execut",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What type of value does findByRole('button') return when executed in a React Testing Library test?",
+    "options": [
+      "A boolean true/false presence flag",
+      "A Promise that resolves to the matching DOM element",
+      "An array of matching DOM element nodes",
+      "The matching DOM element synchronously"
+    ],
+    "correct": 1,
+    "why": "All findBy* query helpers return a Promise that periodically checks the DOM until the target element appears or times out.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-key-advantage-of-using-testing-library-user-even",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the key advantage of using @testing-library/user-event over fireEvent?",
+    "options": [
+      "It removes the need for asynchronous test functions",
+      "It executes tests concurrently across worker threads",
+      "It dispatches realistic full browser event chains for user actions",
+      "It bypasses Virtual DOM rendering entirely"
+    ],
+    "correct": 2,
+    "why": "userEvent fires realistic browser event sequences like hover, focus, keydown, and keyup instead of isolated raw events.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-are-dom-elements-mounted-during-react-testing-library-te",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How are DOM elements mounted during React Testing Library tests cleaned up between tests in modern setups?",
+    "options": [
+      "By manually calling cleanup() inside an afterEach block in every test file",
+      "Automatically by default in standard test runner setups like Jest and Vitest",
+      "By calling React.unmountComponentAtNode() in beforeAll hooks",
+      "By setting CLEANUP_DOM = true inside global configuration files"
+    ],
+    "correct": 1,
+    "why": "Modern React Testing Library automatically hooks into test framework teardowns to run cleanup after each individual test.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-helper-function-from-react-testing-library-should-be-u",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Which helper function from React Testing Library should be used to test state changes within a custom hook?",
+    "options": [
+      "actHook",
+      "renderHook",
+      "createHookContainer",
+      "mountHook"
+    ],
+    "correct": 1,
+    "why": "renderHook mounts custom hooks inside a hidden test component and exposes result.current to inspect state updates.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-using-jest-spyon-console-error-to-suppress-expected-err",
+    "topic": "react",
+    "level": "Mid",
+    "question": "When using jest.spyOn(console, 'error') to suppress expected error output during tests, what should be called in teardown?",
+    "options": [
+      "jest.resetModules()",
+      "delete console.error",
+      "mockRestore() on the spy instance",
+      "console.error.mockClear()"
+    ],
+    "correct": 2,
+    "why": "Calling mockRestore() restores the original implementation of console.error to avoid side effects in remaining test suites.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-purpose-of-using-the-replace-prop-when-r",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What is the primary purpose of using the 'replace' prop when redirecting unauthenticated users to a login page?",
+    "options": [
+      "To force a complete browser page refresh",
+      "To replace the current history entry so pressing Back does not re-trigger the protected route",
+      "To clear all application state from memory",
+      "To purge all cookies from the client browser"
+    ],
+    "correct": 1,
+    "why": "Using replace overwrites the entry in the browser history stack, preventing redirect loops when users press the Back button.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-storing-jwt-access-tokens-in-client-side-localstorage",
+    "topic": "react",
+    "level": "Mid",
+    "question": "Why is storing JWT access tokens in client-side localStorage considered insecure?",
+    "options": [
+      "localStorage data expires automatically after 24 hours",
+      "Any client-side script running on the page can access localStorage via XSS",
+      "localStorage cannot hold string values",
+      "React hooks cannot read data from localStorage"
+    ],
+    "correct": 1,
+    "why": "Cross-Site Scripting (XSS) attacks allow malicious third-party scripts to read localStorage and steal session tokens.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-react-router-how-does-outlet-assist-in-creating-protected",
+    "topic": "react",
+    "level": "Mid",
+    "question": "In React Router, how does <Outlet /> assist in creating protected layout routes?",
+    "options": [
+      "It renders matching child route elements inside parent layout components",
+      "It handles automatic JWT refresh requests",
+      "It automatically encrypts state passed to child components",
+      "It replaces the need for React context providers"
+    ],
+    "correct": 0,
+    "why": "<Outlet /> acts as a placeholder within a protected layout component to render whichever nested route matches the URL.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-ui-bug-occurs-if-a-protected-route-evaluates-authentica",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What UI bug occurs if a Protected Route evaluates authentication status while an async session check is still loading?",
+    "options": [
+      "The React application throws an uncatchable rendering exception",
+      "The browser window hangs in an infinite loop",
+      "Authenticated users are flash-redirected to the login page on page refresh",
+      "A memory leak warning is printed in the browser console"
+    ],
+    "correct": 2,
+    "why": "Evaluating auth state before initial verification completes makes the guard assume the user is unauthenticated and redirect prematurely.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-primary-function-does-an-http-response-interceptor-perf",
+    "topic": "react",
+    "level": "Mid",
+    "question": "What primary function does an HTTP response interceptor perform in an auth flow?",
+    "options": [
+      "It renders React UI modal dialogs automatically",
+      "It intercepts 401 Unauthorized errors to attempt automatic token renewal",
+      "It prevents components from re-rendering during network calls",
+      "It replaces client-side router navigation guards"
+    ],
+    "correct": 1,
+    "why": "Interceptors handle 401 responses centrally by requesting a new access token and retrying failed HTTP requests seamlessly.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-can-role-based-access-control-rbac-be-implemented-within",
+    "topic": "react",
+    "level": "Mid",
+    "question": "How can role-based access control (RBAC) be implemented within a single Protected Route wrapper?",
+    "options": [
+      "By comparing the user's role against required route roles before rendering children",
+      "By dynamically adding CSS classes to hide unauthorized buttons",
+      "By storing user roles in URL query parameters",
+      "By bundling separate builds of the application per user role"
+    ],
+    "correct": 0,
+    "why": "Checking user.role against a requiredRole prop within the guard wrapper ensures unauthorized roles are redirected before rendering content.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-a-user-types-a-new-character-in-an-input-whi",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What happens if a user types a new character in an input while a state update inside startTransition is rendering?",
+    "options": [
+      "React queues the keypress and applies both updates in a single synchronous batch.",
+      "React blocks the user input until the transition render completes.",
+      "React throws a concurrent mode error and halts rendering.",
+      "React interrupts the transition render to process the typed character immediately."
+    ],
+    "correct": 3,
+    "why": "Transition updates are interruptible, allowing React to drop or defer incomplete transition work to handle high-priority input events instantly.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-of-the-following-is-a-key-difference-between-usedeferr",
+    "topic": "react",
+    "level": "Senior",
+    "question": "Which of the following is a key difference between useDeferredValue and startTransition?",
+    "options": [
+      "useDeferredValue is used when deferring a value passed down as props, whereas startTransition wraps state updater calls directly.",
+      "useDeferredValue only works inside class components, while startTransition is for functional components.",
+      "startTransition runs synchronously on the main thread, while useDeferredValue runs in a Web Worker.",
+      "useDeferredValue causes full suspense fallback popups, whereas startTransition suppresses them."
+    ],
+    "correct": 0,
+    "why": "useDeferredValue is preferred when you don't control the state updating code (e.g., props), while startTransition wraps state setters you control.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-the-ispending-boolean-returned-by-the-usetransitio",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What does the isPending boolean returned by the useTransition hook represent?",
+    "options": [
+      "Whether an asynchronous fetch request in useEffect is currently pending.",
+      "Whether the main JavaScript engine thread is completely frozen.",
+      "Whether the input value contains uncommitted controlled state.",
+      "Whether React is currently rendering a non-urgent transition in the background."
+    ],
+    "correct": 3,
+    "why": "isPending indicates that React is actively performing background transition rendering and can be used to show inline pending UI indicators.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-usedeferredvalue-help-prevent-screen-flickering-whe",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How does useDeferredValue help prevent screen flickering when integrated with React Suspense?",
+    "options": [
+      "It disables standard browser layout reflows during async data fetching.",
+      "It forces all network promises to resolve within 16 milliseconds.",
+      "It retains previous content on screen while the new deferred value resolves in the background.",
+      "It automatically caches network requests in memory across component unmounts."
+    ],
+    "correct": 2,
+    "why": "When a deferred value triggers Suspense, React keeps rendering the old deferred value until new content is prepared, avoiding unwanted fallback flashes.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-type-of-state-updates-should-not-be-wrapped-inside-star",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What type of state updates should NOT be wrapped inside startTransition?",
+    "options": [
+      "Updates that switch heavy application views or tabs.",
+      "Non-critical chart recalculations triggered by slider changes.",
+      "Updates that filter massive datasets for table display.",
+      "Direct user input updates like typing in text inputs or toggling controlled checkboxes."
+    ],
+    "correct": 3,
+    "why": "Direct input feedback must feel immediate; marking controlled text inputs as transitions can introduce perceptible typing latency and input lag.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-value-does-usedeferredvalue-return-on-the-initial-rende",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What value does useDeferredValue return on the initial render of a component?",
+    "options": [
+      "null",
+      "undefined",
+      "A pending Promise",
+      "The initial value passed to it"
+    ],
+    "correct": 3,
+    "why": "On initial render, useDeferredValue returns the value provided without deferring, since there is no previous render to preserve.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-feature-sliced-design-fsd-which-directory-layer-is-reserv",
+    "topic": "react",
+    "level": "Senior",
+    "question": "In Feature-Sliced Design (FSD), which directory layer is reserved for domain-agnostic reusable components, utilities, and UI libraries?",
+    "options": [
+      "widgets",
+      "app",
+      "features",
+      "shared"
+    ],
+    "correct": 3,
+    "why": "The 'shared' layer in FSD contains reusable code completely independent of any domain logic or business context.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-a-major-architectural-downside-of-using-barrel-files",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What is a major architectural downside of using barrel files (index.js) heavily at every folder level in a React application?",
+    "options": [
+      "It forces all React components to be written as class components",
+      "It can increase bundle size by degrading tree-shaking performance and causing circular dependencies",
+      "It prevents React from rendering async components",
+      "It breaks React Context propagation across lazy-loaded routes"
+    ],
+    "correct": 1,
+    "why": "Heavy barrel file usage often forces bundlers to pull in unintended modules, hindering dead-code elimination and risking circular dependency loops.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-purpose-of-defining-a-public-api-entry-f",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What is the primary purpose of defining a public API entry file (e.g. index.ts) for each feature directory in a modular React application?",
+    "options": [
+      "To force automatic server-side rendering of the feature",
+      "To expose only intended feature capabilities and enforce module boundaries",
+      "To execute unit tests isolated within that feature",
+      "To register global Redux reducers automatically"
+    ],
+    "correct": 1,
+    "why": "A feature's public API explicitly exposes public elements while hiding internal components, hooks, and helpers from external features.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-designing-a-large-scale-react-micro-frontend-architectu",
+    "topic": "react",
+    "level": "Senior",
+    "question": "When designing a large-scale React micro-frontend architecture using Webpack Module Federation, what role does the Host application play?",
+    "options": [
+      "It acts as the container application that loads dynamic remote bundles at runtime",
+      "It stores all database credentials for server-side state",
+      "It handles all CSS compilation for remote micro-frontends",
+      "It converts client-side JSX into static HTML files during build time"
+    ],
+    "correct": 0,
+    "why": "The host container orchestrates navigation and dynamically imports federated sub-applications (remotes) on demand at runtime.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-co-locating-test-files-next-to-source-files-preferred",
+    "topic": "react",
+    "level": "Senior",
+    "question": "Why is co-locating test files next to source files preferred over a standalone top-level /tests directory in large codebases?",
+    "options": [
+      "It automatically generates TypeScript type definitions",
+      "It speeds up browser DOM rendering speed",
+      "It allows Jest to run without requiring a configuration file",
+      "It makes deleting features or refactoring modules self-contained without leaving orphan tests"
+    ],
+    "correct": 3,
+    "why": "Co-location ensures that when a component or feature is moved, renamed, or deleted, its associated tests are moved or removed along with it.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-an-enterprise-react-folder-structure-following-feature-sl",
+    "topic": "react",
+    "level": "Senior",
+    "question": "In an enterprise React folder structure following Feature-Sliced Design, what type of logic resides inside the entities/ layer?",
+    "options": [
+      "Domain models, entity-specific state, and basic domain UI units",
+      "Global routing definitions and top-level provider wrappers",
+      "Generic UI primitives like primary buttons and modal containers",
+      "User interaction workflows spanning multiple backend microservices"
+    ],
+    "correct": 0,
+    "why": "The entities layer encapsulates core business data models and business entity components (e.g., User, Product, Order) that higher features interact with.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-react-handle-aria-attribute-prop-names-compared-to-",
+    "topic": "react",
+    "level": "Senior",
+    "question": "How does React handle aria-* attribute prop names compared to standard HTML camelCase props like tabIndex in JSX?",
+    "options": [
+      "aria-* attributes are written with hyphens (e.g. aria-expanded) while standard props use camelCase (e.g. tabIndex)",
+      "All aria-* attributes must be passed inside a single aria object prop",
+      "Both aria-* and standard HTML props must be camelCased in React (e.g. ariaExpanded)",
+      "React ignores aria-* attributes unless dangerouslySetInnerHTML is used"
+    ],
+    "correct": 0,
+    "why": "React supports standard hyphenated naming conventions for aria-* and data-* attributes in JSX.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-operational-difference-between-aria-live",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What is the primary operational difference between aria-live=\"polite\" and aria-live=\"assertive\"?",
+    "options": [
+      "Assertive is deprecated in WAI-ARIA 1.2 and replaced by aria-atomic",
+      "Polite only works for visual screen reader overlays, whereas assertive works for audio",
+      "Polite re-reads the entire DOM tree, whereas assertive only reads changed nodes",
+      "Assertive immediately interrupts current speech output, whereas polite waits until the user is idle"
+    ],
+    "correct": 3,
+    "why": "The assertive setting commands screen readers to clear current speech queues instantly for time-critical alerts.",
+    "origin": "gemini"
+  },
+  {
+    "id": "when-programmatically-applying-focus-to-a-non-interactive-he",
+    "topic": "react",
+    "level": "Senior",
+    "question": "When programmatically applying focus to a non-interactive header element on route change, which tabIndex value should be applied?",
+    "options": [
+      "tabIndex={0}",
+      "tabIndex={auto}",
+      "tabIndex={1}",
+      "tabIndex={-1}"
+    ],
+    "correct": 3,
+    "why": "tabIndex={-1} allows elements to be focused via JavaScript (.focus()) without introducing them into the natural tab flow.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-is-it-essential-to-set-link-rel-canonical-href-dynamical",
+    "topic": "react",
+    "level": "Senior",
+    "question": "Why is it essential to set <link rel=\"canonical\" href=\"...\" /> dynamically in client-side React applications?",
+    "options": [
+      "To enable fast client-side navigation preloading for React Router",
+      "To prevent duplicate content penalties by instructing search crawlers on the primary page URL",
+      "To authorize API calls between cross-origin React frontend and backend servers",
+      "To automatically translate meta descriptions into multiple localized languages"
+    ],
+    "correct": 1,
+    "why": "Canonical link tags guide search engine indexes to consolidated primary URLs, eliminating duplicate content issues caused by dynamic search parameters.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-screen-reader-behavior-when-an-image-in-react-is",
+    "topic": "react",
+    "level": "Senior",
+    "question": "What is the screen-reader behavior when an image in React is rendered with an empty alt attribute (alt=\"\")?",
+    "options": [
+      "The screen reader completely skips announcing the image element",
+      "The screen reader reads the image file name fallback",
+      "The browser throws a React render warning in production",
+      "The screen reader speaks 'Unlabelled graphic object'"
+    ],
+    "correct": 0,
+    "why": "An empty string alt=\"\" designates an image as decorative, instructing screen readers to bypass it.",
+    "origin": "gemini"
+  },
+  {
+    "id": "why-can-pure-client-side-rendered-csr-title-and-meta-tag-upd",
+    "topic": "react",
+    "level": "Senior",
+    "question": "Why can pure Client-Side Rendered (CSR) title and meta tag updates fail to generate social media previews (e.g. Open Graph cards)?",
+    "options": [
+      "Social media scrapers usually fetch raw HTML without executing client-side JavaScript bundles",
+      "Open Graph protocol tags can only be written in valid XML format",
+      "React synthetic events block web scrapers from reading document DOM nodes",
+      "Browser security policies block third-party bots from reading meta tags in CSR apps"
+    ],
+    "correct": 0,
+    "why": "Most social platform web crawlers parse static HTML responses directly without running client-side JavaScript environments.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-node-js-core-module-provides-utilities-for-joining-res",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which Node.js core module provides utilities for joining, resolving, and parsing file system paths?",
+    "options": [
+      "os",
+      "fs",
+      "url",
+      "path"
+    ],
+    "correct": 3,
+    "why": "The path module contains utilities for managing cross-platform file paths.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-os-platform-return-in-node-js",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What does os.platform() return in Node.js?",
+    "options": [
+      "The system uptime in seconds",
+      "The hostname of the machine",
+      "The operating system platform identifier",
+      "The CPU architecture string"
+    ],
+    "correct": 2,
+    "why": "os.platform() returns a string identifying the operating system platform such as 'darwin', 'win32', or 'linux'.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-the-node-js-core-http-module-which-method-sends-status-co",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "In the Node.js core http module, which method sends status codes and headers to the client?",
+    "options": [
+      "res.setHeaders()",
+      "res.header()",
+      "res.writeHead()",
+      "res.sendHeader()"
+    ],
+    "correct": 2,
+    "why": "res.writeHead() explicitly writes HTTP status codes and headers to the response stream.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-method-in-the-path-module-cleans-up-relative-path-mark",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which method in the path module cleans up relative path markers like '.' and '..' without checking the file system?",
+    "options": [
+      "path.resolve()",
+      "path.normalize()",
+      "path.relative()",
+      "path.basename()"
+    ],
+    "correct": 1,
+    "why": "path.normalize() processes dot segments pure-stringwise to simplify path strings.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-function-of-fs-unlink-in-node-js",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the primary function of fs.unlink() in Node.js?",
+    "options": [
+      "It asynchronously deletes a file",
+      "It empties the file contents",
+      "It closes an open file descriptor",
+      "It unmounts a drive partition"
+    ],
+    "correct": 0,
+    "why": "fs.unlink() deletes a file asynchronously from the underlying file system.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-os-module-method-returns-details-about-each-installed-",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which os module method returns details about each installed logical CPU core?",
+    "options": [
+      "os.cpus()",
+      "os.processors()",
+      "os.cpuInfo()",
+      "os.cores()"
+    ],
+    "correct": 0,
+    "why": "os.cpus() returns an array of objects detailing model, speed, and CPU times for each core.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-standard-parameter-layout-for-node-js-error-firs",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the standard parameter layout for Node.js error-first callbacks?",
+    "options": [
+      "Errors are thrown as unhandled synchronous exceptions",
+      "The callback function must return a Promise",
+      "First argument is reserved for an error object or null",
+      "Last argument must always return a boolean status"
+    ],
+    "correct": 2,
+    "why": "Node.js standardizes asynchronous callbacks by passing the error as the first parameter, followed by result values.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-state-does-a-promise-transition-to-after-calling-its-r",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which state does a Promise transition to after calling its resolve function?",
+    "options": [
+      "Fulfilled",
+      "Rejected",
+      "Pending",
+      "Settling"
+    ],
+    "correct": 0,
+    "why": "Invoking the resolve function transitions a pending Promise into the fulfilled state.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-an-error-is-thrown-inside-an-async-function-",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What happens if an error is thrown inside an async function without a try...catch block?",
+    "options": [
+      "The function automatically retries execution",
+      "The function returns a rejected Promise containing the error",
+      "The Node.js process immediately terminates synchronously",
+      "The error is silently ignored and ignored"
+    ],
+    "correct": 1,
+    "why": "Uncaught errors inside async functions cause the automatically returned Promise to be rejected with that error.",
+    "origin": "gemini"
+  },
+  {
+    "id": "how-does-promise-race-handle-an-array-of-input-promises",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "How does Promise.race() handle an array of input Promises?",
+    "options": [
+      "It filters out any rejected promises",
+      "It waits for all promises to resolve before returning",
+      "It settles as soon as the first input promise fulfills or rejects",
+      "It executes all promises in reverse array order"
+    ],
+    "correct": 2,
+    "why": "Promise.race() takes an array of promises and resolves or rejects as soon as the fastest promise settles.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-core-node-js-module-utility-converts-standard-callback",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which core Node.js module utility converts standard callback functions into Promise-returning functions?",
+    "options": [
+      "async.promisify",
+      "events.toPromise",
+      "util.promisify",
+      "fs.promisify"
+    ],
+    "correct": 2,
+    "why": "Node.js provides util.promisify in the core util module to convert error-first callback functions into Promises.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-an-async-function-return-if-it-explicitly-returns-",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What does an async function return if it explicitly returns a plain string value like 'hello'?",
+    "options": [
+      "A Promise resolving to 'hello'",
+      "A callback wrapper function",
+      "A plain string 'hello'",
+      "An undefined value"
+    ],
+    "correct": 0,
+    "why": "Async functions always return a Promise, wrapping non-Promise return values into Promise.resolve(value).",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-if-an-eventemitter-emits-an-error-event-and-the",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What happens if an EventEmitter emits an 'error' event and there are no listeners registered for it?",
+    "options": [
+      "Node.js automatically prints a non-fatal warning to stderr",
+      "The event is cached until a listener is added later",
+      "Node.js throws an uncaught exception and crashes the process",
+      "The error is silently ignored"
+    ],
+    "correct": 2,
+    "why": "Unhandled 'error' events in Node.js raise uncaught exceptions, which crash the process if left uncaught.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-default-maximum-number-of-listeners-allowed-per-",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the default maximum number of listeners allowed per event in Node.js EventEmitter before a warning is printed?",
+    "options": [
+      "5",
+      "10",
+      "Unlimited",
+      "25"
+    ],
+    "correct": 1,
+    "why": "Node.js defaults to a limit of 10 listeners per event to help detect potential memory leaks.",
+    "origin": "gemini"
+  },
+  {
+    "id": "in-what-order-does-an-eventemitter-execute-listeners-registe",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "In what order does an EventEmitter execute listeners registered for the same event?",
+    "options": [
+      "In reverse order of registration",
+      "Asynchronously in random order based on event loop load",
+      "In alphabetical order of function names",
+      "In the exact synchronous order they were registered"
+    ],
+    "correct": 3,
+    "why": "EventEmitter synchronously invokes listener functions in the exact order they were attached.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-eventemitter-method-registers-a-listener-that-will-be-",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which EventEmitter method registers a listener that will be automatically removed after it fires for the first time?",
+    "options": [
+      "emitter.addListener()",
+      "emitter.single()",
+      "emitter.once()",
+      "emitter.on()"
+    ],
+    "correct": 2,
+    "why": "The emitter.once() method registers a listener that unbinds itself automatically immediately after being invoked once.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-the-emitter-listenercount-eventname-method-return",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What does the emitter.listenerCount(eventName) method return?",
+    "options": [
+      "The execution time of all listeners for that event in milliseconds",
+      "The maximum listener capacity set for the event emitter",
+      "The number of active listeners attached to the specified event name",
+      "The total number of times the event has been emitted"
+    ],
+    "correct": 2,
+    "why": "The listenerCount method returns the count of functions currently listening to the given event name.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-eventemitter-method-is-used-to-remove-a-specific-liste",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which EventEmitter method is used to remove a specific listener callback from an event?",
+    "options": [
+      "emitter.off()",
+      "emitter.clearEvent()",
+      "emitter.unbind()",
+      "emitter.deleteListener()"
+    ],
+    "correct": 0,
+    "why": "The emitter.off() method (an alias for emitter.removeListener()) removes a specified listener from an event.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-format-does-mongodb-use-internally-to-store-documents",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What format does MongoDB use internally to store documents?",
+    "options": [
+      "BSON",
+      "Plain JSON",
+      "XML",
+      "CSV"
+    ],
+    "correct": 0,
+    "why": "MongoDB stores data internally as Binary JSON (BSON), which optimized storage efficiency and added support for rich data types.",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-mongodb-operator-is-used-to-set-or-update-specific-fie",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which MongoDB operator is used to set or update specific field values in a document?",
+    "options": [
+      "$put",
+      "$set",
+      "$update",
+      "$assign"
+    ],
+    "correct": 1,
+    "why": "The $set update operator modifies designated fields in a document without completely overwriting the existing document.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-happens-when-executing-deletemany-with-an-empty-filter-",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What happens when executing deleteMany({}) with an empty filter object on a collection?",
+    "options": [
+      "It deletes only the first document in the collection",
+      "It drops the collection index only",
+      "It deletes all documents in the collection",
+      "It throws a syntax error"
+    ],
+    "correct": 2,
+    "why": "An empty query filter matches all documents, causing deleteMany({}) to remove every document inside the collection.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-is-the-primary-key-field-automatically-created-by-mongo",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What is the primary key field automatically created by MongoDB for every new document?",
+    "options": [
+      "_id",
+      "uuid",
+      "doc_id",
+      "id"
+    ],
+    "correct": 0,
+    "why": "MongoDB automatically assigns a unique ObjectId to the mandatory _id field if one is not explicitly specified during insertion.",
+    "origin": "gemini"
+  },
+  {
+    "id": "what-does-collection-find-return-when-executed-in-the-offici",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "What does collection.find() return when executed in the official Node.js MongoDB driver?",
+    "options": [
+      "A single document",
+      "A boolean indicating success",
+      "An array of documents immediately",
+      "A Cursor instance"
+    ],
+    "correct": 3,
+    "why": "The find() method returns a database Cursor object, which can be iterated or transformed into an array using toArray().",
+    "origin": "gemini"
+  },
+  {
+    "id": "which-option-in-updateone-creates-a-new-document-if-no-docum",
+    "topic": "node",
+    "level": "Beginner",
+    "question": "Which option in updateOne() creates a new document if no document matches the search query filter?",
+    "options": [
+      "force: true",
+      "upsert: true",
+      "createIfMissing: true",
+      "insert: true"
+    ],
+    "correct": 1,
+    "why": "Setting upsert to true causes MongoDB to create a new document using the filter and update fields if no matching document exists.",
+    "origin": "gemini"
   }
 ]
